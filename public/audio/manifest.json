@@ -1,0 +1,1161 @@
+{
+  "version": "2.2.0-honeybees-audio-batch1",
+  "description": "Audio manifest for HoneyBot — Honey Speak. Drop prerecorded MP3 files into public/audio/en/ to override local offline TTS.",
+  "clips": {
+    "welcome_honeybees": {
+      "src": "./audio/en/welcome_honeybees.mp3",
+      "fallbackText": "Hello! I am HoneyBot. Let's speak English together!",
+      "lang": "en-US"
+    },
+    "q1_prompt": {
+      "src": "./audio/en/q1_how_are_you.mp3",
+      "fallbackText": "How are you today?",
+      "lang": "en-US"
+    },
+    "q1_example": {
+      "src": "./audio/en/q1_example.mp3",
+      "fallbackText": "You can say: I'm happy!",
+      "lang": "en-US"
+    },
+    "fb_q1_positive": {
+      "src": "./audio/en/fb_q1_positive.mp3",
+      "fallbackText": "Yay! I'm happy too!",
+      "lang": "en-US"
+    },
+    "fb_q1_gentle": {
+      "src": "./audio/en/fb_q1_gentle.mp3",
+      "fallbackText": "Thank you for telling me! Let's play together!",
+      "lang": "en-US"
+    },
+    "q2_prompt": {
+      "src": "./audio/en/q2_what_food.mp3",
+      "fallbackText": "What food do you like?",
+      "lang": "en-US"
+    },
+    "q2_example": {
+      "src": "./audio/en/q2_example.mp3",
+      "fallbackText": "You can say: I like pizza!",
+      "lang": "en-US"
+    },
+    "fb_q2_yummy": {
+      "src": "./audio/en/fb_q2_yummy.mp3",
+      "fallbackText": "Yummy! That sounds delicious!",
+      "lang": "en-US"
+    },
+    "q3_prompt": {
+      "src": "./audio/en/q3_what_drink.mp3",
+      "fallbackText": "What do you want to drink?",
+      "lang": "en-US"
+    },
+    "q3_example": {
+      "src": "./audio/en/q3_example.mp3",
+      "fallbackText": "You can say: I want water!",
+      "lang": "en-US"
+    },
+    "fb_q3_refreshing": {
+      "src": "./audio/en/fb_q3_refreshing.mp3",
+      "fallbackText": "Refreshing! Great choice!",
+      "lang": "en-US"
+    },
+    "q4_prompt": {
+      "src": "./audio/en/q4_have_got.mp3",
+      "fallbackText": "What have you got?",
+      "lang": "en-US"
+    },
+    "q4_example": {
+      "src": "./audio/en/q4_example.mp3",
+      "fallbackText": "You can say: I've got a pencil!",
+      "lang": "en-US"
+    },
+    "fb_q4_awesome": {
+      "src": "./audio/en/fb_q4_awesome.mp3",
+      "fallbackText": "Awesome! That is so cool!",
+      "lang": "en-US"
+    },
+    "q5_prompt": {
+      "src": "./audio/en/q5_what_need.mp3",
+      "fallbackText": "What do you need?",
+      "lang": "en-US"
+    },
+    "q5_example": {
+      "src": "./audio/en/q5_example.mp3",
+      "fallbackText": "You can say: I need water!",
+      "lang": "en-US"
+    },
+    "fb_q5_great": {
+      "src": "./audio/en/fb_q5_great.mp3",
+      "fallbackText": "Great job telling me what you need!",
+      "lang": "en-US"
+    },
+    "q6_prompt": {
+      "src": "./audio/en/q6_can_jump.mp3",
+      "fallbackText": "Can you jump?",
+      "lang": "en-US"
+    },
+    "q6_example": {
+      "src": "./audio/en/q6_example.mp3",
+      "fallbackText": "You can say: Yes, I can!",
+      "lang": "en-US"
+    },
+    "fb_q6_yes": {
+      "src": "./audio/en/fb_q6_yes.mp3",
+      "fallbackText": "Woohoo! Jump, jump, jump! Great job!",
+      "lang": "en-US"
+    },
+    "fb_q6_no": {
+      "src": "./audio/en/fb_q6_no.mp3",
+      "fallbackText": "That's okay! You answered in English — well done!",
+      "lang": "en-US"
+    },
+    "q7_prompt": {
+      "src": "./audio/en/q7_wearing.mp3",
+      "fallbackText": "What are you wearing?",
+      "lang": "en-US"
+    },
+    "q7_example": {
+      "src": "./audio/en/q7_example.mp3",
+      "fallbackText": "You can say: I'm wearing a t-shirt!",
+      "lang": "en-US"
+    },
+    "fb_q7_wonderful": {
+      "src": "./audio/en/fb_q7_wonderful.mp3",
+      "fallbackText": "You look wonderful today!",
+      "lang": "en-US"
+    },
+    "retry_try_again": {
+      "src": "./audio/en/retry_try_again.mp3",
+      "fallbackText": "Let's try again!",
+      "lang": "en-US"
+    },
+    "session_complete": {
+      "src": "./audio/en/session_complete.mp3",
+      "fallbackText": "Amazing job! You finished all seven questions. You are a Honey Speak star!",
+      "lang": "en-US"
+    },
+    "mr_welcome": {
+      "src": "./audio/en/mr_welcome.mp3",
+      "fallbackText": "Good morning! Let's put your morning routine in order and speak English together!",
+      "lang": "en-US"
+    },
+    "mr_order_prompt": {
+      "src": "./audio/en/mr_order_prompt.mp3",
+      "fallbackText": "Tap three or four pictures to show your morning!",
+      "lang": "en-US"
+    },
+    "mr_card_wake_up": {
+      "src": "./audio/en/mr_card_wake_up.mp3",
+      "fallbackText": "I wake up!",
+      "lang": "en-US"
+    },
+    "mr_card_wash_face": {
+      "src": "./audio/en/mr_card_wash_face.mp3",
+      "fallbackText": "I wash my face!",
+      "lang": "en-US"
+    },
+    "mr_card_brush_teeth": {
+      "src": "./audio/en/mr_card_brush_teeth.mp3",
+      "fallbackText": "I brush my teeth!",
+      "lang": "en-US"
+    },
+    "mr_card_eat_breakfast": {
+      "src": "./audio/en/mr_card_eat_breakfast.mp3",
+      "fallbackText": "I eat breakfast!",
+      "lang": "en-US"
+    },
+    "mr_card_get_dressed": {
+      "src": "./audio/en/mr_card_get_dressed.mp3",
+      "fallbackText": "I get dressed!",
+      "lang": "en-US"
+    },
+    "mr_card_go_to_school": {
+      "src": "./audio/en/mr_card_go_to_school.mp3",
+      "fallbackText": "I go to school!",
+      "lang": "en-US"
+    },
+    "mr_q1_prompt": {
+      "src": "./audio/en/mr_q1_prompt.mp3",
+      "fallbackText": "What do you do in the morning?",
+      "lang": "en-US"
+    },
+    "mr_q1_example": {
+      "src": "./audio/en/mr_q1_example.mp3",
+      "fallbackText": "You can say: I wake up and brush my teeth!",
+      "lang": "en-US"
+    },
+    "mr_fb_q1": {
+      "src": "./audio/en/mr_fb_q1.mp3",
+      "fallbackText": "Awesome morning routine! Great job!",
+      "lang": "en-US"
+    },
+    "mr_q2_prompt": {
+      "src": "./audio/en/mr_q2_prompt.mp3",
+      "fallbackText": "What do you do first?",
+      "lang": "en-US"
+    },
+    "mr_q2_example": {
+      "src": "./audio/en/mr_q2_example.mp3",
+      "fallbackText": "You can say: First, I wake up!",
+      "lang": "en-US"
+    },
+    "mr_fb_q2": {
+      "src": "./audio/en/mr_fb_q2.mp3",
+      "fallbackText": "Super! What a great way to start the day!",
+      "lang": "en-US"
+    },
+    "mr_q3_prompt": {
+      "src": "./audio/en/mr_q3_prompt.mp3",
+      "fallbackText": "Do you brush your teeth?",
+      "lang": "en-US"
+    },
+    "mr_q3_example": {
+      "src": "./audio/en/mr_q3_example.mp3",
+      "fallbackText": "You can say: Yes, I do!",
+      "lang": "en-US"
+    },
+    "mr_fb_q3_yes": {
+      "src": "./audio/en/mr_fb_q3_yes.mp3",
+      "fallbackText": "Sparkly clean teeth! Way to go!",
+      "lang": "en-US"
+    },
+    "mr_fb_q3_no": {
+      "src": "./audio/en/mr_fb_q3_no.mp3",
+      "fallbackText": "Haha! Don't forget to brush later. Great English!",
+      "lang": "en-US"
+    },
+    "mr_q4_prompt": {
+      "src": "./audio/en/mr_q4_prompt.mp3",
+      "fallbackText": "What do you eat for breakfast?",
+      "lang": "en-US"
+    },
+    "mr_q4_example": {
+      "src": "./audio/en/mr_q4_example.mp3",
+      "fallbackText": "You can say: I eat cereal!",
+      "lang": "en-US"
+    },
+    "mr_fb_q4": {
+      "src": "./audio/en/mr_fb_q4.mp3",
+      "fallbackText": "Yummy breakfast! Now you have lots of energy!",
+      "lang": "en-US"
+    },
+    "mr_q5_prompt": {
+      "src": "./audio/en/mr_q5_prompt.mp3",
+      "fallbackText": "Are you ready for school?",
+      "lang": "en-US"
+    },
+    "mr_q5_example": {
+      "src": "./audio/en/mr_q5_example.mp3",
+      "fallbackText": "You can say: Yes, I am!",
+      "lang": "en-US"
+    },
+    "mr_fb_q5_yes": {
+      "src": "./audio/en/mr_fb_q5_yes.mp3",
+      "fallbackText": "Woohoo! Have a wonderful day at school!",
+      "lang": "en-US"
+    },
+    "mr_fb_q5_no": {
+      "src": "./audio/en/mr_fb_q5_no.mp3",
+      "fallbackText": "That's okay! Take your time. Great job speaking English!",
+      "lang": "en-US"
+    },
+    "mr_complete": {
+      "src": "./audio/en/mr_complete.mp3",
+      "fallbackText": "Fantastic morning routine! You spoke so well today. You are a Honey Speak star!",
+      "lang": "en-US"
+    },
+    "wear_welcome": {
+      "src": "./audio/en/wear_welcome.mp3",
+      "fallbackText": "Hello! Watch the video and let's practice saying I am wearing!",
+      "lang": "en-US"
+    },
+    "wear_match_prompt": {
+      "src": "./audio/en/wear_match_prompt.mp3",
+      "fallbackText": "Listen carefully and tap the right clothing picture!",
+      "lang": "en-US"
+    },
+    "wear_match_retry": {
+      "src": "./audio/en/wear_match_retry.mp3",
+      "fallbackText": "Let's listen again! You can do it!",
+      "lang": "en-US"
+    },
+    "wear_match_done": {
+      "src": "./audio/en/wear_match_done.mp3",
+      "fallbackText": "Awesome! You matched all the clothes!",
+      "lang": "en-US"
+    },
+    "wear_dress_prompt": {
+      "src": "./audio/en/wear_dress_prompt.mp3",
+      "fallbackText": "Tap two or three clothes to build your outfit and say I am wearing!",
+      "lang": "en-US"
+    },
+    "wear_item_tshirt": {
+      "src": "./audio/en/wear_item_tshirt.mp3",
+      "fallbackText": "I am wearing a purple t-shirt!",
+      "lang": "en-US"
+    },
+    "wear_item_pants": {
+      "src": "./audio/en/wear_item_pants.mp3",
+      "fallbackText": "I am wearing blue pants!",
+      "lang": "en-US"
+    },
+    "wear_item_shoes": {
+      "src": "./audio/en/wear_item_shoes.mp3",
+      "fallbackText": "I am wearing yellow shoes!",
+      "lang": "en-US"
+    },
+    "wear_item_dress": {
+      "src": "./audio/en/wear_item_dress.mp3",
+      "fallbackText": "I am wearing a pink dress!",
+      "lang": "en-US"
+    },
+    "wear_item_hat": {
+      "src": "./audio/en/wear_item_hat.mp3",
+      "fallbackText": "I am wearing a red hat!",
+      "lang": "en-US"
+    },
+    "wear_item_jacket": {
+      "src": "./audio/en/wear_item_jacket.mp3",
+      "fallbackText": "I am wearing a green jacket!",
+      "lang": "en-US"
+    },
+    "wear_match_ok_tshirt": {
+      "src": "./audio/en/wear_match_ok_tshirt.mp3",
+      "fallbackText": "Yay! A purple t-shirt!",
+      "lang": "en-US"
+    },
+    "wear_match_ok_pants": {
+      "src": "./audio/en/wear_match_ok_pants.mp3",
+      "fallbackText": "Great job! Blue pants!",
+      "lang": "en-US"
+    },
+    "wear_match_ok_shoes": {
+      "src": "./audio/en/wear_match_ok_shoes.mp3",
+      "fallbackText": "Awesome! Yellow shoes!",
+      "lang": "en-US"
+    },
+    "wear_match_ok_dress": {
+      "src": "./audio/en/wear_match_ok_dress.mp3",
+      "fallbackText": "Wonderful! A pink dress!",
+      "lang": "en-US"
+    },
+    "wear_match_ok_hat": {
+      "src": "./audio/en/wear_match_ok_hat.mp3",
+      "fallbackText": "Super! A red hat!",
+      "lang": "en-US"
+    },
+    "wear_match_ok_jacket": {
+      "src": "./audio/en/wear_match_ok_jacket.mp3",
+      "fallbackText": "Fantastic! A green jacket!",
+      "lang": "en-US"
+    },
+    "wear_q1_prompt": {
+      "src": "./audio/en/wear_q1_prompt.mp3",
+      "fallbackText": "In the video, what clothes did you see?",
+      "lang": "en-US"
+    },
+    "wear_q1_example": {
+      "src": "./audio/en/wear_q1_example.mp3",
+      "fallbackText": "You can say: I see a t-shirt!",
+      "lang": "en-US"
+    },
+    "wear_fb_q1": {
+      "src": "./audio/en/wear_fb_q1.mp3",
+      "fallbackText": "Great eyes! You watched the video so carefully!",
+      "lang": "en-US"
+    },
+    "wear_q2_prompt": {
+      "src": "./audio/en/wear_q2_prompt.mp3",
+      "fallbackText": "Did you see shoes in the video?",
+      "lang": "en-US"
+    },
+    "wear_q2_example": {
+      "src": "./audio/en/wear_q2_example.mp3",
+      "fallbackText": "You can say: Yes, I did!",
+      "lang": "en-US"
+    },
+    "wear_fb_q2_yes": {
+      "src": "./audio/en/wear_fb_q2_yes.mp3",
+      "fallbackText": "Yes! Good memory!",
+      "lang": "en-US"
+    },
+    "wear_fb_q2_no": {
+      "src": "./audio/en/wear_fb_q2_no.mp3",
+      "fallbackText": "Good observation! Thank you for telling me!",
+      "lang": "en-US"
+    },
+    "wear_q3_prompt": {
+      "src": "./audio/en/wear_q3_prompt.mp3",
+      "fallbackText": "What color clothes did you see in the video?",
+      "lang": "en-US"
+    },
+    "wear_q3_example": {
+      "src": "./audio/en/wear_q3_example.mp3",
+      "fallbackText": "You can say: Blue pants!",
+      "lang": "en-US"
+    },
+    "wear_fb_q3": {
+      "src": "./audio/en/wear_fb_q3.mp3",
+      "fallbackText": "What a great color! Awesome English!",
+      "lang": "en-US"
+    },
+    "wear_q4_prompt": {
+      "src": "./audio/en/wear_q4_prompt.mp3",
+      "fallbackText": "What are you wearing today?",
+      "lang": "en-US"
+    },
+    "wear_q4_example": {
+      "src": "./audio/en/wear_q4_example.mp3",
+      "fallbackText": "You can say: I am wearing a t-shirt!",
+      "lang": "en-US"
+    },
+    "wear_fb_q4": {
+      "src": "./audio/en/wear_fb_q4.mp3",
+      "fallbackText": "You look amazing today! Great job saying I am wearing!",
+      "lang": "en-US"
+    },
+    "wear_q5_prompt": {
+      "src": "./audio/en/wear_q5_prompt.mp3",
+      "fallbackText": "What are you wearing on your feet?",
+      "lang": "en-US"
+    },
+    "wear_q5_example": {
+      "src": "./audio/en/wear_q5_example.mp3",
+      "fallbackText": "You can say: I am wearing shoes!",
+      "lang": "en-US"
+    },
+    "wear_fb_q5": {
+      "src": "./audio/en/wear_fb_q5.mp3",
+      "fallbackText": "Super! Cool shoes and socks!",
+      "lang": "en-US"
+    },
+    "wear_q6_prompt": {
+      "src": "./audio/en/wear_q6_prompt.mp3",
+      "fallbackText": "Are you wearing a hat?",
+      "lang": "en-US"
+    },
+    "wear_q6_example": {
+      "src": "./audio/en/wear_q6_example.mp3",
+      "fallbackText": "You can say: No, I'm not!",
+      "lang": "en-US"
+    },
+    "wear_fb_q6_yes": {
+      "src": "./audio/en/wear_fb_q6_yes.mp3",
+      "fallbackText": "Ooh, a cool hat! You look great!",
+      "lang": "en-US"
+    },
+    "wear_fb_q6_no": {
+      "src": "./audio/en/wear_fb_q6_no.mp3",
+      "fallbackText": "Haha, no hat today! Fantastic English!",
+      "lang": "en-US"
+    },
+    "wear_complete": {
+      "src": "./audio/en/wear_complete.mp3",
+      "fallbackText": "Hooray! You matched the clothes and practiced saying I am wearing! You are a Honey Speak star!",
+      "lang": "en-US"
+    },
+    "feel_welcome": {
+      "src": "./audio/en/feel_welcome.mp3",
+      "fallbackText": "Hello! I am HoneyBot. Let's play with feelings and speak English together!",
+      "lang": "en-US"
+    },
+    "feel_match_prompt": {
+      "src": "./audio/en/feel_match_prompt.mp3",
+      "fallbackText": "Listen carefully and tap the right feeling face!",
+      "lang": "en-US"
+    },
+    "feel_match_retry": {
+      "src": "./audio/en/feel_match_retry.mp3",
+      "fallbackText": "Let's listen again! You can do it!",
+      "lang": "en-US"
+    },
+    "feel_match_done": {
+      "src": "./audio/en/feel_match_done.mp3",
+      "fallbackText": "Awesome! You matched all the feelings!",
+      "lang": "en-US"
+    },
+    "feel_item_happy": {
+      "src": "./audio/en/roy_trial_item_happy.mp3",
+      "fallbackText": "I am happy!",
+      "lang": "en-US"
+    },
+    "feel_match_ok_happy": {
+      "src": "./audio/en/feel_match_ok_happy.mp3",
+      "fallbackText": "Yay! I am happy!",
+      "lang": "en-US"
+    },
+    "feel_item_sad": {
+      "src": "./audio/en/fb_sent_i_am_sad.mp3",
+      "fallbackText": "I am sad.",
+      "lang": "en-US"
+    },
+    "feel_match_ok_sad": {
+      "src": "./audio/en/feel_match_ok_sad.mp3",
+      "fallbackText": "Good job! I am sad!",
+      "lang": "en-US"
+    },
+    "feel_item_angry": {
+      "src": "./audio/en/roy_trial_item_angry.mp3",
+      "fallbackText": "I am angry!",
+      "lang": "en-US"
+    },
+    "feel_match_ok_angry": {
+      "src": "./audio/en/feel_match_ok_angry.mp3",
+      "fallbackText": "Super! I am angry!",
+      "lang": "en-US"
+    },
+    "feel_item_sleepy": {
+      "src": "./audio/en/roy_trial_item_sleepy.mp3",
+      "fallbackText": "I am sleepy.",
+      "lang": "en-US"
+    },
+    "feel_match_ok_sleepy": {
+      "src": "./audio/en/feel_match_ok_sleepy.mp3",
+      "fallbackText": "Awesome! I am sleepy!",
+      "lang": "en-US"
+    },
+    "feel_q1_prompt": {
+      "src": "./audio/en/feel_q1_prompt.mp3",
+      "fallbackText": "Look at this big smile! Can you say: I am happy?",
+      "lang": "en-US"
+    },
+    "feel_q1_example": {
+      "src": "./audio/en/roy_trial_q1_feeling_example.mp3",
+      "fallbackText": "You can say: I am happy!",
+      "lang": "en-US"
+    },
+    "feel_q2_prompt": {
+      "src": "./audio/en/feel_q2_prompt.mp3",
+      "fallbackText": "Oh no, look at the little tear! Can you say: I am sad?",
+      "lang": "en-US"
+    },
+    "feel_q2_example": {
+      "src": "./audio/en/feel_q2_example.mp3",
+      "fallbackText": "You can say: I am sad.",
+      "lang": "en-US"
+    },
+    "feel_fb_q2": {
+      "src": "./audio/en/feel_fb_q2.mp3",
+      "fallbackText": "Awesome English! Sending you a big HoneyBot hug!",
+      "lang": "en-US"
+    },
+    "feel_q3_prompt": {
+      "src": "./audio/en/feel_q3_prompt.mp3",
+      "fallbackText": "Yawn! Look at the moon! Can you say: I am sleepy?",
+      "lang": "en-US"
+    },
+    "feel_q3_example": {
+      "src": "./audio/en/feel_q3_example.mp3",
+      "fallbackText": "You can say: I am sleepy.",
+      "lang": "en-US"
+    },
+    "feel_fb_q3": {
+      "src": "./audio/en/feel_fb_q3.mp3",
+      "fallbackText": "Super job! You said I am sleepy so clearly!",
+      "lang": "en-US"
+    },
+    "feel_yn_prompt": {
+      "src": "./audio/en/feel_yn_prompt.mp3",
+      "fallbackText": "Look at the picture and listen! Is HoneyBot right? Tap Yes or No!",
+      "lang": "en-US"
+    },
+    "feel_yn_retry": {
+      "src": "./audio/en/feel_yn_retry.mp3",
+      "fallbackText": "Look closely and listen again! You can do it!",
+      "lang": "en-US"
+    },
+    "feel_yn_ok_happy": {
+      "src": "./audio/en/feel_yn_ok_happy.mp3",
+      "fallbackText": "Yes! Look at that big smile: I am happy!",
+      "lang": "en-US"
+    },
+    "feel_yn_ok_sleepy_joke": {
+      "src": "./audio/en/feel_yn_ok_sleepy_joke.mp3",
+      "fallbackText": "Haha! Good catch! Not angry, I am sleepy!",
+      "lang": "en-US"
+    },
+    "feel_yn_ok_sad": {
+      "src": "./audio/en/feel_yn_ok_sad.mp3",
+      "fallbackText": "Yes! That is right! I am sad.",
+      "lang": "en-US"
+    },
+    "feel_yn_ok_angry_joke": {
+      "src": "./audio/en/feel_yn_ok_angry_joke.mp3",
+      "fallbackText": "Haha! Silly HoneyBot! I am angry!",
+      "lang": "en-US"
+    },
+    "feel_yn_done": {
+      "src": "./audio/en/feel_yn_done.mp3",
+      "fallbackText": "Haha! You caught all my silly jokes! You are so smart!",
+      "lang": "en-US"
+    },
+    "feel_mem_prompt": {
+      "src": "./audio/en/feel_mem_prompt.mp3",
+      "fallbackText": "Let's play memory! Tap two cards to hear English and find the matching feelings!",
+      "lang": "en-US"
+    },
+    "feel_mem_match": {
+      "src": "./audio/en/feel_mem_match.mp3",
+      "fallbackText": "Yay! You found a pair!",
+      "lang": "en-US"
+    },
+    "feel_mem_done": {
+      "src": "./audio/en/feel_mem_done.mp3",
+      "fallbackText": "Woohoo! You found all the feeling pairs! Now let's speak English!",
+      "lang": "en-US"
+    },
+    "games_badge_earned": {
+      "src": "./audio/en/games_badge_earned.mp3",
+      "fallbackText": "Great job! You finished all the games and won your Games Badge!",
+      "lang": "en-US"
+    },
+    "feel_complete": {
+      "src": "./audio/en/feel_complete.mp3",
+      "fallbackText": "Hooray! You practiced your feelings in English! You are a Honey Speak star!",
+      "lang": "en-US"
+    },
+    "roy_trial_welcome": {
+      "src": "./audio/en/roy_trial_welcome.mp3",
+      "fallbackText": "Hey! Welcome to Royals! Let's review your first English class: emotions, your age, your favorite food, and your favorite animal. Ready?",
+      "lang": "en-US"
+    },
+    "roy_trial_complete": {
+      "src": "./audio/en/roy_trial_complete.mp3",
+      "fallbackText": "Awesome job! You reviewed emotions, numbers, your favorite food, and your favorite animal in English! Welcome to Happy English Royals!",
+      "lang": "en-US"
+    },
+    "roy_trial_match_prompt": {
+      "src": "./audio/en/roy_trial_match_prompt.mp3",
+      "fallbackText": "Listen and tap the matching picture!",
+      "lang": "en-US"
+    },
+    "roy_trial_match_retry": {
+      "src": "./audio/en/roy_trial_match_retry.mp3",
+      "fallbackText": "Close! Listen one more time and tap the match!",
+      "lang": "en-US"
+    },
+    "roy_trial_match_done": {
+      "src": "./audio/en/roy_trial_match_done.mp3",
+      "fallbackText": "Nice! You matched all four phrases! Now let's complete the blanks!",
+      "lang": "en-US"
+    },
+    "roy_trial_item_happy": {
+      "src": "./audio/en/roy_trial_item_happy.mp3",
+      "fallbackText": "I am happy!",
+      "lang": "en-US"
+    },
+    "roy_trial_ok_happy": {
+      "src": "./audio/en/roy_trial_ok_happy.mp3",
+      "fallbackText": "Yes! I am happy!",
+      "lang": "en-US"
+    },
+    "roy_trial_item_fav_pizza": {
+      "src": "./audio/en/roy_trial_item_fav_pizza.mp3",
+      "fallbackText": "My favorite food is pizza!",
+      "lang": "en-US"
+    },
+    "roy_trial_ok_fav_pizza": {
+      "src": "./audio/en/roy_trial_ok_fav_pizza.mp3",
+      "fallbackText": "Yum! My favorite food is pizza!",
+      "lang": "en-US"
+    },
+    "roy_trial_item_fav_dog": {
+      "src": "./audio/en/roy_trial_item_fav_dog.mp3",
+      "fallbackText": "My favorite animal is a dog!",
+      "lang": "en-US"
+    },
+    "roy_trial_ok_fav_dog": {
+      "src": "./audio/en/roy_trial_ok_fav_dog.mp3",
+      "fallbackText": "Awesome! My favorite animal is a dog!",
+      "lang": "en-US"
+    },
+    "roy_trial_item_sleepy": {
+      "src": "./audio/en/roy_trial_item_sleepy.mp3",
+      "fallbackText": "I am sleepy!",
+      "lang": "en-US"
+    },
+    "roy_trial_ok_sleepy": {
+      "src": "./audio/en/roy_trial_ok_sleepy.mp3",
+      "fallbackText": "Yes! I am sleepy!",
+      "lang": "en-US"
+    },
+    "roy_trial_blank_prompt": {
+      "src": "./audio/en/roy_trial_blank_prompt.mp3",
+      "fallbackText": "Type or tap a word to complete each sentence about you!",
+      "lang": "en-US"
+    },
+    "roy_trial_blank_done": {
+      "src": "./audio/en/roy_trial_blank_done.mp3",
+      "fallbackText": "Amazing! You completed all five sentences in English!",
+      "lang": "en-US"
+    },
+    "roy_trial_blank_q1": {
+      "src": "./audio/en/roy_trial_blank_q1.mp3",
+      "fallbackText": "How are you today?",
+      "lang": "en-US"
+    },
+    "roy_trial_blank_q5": {
+      "src": "./audio/en/roy_trial_blank_q5.mp3",
+      "fallbackText": "Do you like pizza?",
+      "lang": "en-US"
+    },
+    "roy_trial_yn_prompt": {
+      "src": "./audio/en/roy_trial_yn_prompt.mp3",
+      "fallbackText": "Look at the picture and listen! Does it match? Tap Yes or No!",
+      "lang": "en-US"
+    },
+    "roy_trial_yn_done": {
+      "src": "./audio/en/roy_trial_yn_done.mp3",
+      "fallbackText": "Great focus! You got them all right!",
+      "lang": "en-US"
+    },
+    "roy_trial_yn_retry": {
+      "src": "./audio/en/roy_trial_yn_retry.mp3",
+      "fallbackText": "Look closely at the picture and listen again! Try again!",
+      "lang": "en-US"
+    },
+    "roy_trial_yn_ok_happy": {
+      "src": "./audio/en/roy_trial_yn_ok_happy.mp3",
+      "fallbackText": "Yes! Big smile — I am happy!",
+      "lang": "en-US"
+    },
+    "roy_trial_item_fav_cat": {
+      "src": "./audio/en/roy_trial_item_fav_cat.mp3",
+      "fallbackText": "My favorite animal is a cat!",
+      "lang": "en-US"
+    },
+    "roy_trial_yn_ok_dog": {
+      "src": "./audio/en/roy_trial_yn_ok_dog.mp3",
+      "fallbackText": "Nice catch! Not a cat — that is a dog!",
+      "lang": "en-US"
+    },
+    "roy_trial_yn_ok_pizza": {
+      "src": "./audio/en/roy_trial_yn_ok_pizza.mp3",
+      "fallbackText": "Yes! Yum — my favorite food is pizza!",
+      "lang": "en-US"
+    },
+    "roy_trial_item_angry": {
+      "src": "./audio/en/roy_trial_item_angry.mp3",
+      "fallbackText": "I am angry!",
+      "lang": "en-US"
+    },
+    "roy_trial_yn_ok_sleepy": {
+      "src": "./audio/en/roy_trial_yn_ok_sleepy.mp3",
+      "fallbackText": "Sharp eyes! Not angry — I am sleepy!",
+      "lang": "en-US"
+    },
+    "roy_trial_q1_feeling_prompt": {
+      "src": "./audio/en/roy_trial_q1_feeling_prompt.mp3",
+      "fallbackText": "Hi! How are you today?",
+      "lang": "en-US"
+    },
+    "roy_trial_q1_feeling_example": {
+      "src": "./audio/en/roy_trial_q1_feeling_example.mp3",
+      "fallbackText": "You can say: I am happy!",
+      "lang": "en-US"
+    },
+    "roy_trial_fb_q1_pos": {
+      "src": "./audio/en/roy_trial_fb_q1_pos.mp3",
+      "fallbackText": "Awesome! I am happy to hear that!",
+      "lang": "en-US"
+    },
+    "roy_trial_fb_q1_other": {
+      "src": "./audio/en/roy_trial_fb_q1_other.mp3",
+      "fallbackText": "Great English! Thanks for sharing how you feel!",
+      "lang": "en-US"
+    },
+    "roy_trial_q2_prompt": {
+      "src": "./audio/en/roy_trial_q2_prompt.mp3",
+      "fallbackText": "How old are you?",
+      "lang": "en-US"
+    },
+    "roy_trial_q2_example": {
+      "src": "./audio/en/roy_trial_q2_example.mp3",
+      "fallbackText": "You can say: I am eleven years old.",
+      "lang": "en-US"
+    },
+    "roy_trial_fb_q2": {
+      "src": "./audio/en/roy_trial_fb_q2.mp3",
+      "fallbackText": "Awesome! You said your age clearly in English!",
+      "lang": "en-US"
+    },
+    "roy_trial_q3_fav_food_prompt": {
+      "src": "./audio/en/roy_trial_q3_fav_food_prompt.mp3",
+      "fallbackText": "What is your favorite food?",
+      "lang": "en-US"
+    },
+    "roy_trial_q3_fav_food_example": {
+      "src": "./audio/en/roy_trial_q3_fav_food_example.mp3",
+      "fallbackText": "You can say: My favorite food is pizza!",
+      "lang": "en-US"
+    },
+    "roy_trial_fb_q3": {
+      "src": "./audio/en/roy_trial_fb_q3.mp3",
+      "fallbackText": "Yum! My favorite food is delicious too! Great English!",
+      "lang": "en-US"
+    },
+    "roy_trial_q4_fav_animal_prompt": {
+      "src": "./audio/en/roy_trial_q4_fav_animal_prompt.mp3",
+      "fallbackText": "What is your favorite animal?",
+      "lang": "en-US"
+    },
+    "roy_trial_q4_fav_animal_example": {
+      "src": "./audio/en/roy_trial_q4_fav_animal_example.mp3",
+      "fallbackText": "You can say: My favorite animal is a dog!",
+      "lang": "en-US"
+    },
+    "roy_trial_fb_q4": {
+      "src": "./audio/en/roy_trial_fb_q4.mp3",
+      "fallbackText": "Cool animal! You said it super clearly in English!",
+      "lang": "en-US"
+    },
+    "roy_trial_q5_like_prompt": {
+      "src": "./audio/en/roy_trial_q5_like_prompt.mp3",
+      "fallbackText": "Last question! Do you like pizza?",
+      "lang": "en-US"
+    },
+    "roy_trial_q5_like_example": {
+      "src": "./audio/en/roy_trial_q5_like_example.mp3",
+      "fallbackText": "You can say: Yes, I like pizza! Or: No, I don't like pizza!",
+      "lang": "en-US"
+    },
+    "roy_trial_fb_q5_yes": {
+      "src": "./audio/en/roy_trial_fb_q5_yes.mp3",
+      "fallbackText": "Awesome! Yes, I like pizza! You finished your Royals review!",
+      "lang": "en-US"
+    },
+    "roy_trial_fb_q5_no": {
+      "src": "./audio/en/roy_trial_fb_q5_no.mp3",
+      "fallbackText": "Great answer! No, I don't like pizza! You finished your Royals review!",
+      "lang": "en-US"
+    },
+    "practice_intro": {
+      "src": "./audio/en/practice_intro.mp3",
+      "fallbackText": "Time to speak! Tap the microphone and say it!",
+      "lang": "en-US"
+    },
+    "roy_trial_retry": {
+      "src": "./audio/en/roy_trial_retry.mp3",
+      "fallbackText": "Nice try! Listen to the example and say it one more time!",
+      "lang": "en-US"
+    },
+    "fb_try_again": {
+      "src": "./audio/en/fb_try_again.mp3",
+      "fallbackText": "Almost! Try one of the words below!",
+      "lang": "en-US"
+    },
+    "media_song1": {
+      "src": "./audio/en/media_song1.mp3",
+      "fallbackText": "Watch and sing the song! When it finishes, tap Next.",
+      "lang": "en-US"
+    },
+    "media_song2": {
+      "src": "./audio/en/media_song2.mp3",
+      "fallbackText": "Here comes the next song! Watch and sing along.",
+      "lang": "en-US"
+    },
+    "media_story": {
+      "src": "./audio/en/media_story.mp3",
+      "fallbackText": "Story time! Watch the mini-story, then tap Next to play.",
+      "lang": "en-US"
+    },
+    "fb_word_happy": {
+      "src": "./audio/en/fb_word_happy.mp3",
+      "fallbackText": "happy",
+      "lang": "en-US"
+    },
+    "fb_word_sad": {
+      "src": "./audio/en/fb_word_sad.mp3",
+      "fallbackText": "sad",
+      "lang": "en-US"
+    },
+    "fb_word_angry": {
+      "src": "./audio/en/fb_word_angry.mp3",
+      "fallbackText": "angry",
+      "lang": "en-US"
+    },
+    "fb_word_sleepy": {
+      "src": "./audio/en/fb_word_sleepy.mp3",
+      "fallbackText": "sleepy",
+      "lang": "en-US"
+    },
+    "fb_word_good": {
+      "src": "./audio/en/fb_word_good.mp3",
+      "fallbackText": "good",
+      "lang": "en-US"
+    },
+    "fb_word_great": {
+      "src": "./audio/en/fb_word_great.mp3",
+      "fallbackText": "great",
+      "lang": "en-US"
+    },
+    "fb_word_eight": {
+      "src": "./audio/en/fb_word_eight.mp3",
+      "fallbackText": "eight",
+      "lang": "en-US"
+    },
+    "fb_word_nine": {
+      "src": "./audio/en/fb_word_nine.mp3",
+      "fallbackText": "nine",
+      "lang": "en-US"
+    },
+    "fb_word_ten": {
+      "src": "./audio/en/fb_word_ten.mp3",
+      "fallbackText": "ten",
+      "lang": "en-US"
+    },
+    "fb_word_eleven": {
+      "src": "./audio/en/fb_word_eleven.mp3",
+      "fallbackText": "eleven",
+      "lang": "en-US"
+    },
+    "fb_word_twelve": {
+      "src": "./audio/en/fb_word_twelve.mp3",
+      "fallbackText": "twelve",
+      "lang": "en-US"
+    },
+    "fb_word_thirteen": {
+      "src": "./audio/en/fb_word_thirteen.mp3",
+      "fallbackText": "thirteen",
+      "lang": "en-US"
+    },
+    "fb_word_pizza": {
+      "src": "./audio/en/fb_word_pizza.mp3",
+      "fallbackText": "pizza",
+      "lang": "en-US"
+    },
+    "fb_word_tacos": {
+      "src": "./audio/en/fb_word_tacos.mp3",
+      "fallbackText": "tacos",
+      "lang": "en-US"
+    },
+    "fb_word_pasta": {
+      "src": "./audio/en/fb_word_pasta.mp3",
+      "fallbackText": "pasta",
+      "lang": "en-US"
+    },
+    "fb_word_ice_cream": {
+      "src": "./audio/en/fb_word_ice_cream.mp3",
+      "fallbackText": "ice cream",
+      "lang": "en-US"
+    },
+    "fb_word_chicken": {
+      "src": "./audio/en/fb_word_chicken.mp3",
+      "fallbackText": "chicken",
+      "lang": "en-US"
+    },
+    "fb_word_sushi": {
+      "src": "./audio/en/fb_word_sushi.mp3",
+      "fallbackText": "sushi",
+      "lang": "en-US"
+    },
+    "fb_word_dog": {
+      "src": "./audio/en/fb_word_dog.mp3",
+      "fallbackText": "dog",
+      "lang": "en-US"
+    },
+    "fb_word_cat": {
+      "src": "./audio/en/fb_word_cat.mp3",
+      "fallbackText": "cat",
+      "lang": "en-US"
+    },
+    "fb_word_lion": {
+      "src": "./audio/en/fb_word_lion.mp3",
+      "fallbackText": "lion",
+      "lang": "en-US"
+    },
+    "fb_word_dolphin": {
+      "src": "./audio/en/fb_word_dolphin.mp3",
+      "fallbackText": "dolphin",
+      "lang": "en-US"
+    },
+    "fb_word_horse": {
+      "src": "./audio/en/fb_word_horse.mp3",
+      "fallbackText": "horse",
+      "lang": "en-US"
+    },
+    "fb_word_panda": {
+      "src": "./audio/en/fb_word_panda.mp3",
+      "fallbackText": "panda",
+      "lang": "en-US"
+    },
+    "fb_word_like": {
+      "src": "./audio/en/fb_word_like.mp3",
+      "fallbackText": "like",
+      "lang": "en-US"
+    },
+    "fb_word_don_t_like": {
+      "src": "./audio/en/fb_word_don_t_like.mp3",
+      "fallbackText": "don't like",
+      "lang": "en-US"
+    },
+    "fb_word_love": {
+      "src": "./audio/en/fb_word_love.mp3",
+      "fallbackText": "love",
+      "lang": "en-US"
+    },
+    "fb_sent_i_am_sad": {
+      "src": "./audio/en/fb_sent_i_am_sad.mp3",
+      "fallbackText": "I am sad!",
+      "lang": "en-US"
+    },
+    "fb_sent_i_am_good": {
+      "src": "./audio/en/fb_sent_i_am_good.mp3",
+      "fallbackText": "I am good!",
+      "lang": "en-US"
+    },
+    "fb_sent_i_am_great": {
+      "src": "./audio/en/fb_sent_i_am_great.mp3",
+      "fallbackText": "I am great!",
+      "lang": "en-US"
+    },
+    "fb_sent_age_8": {
+      "src": "./audio/en/fb_sent_age_8.mp3",
+      "fallbackText": "I am eight years old.",
+      "lang": "en-US"
+    },
+    "fb_sent_age_9": {
+      "src": "./audio/en/fb_sent_age_9.mp3",
+      "fallbackText": "I am nine years old.",
+      "lang": "en-US"
+    },
+    "fb_sent_age_10": {
+      "src": "./audio/en/fb_sent_age_10.mp3",
+      "fallbackText": "I am ten years old.",
+      "lang": "en-US"
+    },
+    "fb_sent_age_11": {
+      "src": "./audio/en/fb_sent_age_11.mp3",
+      "fallbackText": "I am eleven years old.",
+      "lang": "en-US"
+    },
+    "fb_sent_age_12": {
+      "src": "./audio/en/fb_sent_age_12.mp3",
+      "fallbackText": "I am twelve years old.",
+      "lang": "en-US"
+    },
+    "fb_sent_age_13": {
+      "src": "./audio/en/fb_sent_age_13.mp3",
+      "fallbackText": "I am thirteen years old.",
+      "lang": "en-US"
+    },
+    "fb_sent_food_tacos": {
+      "src": "./audio/en/fb_sent_food_tacos.mp3",
+      "fallbackText": "My favorite food is tacos!",
+      "lang": "en-US"
+    },
+    "fb_sent_food_pasta": {
+      "src": "./audio/en/fb_sent_food_pasta.mp3",
+      "fallbackText": "My favorite food is pasta!",
+      "lang": "en-US"
+    },
+    "fb_sent_food_ice_cream": {
+      "src": "./audio/en/fb_sent_food_ice_cream.mp3",
+      "fallbackText": "My favorite food is ice cream!",
+      "lang": "en-US"
+    },
+    "fb_sent_food_chicken": {
+      "src": "./audio/en/fb_sent_food_chicken.mp3",
+      "fallbackText": "My favorite food is chicken!",
+      "lang": "en-US"
+    },
+    "fb_sent_food_sushi": {
+      "src": "./audio/en/fb_sent_food_sushi.mp3",
+      "fallbackText": "My favorite food is sushi!",
+      "lang": "en-US"
+    },
+    "fb_sent_animal_lion": {
+      "src": "./audio/en/fb_sent_animal_lion.mp3",
+      "fallbackText": "My favorite animal is a lion!",
+      "lang": "en-US"
+    },
+    "fb_sent_animal_dolphin": {
+      "src": "./audio/en/fb_sent_animal_dolphin.mp3",
+      "fallbackText": "My favorite animal is a dolphin!",
+      "lang": "en-US"
+    },
+    "fb_sent_animal_horse": {
+      "src": "./audio/en/fb_sent_animal_horse.mp3",
+      "fallbackText": "My favorite animal is a horse!",
+      "lang": "en-US"
+    },
+    "fb_sent_animal_panda": {
+      "src": "./audio/en/fb_sent_animal_panda.mp3",
+      "fallbackText": "My favorite animal is a panda!",
+      "lang": "en-US"
+    },
+    "fb_sent_i_like_pizza": {
+      "src": "./audio/en/fb_sent_i_like_pizza.mp3",
+      "fallbackText": "I like pizza!",
+      "lang": "en-US"
+    },
+    "fb_sent_i_dont_like_pizza": {
+      "src": "./audio/en/fb_sent_i_dont_like_pizza.mp3",
+      "fallbackText": "I don't like pizza!",
+      "lang": "en-US"
+    },
+    "fb_sent_i_love_pizza": {
+      "src": "./audio/en/fb_sent_i_love_pizza.mp3",
+      "fallbackText": "I love pizza!",
+      "lang": "en-US"
+    },
+    "roy_trial_match_prompt_es": {
+      "src": "./audio/es/roy_trial_match_prompt_es.mp3",
+      "fallbackText": "Escucha cada frase corta de la clase de ayer y toca la imagen correcta.",
+      "lang": "es-MX"
+    },
+    "roy_trial_blank_prompt_es": {
+      "src": "./audio/es/roy_trial_blank_prompt_es.mp3",
+      "fallbackText": "Lee la pregunta, escribe tu respuesta en el espacio o toca una palabra del banco.",
+      "lang": "es-MX"
+    },
+    "roy_trial_yn_prompt_es": {
+      "src": "./audio/es/roy_trial_yn_prompt_es.mp3",
+      "fallbackText": "Mira la imagen, escucha la frase y decide si coincide o es falsa.",
+      "lang": "es-MX"
+    },
+    "games_badge_earned_es": {
+      "src": "./audio/es/games_badge_earned_es.mp3",
+      "fallbackText": "¡Lo lograste! Terminaste todos los juegos y ganaste tu insignia. Ahora puedes hacer el reto de hablar con papá o mamá.",
+      "lang": "es-MX"
+    },
+    "practice_intro_es": {
+      "src": "./audio/es/practice_intro_es.mp3",
+      "fallbackText": "¡Hora de hablar! Escucha la pregunta, toca el micrófono y responde fuerte.",
+      "lang": "es-MX"
+    },
+    "complete_outro_es": {
+      "src": "./audio/es/complete_outro_es.mp3",
+      "fallbackText": "¡Excelente trabajo! Terminaste toda tu práctica de hoy.",
+      "lang": "es-MX"
+    },
+    "media_song1_es": {
+      "src": "./audio/es/media_song1_es.mp3",
+      "fallbackText": "¡Mira y canta esta canción! Cuando termine, toca Siguiente.",
+      "lang": "es-MX"
+    },
+    "media_song2_es": {
+      "src": "./audio/es/media_song2_es.mp3",
+      "fallbackText": "¡Aquí viene la siguiente canción! Mira y canta.",
+      "lang": "es-MX"
+    },
+    "media_story_es": {
+      "src": "./audio/es/media_story_es.mp3",
+      "fallbackText": "¡Hora de la mini-historia! Mírala con atención y al terminar toca Siguiente para jugar.",
+      "lang": "es-MX"
+    },
+    "feel_match_prompt_es": {
+      "src": "./audio/es/feel_match_prompt_es.mp3",
+      "fallbackText": "Escucha a HoneyBot y toca la carita que corresponde.",
+      "lang": "es-MX"
+    },
+    "feel_yn_prompt_es": {
+      "src": "./audio/es/feel_yn_prompt_es.mp3",
+      "fallbackText": "Mira el dibujo, escucha a HoneyBot y dime si tiene razón o está haciendo una broma.",
+      "lang": "es-MX"
+    },
+    "feel_mem_prompt_es": {
+      "src": "./audio/es/feel_mem_prompt_es.mp3",
+      "fallbackText": "Voltea las cartas, escucha la frase en inglés y encuentra las cuatro parejas.",
+      "lang": "es-MX"
+    }
+  }
+}

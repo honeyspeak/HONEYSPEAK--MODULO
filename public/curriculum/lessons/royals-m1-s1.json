@@ -1,0 +1,135 @@
+{
+  "id": "royals-m1-s1",
+  "moduleId": "royals-module-1",
+  "week": 1,
+  "title": "Royals — Daily Life & Preferences",
+  "subtitle": "Practice complete sentences about your day, favorites, and hobbies!",
+  "welcomeAudioId": "roy_m1_s1_welcome",
+  "welcomeText": "Welcome Royal! Let's practice confident full sentences in English. Ready?",
+  "completionAudioId": "roy_m1_s1_complete",
+  "completionText": "Brilliant job, Royal! You completed Session 1!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Good effort! Try saying a complete sentence!",
+  "questions": [
+    {
+      "id": "roy_q1",
+      "order": 1,
+      "visualType": "feelings",
+      "promptText": "How has your day been so far?",
+      "promptAudioId": "roy_m1_s1_q1",
+      "exampleText": "My day has been great because I played with my friends!",
+      "exampleAudioId": "roy_m1_s1_q1_ex",
+      "parentTipEs": "Anima a dar una oración completa: “My day has been good / great / busy / fun”.",
+      "quickChoices": [
+        { "label": "Great day", "spokenValue": "My day has been great", "icon": "star" },
+        { "label": "Good day", "spokenValue": "My day has been good", "icon": "smile" },
+        { "label": "Fun day", "spokenValue": "My day has been fun", "icon": "spark" },
+        { "label": "Busy day", "spokenValue": "My day has been busy", "icon": "clock" }
+      ],
+      "rules": [
+        {
+          "id": "day_any",
+          "keywords": ["great", "good", "fun", "nice", "awesome", "happy", "busy", "tired", "okay", "ok", "fine", "day", "been", "amazing"],
+          "feedbackText": "Awesome answer! Great confidence!",
+          "feedbackAudioId": "roy_m1_s1_fb1"
+        }
+      ]
+    },
+    {
+      "id": "roy_q2",
+      "order": 2,
+      "visualType": "morning_routine",
+      "promptText": "What is the first thing you do after waking up?",
+      "promptAudioId": "roy_m1_s1_q2",
+      "exampleText": "First, I brush my teeth and get dressed!",
+      "exampleAudioId": "roy_m1_s1_q2_ex",
+      "parentTipEs": "Pueden usar conectores como “First, I…” o “After waking up, I…”.",
+      "quickChoices": [
+        { "label": "Brush my teeth", "spokenValue": "First I brush my teeth", "icon": "spark" },
+        { "label": "Wash my face", "spokenValue": "First I wash my face", "icon": "drop" },
+        { "label": "Eat breakfast", "spokenValue": "First I eat breakfast", "icon": "food" },
+        { "label": "Get dressed", "spokenValue": "First I get dressed", "icon": "shirt" }
+      ],
+      "rules": [
+        {
+          "id": "first_routine",
+          "keywords": ["first", "brush", "teeth", "wash", "face", "shower", "breakfast", "eat", "dressed", "bed", "water", "school", "wake"],
+          "feedbackText": "Well said! Clear and natural English!",
+          "feedbackAudioId": "roy_m1_s1_fb2"
+        }
+      ]
+    },
+    {
+      "id": "roy_q3",
+      "order": 3,
+      "visualType": "food",
+      "promptText": "What would you love to eat for dinner tonight?",
+      "promptAudioId": "roy_m1_s1_q3",
+      "exampleText": "I would love to eat pasta and salad tonight!",
+      "exampleAudioId": "roy_m1_s1_q3_ex",
+      "parentTipEs": "Pueden practicar “I would love to eat…” o “I want to eat…”.",
+      "quickChoices": [
+        { "label": "Pizza", "spokenValue": "I would love to eat pizza", "icon": "pizza" },
+        { "label": "Tacos", "spokenValue": "I would love to eat tacos", "icon": "food" },
+        { "label": "Pasta", "spokenValue": "I would love to eat pasta", "icon": "food" },
+        { "label": "Chicken", "spokenValue": "I would love to eat chicken", "icon": "food" }
+      ],
+      "rules": [
+        {
+          "id": "dinner_any",
+          "keywords": ["pizza", "taco", "tacos", "pasta", "chicken", "burger", "sushi", "salad", "soup", "sandwich", "rice", "meat", "fish", "eat", "love", "want", "dinner"],
+          "feedbackText": "Sounds tasty! Great sentence structure!",
+          "feedbackAudioId": "roy_m1_s1_fb3"
+        }
+      ]
+    },
+    {
+      "id": "roy_q4",
+      "order": 4,
+      "visualType": "wearing",
+      "promptText": "Describe your favorite outfit to wear on weekends.",
+      "promptAudioId": "roy_m1_s1_q4",
+      "exampleText": "On weekends I love wearing a hoodie, jeans, and sneakers!",
+      "exampleAudioId": "roy_m1_s1_q4_ex",
+      "parentTipEs": "Anima a mencionar colores y prendas: “I like wearing a black hoodie and jeans”.",
+      "quickChoices": [
+        { "label": "T-shirt & jeans", "spokenValue": "I like wearing a t-shirt and jeans", "icon": "shirt" },
+        { "label": "Hoodie & sneakers", "spokenValue": "I like wearing a hoodie and sneakers", "icon": "jacket" },
+        { "label": "Dress & shoes", "spokenValue": "I like wearing a dress and shoes", "icon": "dress" },
+        { "label": "Shorts & cap", "spokenValue": "I like wearing shorts and a hat", "icon": "hat" }
+      ],
+      "rules": [
+        {
+          "id": "outfit_any",
+          "keywords": ["wear", "wearing", "shirt", "t-shirt", "tshirt", "jeans", "pants", "shorts", "hoodie", "jacket", "dress", "skirt", "shoes", "sneakers", "hat", "cap", "sweater", "comfortable"],
+          "feedbackText": "Stylish choice! Excellent description!",
+          "feedbackAudioId": "roy_m1_s1_fb4"
+        }
+      ]
+    },
+    {
+      "id": "roy_q5",
+      "order": 5,
+      "visualType": "jump",
+      "promptText": "What fun activity do you enjoy after school?",
+      "promptAudioId": "roy_m1_s1_q5",
+      "exampleText": "After school I enjoy playing soccer and listening to music!",
+      "exampleAudioId": "roy_m1_s1_q5_ex",
+      "parentTipEs": "Cualquier actividad vale: play soccer, draw, read, dance, play video games, ride a bike, swim.",
+      "quickChoices": [
+        { "label": "Play sports", "spokenValue": "I enjoy playing soccer", "icon": "ball" },
+        { "label": "Draw / Art", "spokenValue": "I enjoy drawing", "icon": "art" },
+        { "label": "Music / Dance", "spokenValue": "I enjoy listening to music", "icon": "music" },
+        { "label": "Games / Read", "spokenValue": "I enjoy playing games", "icon": "star" }
+      ],
+      "rules": [
+        {
+          "id": "hobby_any",
+          "keywords": ["play", "playing", "soccer", "football", "basketball", "swim", "swimming", "draw", "drawing", "paint", "music", "dance", "dancing", "read", "reading", "games", "video", "bike", "friends", "watch", "enjoy", "like", "love"],
+          "feedbackText": "Fantastic! You spoke clearly and fluently!",
+          "feedbackAudioId": "roy_m1_s1_fb5"
+        }
+      ]
+    }
+  ]
+}

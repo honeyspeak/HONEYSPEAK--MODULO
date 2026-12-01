@@ -1,0 +1,178 @@
+{
+  "brand": "Happy English",
+  "program": "Honey Speak",
+  "schemaVersion": "2.1.0",
+  "defaultLessonId": "honeybees-i-am-wearing",
+  "modules": [
+    {
+      "id": "honeybees-module-1",
+      "program": "honeybees",
+      "moduleNumber": 1,
+      "totalSessions": 10,
+      "title": "HoneyBees — Módulo 1",
+      "ageRange": "4–7",
+      "lessons": [
+        {
+          "id": "honeybees-survival-english-review",
+          "week": 1,
+          "title": "HoneyBees — Survival English Review",
+          "shortTitle": "Survival English",
+          "level": "Pre-A1",
+          "questionCount": 7,
+          "targetStructure": "I'm ... / I like ... / I want ... / I have got ... / I can ...",
+          "vocabulary": ["happy", "pizza", "water", "pencil", "jump"],
+          "canDoEs": "Responde preguntas básicas sobre cómo se siente, gustos y acciones.",
+          "file": "./curriculum/lessons/honeybees-survival-english-review.json"
+        },
+        {
+          "id": "honeybees-morning-routines",
+          "week": 2,
+          "title": "HoneyBees — Morning Routines",
+          "shortTitle": "Morning Routines",
+          "level": "Pre-A1",
+          "questionCount": 5,
+          "targetStructure": "First I ..., then I ...",
+          "vocabulary": ["wake up", "wash my face", "brush my teeth", "eat breakfast", "get dressed", "go to school"],
+          "canDoEs": "Cuenta su rutina de la mañana en orden usando frases en inglés.",
+          "file": "./curriculum/lessons/honeybees-morning-routines.json"
+        },
+        {
+          "id": "honeybees-i-am-wearing",
+          "week": 3,
+          "title": "HoneyBees — I Am Wearing",
+          "shortTitle": "I Am Wearing",
+          "level": "Pre-A1",
+          "questionCount": 6,
+          "targetStructure": "I am wearing ...",
+          "vocabulary": ["t-shirt", "pants", "shoes", "dress", "hat", "jacket"],
+          "canDoEs": "Describe las prendas de ropa que trae puestas en inglés.",
+          "file": "./curriculum/lessons/honeybees-i-am-wearing.json"
+        }
+      ]
+    },
+    {
+      "id": "honeybees-trial",
+      "program": "honeybees",
+      "moduleNumber": 0,
+      "totalSessions": 4,
+      "title": "HoneyBees — Clases Muestra",
+      "ageRange": "4–7",
+      "lessons": [
+        {
+          "id": "honeybees-i-am-feelings",
+          "week": 1,
+          "title": "HoneyBees — I Am (Feelings)",
+          "shortTitle": "I Am (Feelings)",
+          "level": "Pre-A1",
+          "questionCount": 4,
+          "targetStructure": "I am ...",
+          "vocabulary": ["happy", "sad", "angry", "sleepy"],
+          "canDoEs": "Expresa cómo se siente hoy en inglés.",
+          "file": "./curriculum/lessons/honeybees-i-am-feelings.json"
+        }
+      ]
+    },
+    {
+      "id": "honeybees-module-2",
+      "program": "honeybees",
+      "moduleNumber": 2,
+      "totalSessions": 10,
+      "title": "HoneyBees — Módulo 2",
+      "ageRange": "4–7",
+      "lessons": []
+    },
+    {
+      "id": "explorers-trial",
+      "program": "explorers",
+      "moduleNumber": 0,
+      "totalSessions": 4,
+      "title": "Explorers — Clases Muestra",
+      "ageRange": "7–10",
+      "lessons": []
+    },
+    {
+      "id": "explorers-module-1",
+      "program": "explorers",
+      "moduleNumber": 1,
+      "totalSessions": 10,
+      "title": "Explorers — Módulo 1",
+      "ageRange": "7–10",
+      "lessons": [
+        {
+          "id": "explorers-m1-s1",
+          "week": 1,
+          "title": "Explorers — About Me & Favorites",
+          "shortTitle": "About Me",
+          "level": "A1",
+          "questionCount": 5,
+          "targetStructure": "I am ... / My favorite ... is ... / I like ...",
+          "vocabulary": ["happy", "excited", "pizza", "juice", "brush my teeth", "t-shirt"],
+          "canDoEs": "Comparte sus sentimientos, comida favorita, rutina y ropa en inglés.",
+          "file": "./curriculum/lessons/explorers-m1-s1.json"
+        }
+      ]
+    },
+    {
+      "id": "explorers-module-2",
+      "program": "explorers",
+      "moduleNumber": 2,
+      "totalSessions": 10,
+      "title": "Explorers — Módulo 2",
+      "ageRange": "7–10",
+      "lessons": []
+    },
+    {
+      "id": "royals-trial",
+      "program": "royals",
+      "moduleNumber": 0,
+      "totalSessions": 4,
+      "title": "Royals — Clases Muestra",
+      "ageRange": "8–13",
+      "lessons": [
+        {
+          "id": "royals-trial-this-is-me",
+          "week": 1,
+          "title": "Royals — This Is Me!",
+          "shortTitle": "This Is Me!",
+          "level": "Starter (A0)",
+          "questionCount": 5,
+          "targetStructure": "I am (emotions & age) / My favorite food & animal is ... / I like & I don't like",
+          "vocabulary": ["happy", "sad", "angry", "sleepy", "numbers 8–13", "pizza", "dog", "cat"],
+          "canDoEs": "Repasa emociones, edad/números, comida favorita, animal favorito y gustos llenando espacios y hablando.",
+          "file": "./curriculum/lessons/royals-trial-this-is-me.json"
+        }
+      ]
+    },
+    {
+      "id": "royals-module-1",
+      "program": "royals",
+      "moduleNumber": 1,
+      "totalSessions": 10,
+      "title": "Royals — Módulo 1",
+      "ageRange": "10–13",
+      "lessons": [
+        {
+          "id": "royals-m1-s1",
+          "week": 1,
+          "title": "Royals — Daily Life & Preferences",
+          "shortTitle": "Daily Life",
+          "level": "A1+",
+          "questionCount": 5,
+          "targetStructure": "My day has been ... / First, I ... / I would love to ...",
+          "vocabulary": ["great", "brush my teeth", "pasta", "hoodie & sneakers", "play soccer"],
+          "canDoEs": "Forma oraciones completas sobre su día, gustos y actividades.",
+          "file": "./curriculum/lessons/royals-m1-s1.json"
+        }
+      ]
+    },
+    {
+      "id": "royals-module-2",
+      "program": "royals",
+      "moduleNumber": 2,
+      "totalSessions": 10,
+      "title": "Royals — Módulo 2",
+      "ageRange": "10–13",
+      "lessons": []
+    }
+  ]
+}

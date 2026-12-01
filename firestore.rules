@@ -1,0 +1,627 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================
+    // Global Hardened Primitives
+    // =========================================================
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidGroupCode(code) {
+      return code is string && code.size() >= 3 && code.size() <= 24 && code.matches('^[A-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalHttpsUrl(url) {
+      return url is string && url.size() <= 500 && (url == '' || url.matches('^https://.*'));
+    }
+
+    function isValidOptionalEmail(email) {
+      return email is string && email.size() <= 120 &&
+        (email == '' || email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'));
+    }
+
+    function isValidOptionalUidList(data) {
+      return !('assignedTeacherUids' in data) || (
+        data.assignedTeacherUids is list &&
+        data.assignedTeacherUids.size() <= 10 &&
+        (data.assignedTeacherUids.size() == 0 || isValidId(data.assignedTeacherUids[0]))
+      );
+    }
+
+    // Deterministic teacher doc ID derived from verified Google email
+    function currentTeacherDocId() {
+      return request.auth.token.email.lower().replace('[^a-z0-9]', '_');
+    }
+
+    // Bootstrapped primary Happy English administrator (verified email required)
+    function isPrimaryAdmin() {
+      return isVerifiedUser() && request.auth.token.email.lower() == 'ale._.bai@hotmail.com';
+    }
+
+    // Active invited teacher verified live against /teachers/{currentTeacherDocId()}
+    // IMPORTANT: Never called inside `allow list` rules (Pillar 8).
+    function isActiveInvitedTeacher() {
+      return isVerifiedUser() &&
+        exists(/databases/$(database)/documents/teachers/$(currentTeacherDocId())) &&
+        get(/databases/$(database)/documents/teachers/$(currentTeacherDocId())).data.active == true;
+    }
+
+    // Active invited teacher with grading permissions (blocks classes_only teachers from student PII/grades)
+    // IMPORTANT: Never called inside `allow list` rules (Pillar 8).
+    function isActiveGroupTeacher() {
+      return isActiveInvitedTeacher() && (
+        !('accessScope' in get(/databases/$(database)/documents/teachers/$(currentTeacherDocId())).data) ||
+        get(/databases/$(database)/documents/teachers/$(currentTeacherDocId())).data.accessScope == 'group_teacher'
+      );
+    }
+
+    function isTeacherAssignedToGroup(groupCode) {
+      return isActiveInvitedTeacher() &&
+        groupCode in get(/databases/$(database)/documents/teachers/$(currentTeacherDocId())).data.assignedGroupCodes;
+    }
+
+    // =========================================================
+    // Validation Blueprints (Anti-Update-Gap)
+    // =========================================================
+    function isValidTeacherProfile(data, teacherId) {
+      return data.keys().hasAll([
+          'teacherId', 'uid', 'displayName', 'email', 'role',
+          'assignedGroupCodes', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'teacherId', 'uid', 'displayName', 'email', 'role',
+          'accessScope', 'allowedPrograms', 'canAccessLiveClass',
+          'assignedGroupCodes', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.teacherId) &&
+        data.teacherId == teacherId &&
+        data.uid is string && data.uid.size() <= 128 &&
+        (data.uid == '' || isValidId(data.uid)) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 120 &&
+        data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') &&
+        data.role in ['teacher', 'admin'] &&
+        (!('accessScope' in data) || data.accessScope in ['classes_only', 'group_teacher']) &&
+        (!('allowedPrograms' in data) || (
+          data.allowedPrograms is list &&
+          data.allowedPrograms.size() <= 3 &&
+          data.allowedPrograms.hasOnly(['honeybees', 'explorers', 'royals'])
+        )) &&
+        (!('canAccessLiveClass' in data) || data.canAccessLiveClass is bool) &&
+        data.assignedGroupCodes is list &&
+        data.assignedGroupCodes.size() <= 30 &&
+        (data.assignedGroupCodes.size() == 0 || isValidGroupCode(data.assignedGroupCodes[0])) &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLessonSettings(data, lessonId) {
+      return data.keys().hasAll([
+          'lessonId', 'videoUrl', 'videoTitle',
+          'song1Url', 'song1Title', 'song2Url', 'song2Title', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'lessonId', 'videoUrl', 'videoTitle',
+          'song1Url', 'song1Title', 'song2Url', 'song2Title', 'updatedAt'
+        ]) &&
+        isValidId(data.lessonId) &&
+        data.lessonId == lessonId &&
+        data.lessonId.size() <= 100 &&
+        isValidOptionalHttpsUrl(data.videoUrl) &&
+        data.videoTitle is string && data.videoTitle.size() <= 120 &&
+        isValidOptionalHttpsUrl(data.song1Url) &&
+        data.song1Title is string && data.song1Title.size() <= 120 &&
+        isValidOptionalHttpsUrl(data.song2Url) &&
+        data.song2Title is string && data.song2Title.size() <= 120 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLiveClassMedia(data, classId) {
+      return data.keys().hasAll([
+          'classId', 'welcomeUrl', 'welcomeTitle',
+          'topic1Url', 'topic1Title', 'topic2Url', 'topic2Title',
+          'goodbyeUrl', 'goodbyeTitle', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'classId', 'welcomeUrl', 'welcomeTitle',
+          'topic1Url', 'topic1Title', 'topic2Url', 'topic2Title',
+          'goodbyeUrl', 'goodbyeTitle', 'updatedAt'
+        ]) &&
+        isValidId(data.classId) &&
+        data.classId == classId &&
+        data.classId.size() <= 100 &&
+        isValidOptionalHttpsUrl(data.welcomeUrl) &&
+        data.welcomeTitle is string && data.welcomeTitle.size() <= 120 &&
+        isValidOptionalHttpsUrl(data.topic1Url) &&
+        data.topic1Title is string && data.topic1Title.size() <= 120 &&
+        isValidOptionalHttpsUrl(data.topic2Url) &&
+        data.topic2Title is string && data.topic2Title.size() <= 120 &&
+        isValidOptionalHttpsUrl(data.goodbyeUrl) &&
+        data.goodbyeTitle is string && data.goodbyeTitle.size() <= 120 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidClassGroup(data, groupCode) {
+      return data.keys().hasAll([
+          'code', 'name', 'program', 'modality', 'activeModule',
+          'unlockedSessions', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'name', 'program', 'modality', 'activeModule',
+          'unlockedSessions', 'active', 'teacherName', 'assignedTeacherUids',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidGroupCode(data.code) &&
+        data.code == groupCode &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+        data.program in ['honeybees', 'explorers', 'royals'] &&
+        data.modality in ['presencial', 'online'] &&
+        data.activeModule is int && data.activeModule >= 0 && data.activeModule <= 6 &&
+        data.unlockedSessions is list &&
+        data.unlockedSessions.size() <= 10 &&
+        data.unlockedSessions.hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) &&
+        data.active is bool &&
+        (!('teacherName' in data) || (data.teacherName is string && data.teacherName.size() <= 60)) &&
+        isValidOptionalUidList(data) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudentProgress(data, progressId) {
+      return data.keys().hasAll([
+          'progressId', 'ownerUid', 'ownerEmail', 'studentName', 'groupCode',
+          'program', 'activeModule', 'completedSessionKeys', 'gamesBadges',
+          'lastLessonId', 'lastLessonTitle', 'totalStars', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'progressId', 'ownerUid', 'ownerEmail', 'studentName', 'groupCode',
+          'program', 'activeModule', 'completedSessionKeys', 'gamesBadges',
+          'lastLessonId', 'lastLessonTitle', 'totalStars',
+          'claimedRewardIds', 'equippedAccessory',
+          'teacherComment', 'teacherCommentUpdatedAt', 'assignedTeacherUids',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.progressId) &&
+        data.progressId == progressId &&
+        isValidId(data.ownerUid) &&
+        isValidOptionalEmail(data.ownerEmail) &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 60 &&
+        isValidGroupCode(data.groupCode) &&
+        data.program in ['honeybees', 'explorers', 'royals'] &&
+        data.activeModule is int && data.activeModule >= 0 && data.activeModule <= 6 &&
+        data.completedSessionKeys is list &&
+        data.completedSessionKeys.size() <= 80 &&
+        (data.completedSessionKeys.size() == 0 || data.completedSessionKeys[0] is string) &&
+        data.gamesBadges is list &&
+        data.gamesBadges.size() <= 80 &&
+        (data.gamesBadges.size() == 0 || data.gamesBadges[0] is string) &&
+        data.lastLessonId is string && data.lastLessonId.size() <= 100 &&
+        data.lastLessonTitle is string && data.lastLessonTitle.size() <= 120 &&
+        data.totalStars is int && data.totalStars >= 0 && data.totalStars <= 5000 &&
+        (!('claimedRewardIds' in data) || (
+          data.claimedRewardIds is list &&
+          data.claimedRewardIds.size() <= 40 &&
+          (data.claimedRewardIds.size() == 0 || (data.claimedRewardIds[0] is string && data.claimedRewardIds[0].size() >= 1 && data.claimedRewardIds[0].size() <= 80))
+        )) &&
+        (!('equippedAccessory' in data) || (
+          data.equippedAccessory is string &&
+          data.equippedAccessory.size() <= 32 &&
+          data.equippedAccessory in ['', 'party_hat', 'star_shades', 'headphones', 'golden_crown', 'flower_crown', 'super_mask', 'wizard_hat', 'grad_cap']
+        )) &&
+        (!('teacherComment' in data) || (data.teacherComment is string && data.teacherComment.size() <= 500)) &&
+        (!('teacherCommentUpdatedAt' in data) || data.teacherCommentUpdatedAt is timestamp) &&
+        isValidOptionalUidList(data) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudentSubmission(data) {
+      return data.keys().hasAll([
+          'submitterUid', 'studentName', 'groupName', 'lessonId', 'lessonTitle',
+          'completedCount', 'totalQuestions', 'scorePercent', 'voiceAnswerCount',
+          'parentAssistedCount', 'audioClipCount', 'parentConsent',
+          'teacherStatus', 'teacherNote', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'submitterUid', 'studentName', 'groupName', 'groupCode', 'assignedTeacherUids',
+          'lessonId', 'lessonTitle', 'completedCount', 'totalQuestions', 'scorePercent',
+          'voiceAnswerCount', 'parentAssistedCount', 'audioClipCount', 'parentConsent',
+          'teacherStatus', 'teacherNote', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.submitterUid) &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 60 &&
+        data.groupName is string && data.groupName.size() <= 40 &&
+        (!('groupCode' in data) || data.groupCode == '' || isValidGroupCode(data.groupCode)) &&
+        isValidOptionalUidList(data) &&
+        data.lessonId is string && data.lessonId.size() >= 1 && data.lessonId.size() <= 100 &&
+        data.lessonId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 120 &&
+        data.completedCount is int && data.completedCount >= 0 && data.completedCount <= 50 &&
+        data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 50 &&
+        data.completedCount <= data.totalQuestions &&
+        data.scorePercent is int && data.scorePercent >= 0 && data.scorePercent <= 100 &&
+        data.voiceAnswerCount is int && data.voiceAnswerCount >= 0 && data.voiceAnswerCount <= 50 &&
+        data.parentAssistedCount is int && data.parentAssistedCount >= 0 && data.parentAssistedCount <= 50 &&
+        data.audioClipCount is int && data.audioClipCount >= 0 && data.audioClipCount <= 50 &&
+        data.parentConsent is bool && data.parentConsent == true &&
+        data.teacherStatus in ['pending', 'reviewed'] &&
+        data.teacherNote is string && data.teacherNote.size() <= 400 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSubmissionAnswer(data, submissionId, answerId) {
+      return data.keys().hasAll([
+          'submissionId', 'submitterUid', 'questionId', 'questionOrder',
+          'promptText', 'matched', 'mode', 'transcript', 'feedbackText',
+          'audioDataUrl', 'audioDurationSec', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'submissionId', 'submitterUid', 'assignedTeacherUids',
+          'questionId', 'questionOrder', 'promptText', 'matched', 'mode',
+          'transcript', 'feedbackText', 'audioDataUrl', 'audioDurationSec', 'createdAt'
+        ]) &&
+        isValidId(data.submissionId) &&
+        data.submissionId == submissionId &&
+        isValidId(data.submitterUid) &&
+        isValidOptionalUidList(data) &&
+        isValidId(data.questionId) &&
+        data.questionId == answerId &&
+        data.questionId.size() <= 80 &&
+        data.questionOrder is int && data.questionOrder >= 1 && data.questionOrder <= 50 &&
+        data.promptText is string && data.promptText.size() >= 1 && data.promptText.size() <= 160 &&
+        data.matched is bool &&
+        data.mode in ['voice', 'parent_assisted', 'skipped'] &&
+        data.transcript is string && data.transcript.size() <= 240 &&
+        data.feedbackText is string && data.feedbackText.size() <= 200 &&
+        data.audioDataUrl is string && data.audioDataUrl.size() <= 150000 &&
+        (data.audioDataUrl == '' || (data.audioDataUrl.size() > 22 && data.audioDataUrl[0:22] == 'data:audio/wav;base64,')) &&
+        (data.audioDurationSec is int || data.audioDurationSec is float) &&
+        data.audioDurationSec >= 0 && data.audioDurationSec <= 15 &&
+        data.createdAt is timestamp;
+    }
+
+    // =========================================================
+    // Collection: /teachers/{teacherId}
+    // =========================================================
+    match /teachers/{teacherId} {
+      allow get: if isVerifiedUser() && isValidId(teacherId) &&
+        (isPrimaryAdmin() || teacherId == currentTeacherDocId());
+
+      allow list: if isPrimaryAdmin();
+
+      allow create: if isPrimaryAdmin() &&
+        isValidId(teacherId) &&
+        isValidTeacherProfile(incoming(), teacherId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(teacherId) &&
+        isValidTeacherProfile(incoming(), teacherId) &&
+        incoming().teacherId == existing().teacherId &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isPrimaryAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'role', 'accessScope', 'allowedPrograms',
+              'canAccessLiveClass', 'assignedGroupCodes', 'active', 'uid', 'updatedAt'
+            ])
+          ) ||
+          (
+            teacherId == currentTeacherDocId() &&
+            existing().active == true &&
+            incoming().uid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['uid', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isPrimaryAdmin() && isValidId(teacherId);
+    }
+
+    // =========================================================
+    // Collection: /lessonSettings/{lessonId}
+    // Non-PII public lesson media links managed strictly by Primary Admin
+    // =========================================================
+    match /lessonSettings/{lessonId} {
+      allow get: if isValidId(lessonId);
+      allow list: if isPrimaryAdmin();
+      allow create: if isPrimaryAdmin() &&
+        isValidId(lessonId) &&
+        isValidLessonSettings(incoming(), lessonId) &&
+        incoming().updatedAt == request.time;
+      allow update: if isPrimaryAdmin() &&
+        isValidId(lessonId) &&
+        isValidLessonSettings(incoming(), lessonId) &&
+        incoming().lessonId == existing().lessonId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'videoUrl', 'videoTitle', 'song1Url', 'song1Title', 'song2Url', 'song2Title', 'updatedAt'
+        ]);
+      allow delete: if isPrimaryAdmin() && isValidId(lessonId);
+    }
+
+    // =========================================================
+    // Collection: /liveClassMedia/{classId}
+    // Live-class presentation & HoneyBees Songs videos (welcome, 2 topic videos, goodbye)
+    // Non-PII public single-doc get (same as lessonSettings), writable strictly by Primary Admin
+    // =========================================================
+    match /liveClassMedia/{classId} {
+      allow get: if isValidId(classId);
+      allow list: if isPrimaryAdmin();
+      allow create: if isPrimaryAdmin() &&
+        isValidId(classId) &&
+        isValidLiveClassMedia(incoming(), classId) &&
+        incoming().updatedAt == request.time;
+      allow update: if isPrimaryAdmin() &&
+        isValidId(classId) &&
+        isValidLiveClassMedia(incoming(), classId) &&
+        incoming().classId == existing().classId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'welcomeUrl', 'welcomeTitle', 'topic1Url', 'topic1Title',
+          'topic2Url', 'topic2Title', 'goodbyeUrl', 'goodbyeTitle', 'updatedAt'
+        ]);
+      allow delete: if isPrimaryAdmin() && isValidId(classId);
+    }
+
+    // =========================================================
+    // Collection: /classGroups/{groupCode}
+    // Non-PII academy schedules & session unlock gates
+    // =========================================================
+    match /classGroups/{groupCode} {
+      allow get: if isValidGroupCode(groupCode);
+
+      allow list: if isPrimaryAdmin() ||
+        (isVerifiedUser() && 'assignedTeacherUids' in existing() && request.auth.uid in existing().assignedTeacherUids);
+
+      allow create: if isPrimaryAdmin() &&
+        isValidGroupCode(groupCode) &&
+        isValidClassGroup(incoming(), groupCode) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidGroupCode(groupCode) &&
+        isValidClassGroup(incoming(), groupCode) &&
+        incoming().code == existing().code &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isPrimaryAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'program', 'modality', 'activeModule', 'unlockedSessions',
+              'active', 'teacherName', 'assignedTeacherUids', 'updatedAt'
+            ])
+          ) ||
+          (
+            isTeacherAssignedToGroup(groupCode) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['assignedTeacherUids', 'updatedAt']) &&
+            'assignedTeacherUids' in incoming() &&
+            request.auth.uid in incoming().assignedTeacherUids &&
+            (!('assignedTeacherUids' in existing()) || incoming().assignedTeacherUids.hasAll(existing().assignedTeacherUids)) &&
+            incoming().assignedTeacherUids.size() <= (('assignedTeacherUids' in existing()) ? existing().assignedTeacherUids.size() + 1 : 1)
+          )
+        );
+
+      allow delete: if isPrimaryAdmin() && isValidGroupCode(groupCode);
+    }
+
+    // =========================================================
+    // Collection: /studentProgress/{progressId}
+    // Private per-student cloud progress
+    // =========================================================
+    match /studentProgress/{progressId} {
+      allow get: if isVerifiedUser() && isValidId(progressId) && (
+        isPrimaryAdmin() ||
+        existing().ownerUid == request.auth.uid ||
+        (
+          isActiveGroupTeacher() &&
+          'assignedTeacherUids' in existing() &&
+          request.auth.uid in existing().assignedTeacherUids
+        )
+      );
+
+      allow list: if isPrimaryAdmin() ||
+        (isVerifiedUser() && existing().ownerUid == request.auth.uid) ||
+        (isVerifiedUser() && 'assignedTeacherUids' in existing() && request.auth.uid in existing().assignedTeacherUids);
+
+      allow create: if isVerifiedUser() &&
+        isValidId(progressId) &&
+        isValidStudentProgress(incoming(), progressId) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().ownerEmail == request.auth.token.email &&
+        !('teacherComment' in incoming()) &&
+        !('teacherCommentUpdatedAt' in incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/classGroups/$(incoming().groupCode));
+
+      allow update: if isVerifiedUser() &&
+        isValidId(progressId) &&
+        isValidStudentProgress(incoming(), progressId) &&
+        incoming().progressId == existing().progressId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().ownerEmail == existing().ownerEmail &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            existing().ownerUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'studentName', 'groupCode', 'program', 'activeModule',
+              'completedSessionKeys', 'gamesBadges', 'claimedRewardIds',
+              'equippedAccessory', 'lastLessonId',
+              'lastLessonTitle', 'totalStars', 'assignedTeacherUids', 'updatedAt'
+            ]) &&
+            exists(/databases/$(database)/documents/classGroups/$(incoming().groupCode))
+          ) ||
+          (
+            isPrimaryAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'studentName', 'groupCode', 'program', 'activeModule',
+              'teacherComment', 'teacherCommentUpdatedAt', 'assignedTeacherUids', 'updatedAt'
+            ]) &&
+            (
+              !('teacherCommentUpdatedAt' in incoming().diff(existing()).affectedKeys()) ||
+              incoming().teacherCommentUpdatedAt == request.time
+            )
+          ) ||
+          (
+            isActiveGroupTeacher() &&
+            'assignedTeacherUids' in existing() &&
+            request.auth.uid in existing().assignedTeacherUids &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'teacherComment', 'teacherCommentUpdatedAt', 'updatedAt'
+            ]) &&
+            (
+              !('teacherCommentUpdatedAt' in incoming().diff(existing()).affectedKeys()) ||
+              incoming().teacherCommentUpdatedAt == request.time
+            )
+          )
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(progressId) &&
+        (existing().ownerUid == request.auth.uid || isPrimaryAdmin());
+    }
+
+    // =========================================================
+    // Collection: /submissions/{submissionId}
+    // =========================================================
+    match /submissions/{submissionId} {
+      allow get: if isVerifiedUser() && isValidId(submissionId) && (
+        isPrimaryAdmin() ||
+        existing().submitterUid == request.auth.uid ||
+        (
+          isActiveGroupTeacher() &&
+          'assignedTeacherUids' in existing() &&
+          request.auth.uid in existing().assignedTeacherUids
+        )
+      );
+
+      allow list: if isPrimaryAdmin() ||
+        (isVerifiedUser() && existing().submitterUid == request.auth.uid) ||
+        (isVerifiedUser() && 'assignedTeacherUids' in existing() && request.auth.uid in existing().assignedTeacherUids);
+
+      allow create: if isVerifiedUser() &&
+        isValidId(submissionId) &&
+        isValidStudentSubmission(incoming()) &&
+        incoming().submitterUid == request.auth.uid &&
+        incoming().teacherStatus == 'pending' &&
+        incoming().teacherNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(submissionId) &&
+        isValidStudentSubmission(incoming()) &&
+        incoming().submitterUid == existing().submitterUid &&
+        incoming().studentName == existing().studentName &&
+        incoming().groupName == existing().groupName &&
+        incoming().lessonId == existing().lessonId &&
+        incoming().lessonTitle == existing().lessonTitle &&
+        incoming().completedCount == existing().completedCount &&
+        incoming().totalQuestions == existing().totalQuestions &&
+        incoming().scorePercent == existing().scorePercent &&
+        incoming().voiceAnswerCount == existing().voiceAnswerCount &&
+        incoming().parentAssistedCount == existing().parentAssistedCount &&
+        incoming().audioClipCount == existing().audioClipCount &&
+        incoming().parentConsent == existing().parentConsent &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isPrimaryAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'teacherStatus', 'teacherNote', 'assignedTeacherUids', 'updatedAt'
+            ])
+          ) ||
+          (
+            isActiveGroupTeacher() &&
+            'assignedTeacherUids' in existing() &&
+            request.auth.uid in existing().assignedTeacherUids &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'teacherStatus', 'teacherNote', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isPrimaryAdmin() && isValidId(submissionId);
+
+      // =========================================================
+      // Subcollection: /submissions/{submissionId}/answers/{answerId}
+      // =========================================================
+      match /answers/{answerId} {
+        allow get: if isVerifiedUser() &&
+          isValidId(submissionId) &&
+          isValidId(answerId) &&
+          (
+            isPrimaryAdmin() ||
+            (
+              existing().submitterUid == request.auth.uid &&
+              get(/databases/$(database)/documents/submissions/$(submissionId)).data.submitterUid == request.auth.uid
+            ) ||
+            (
+              isActiveGroupTeacher() &&
+              'assignedTeacherUids' in existing() &&
+              request.auth.uid in existing().assignedTeacherUids
+            )
+          );
+
+        allow list: if isPrimaryAdmin() ||
+          (isVerifiedUser() && existing().submitterUid == request.auth.uid) ||
+          (isVerifiedUser() && 'assignedTeacherUids' in existing() && request.auth.uid in existing().assignedTeacherUids);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(submissionId) &&
+          isValidId(answerId) &&
+          isValidSubmissionAnswer(incoming(), submissionId, answerId) &&
+          incoming().submitterUid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          existsAfter(/databases/$(database)/documents/submissions/$(submissionId)) &&
+          getAfter(/databases/$(database)/documents/submissions/$(submissionId)).data.submitterUid == request.auth.uid;
+
+        allow update: if isPrimaryAdmin() &&
+          isValidId(submissionId) &&
+          isValidId(answerId) &&
+          isValidSubmissionAnswer(incoming(), submissionId, answerId) &&
+          incoming().submissionId == existing().submissionId &&
+          incoming().submitterUid == existing().submitterUid &&
+          incoming().questionId == existing().questionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['assignedTeacherUids']);
+
+        allow delete: if isPrimaryAdmin() && isValidId(submissionId) && isValidId(answerId);
+      }
+    }
+  }
+}

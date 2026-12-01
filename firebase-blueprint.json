@@ -1,0 +1,567 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Authorized Happy English teacher invited by email and scoped to specific class group codes.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Empty string while invited; populated automatically with Firebase Auth UID on the teacher's first Google sign-in."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["teacher", "admin"]
+        },
+        "accessScope": {
+          "type": "string",
+          "enum": ["classes_only", "group_teacher"],
+          "description": "Permission tier for invited teachers: classes_only (can only view/preview classes and live activities, zero student PII/grades) or group_teacher (classes plus grading assigned groups)."
+        },
+        "allowedPrograms": {
+          "type": "array",
+          "description": "Optional list of academy programs (max 3: honeybees, explorers, royals) that this teacher is authorized to view and teach."
+        },
+        "canAccessLiveClass": {
+          "type": "boolean",
+          "description": "Optional boolean controlling whether this invited teacher can view and present the Clase en Vivo (40 min) teaching material."
+        },
+        "assignedGroupCodes": {
+          "type": "array",
+          "description": "List of ClassGroup codes (max 30) that this teacher is authorized to view, teach, and grade."
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teacherId",
+        "uid",
+        "displayName",
+        "email",
+        "role",
+        "assignedGroupCodes",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonSettings": {
+      "title": "LessonSettings",
+      "description": "Admin-configured public lesson media links (2 songs + 1 mini-story via YouTube or Google Drive) displayed to students at the start of a lesson. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "videoTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "song1Url": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "song1Title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "song2Url": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "song2Title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "lessonId",
+        "videoUrl",
+        "videoTitle",
+        "song1Url",
+        "song1Title",
+        "song2Url",
+        "song2Title",
+        "updatedAt"
+      ]
+    },
+    "LiveClassMedia": {
+      "title": "LiveClassMedia",
+      "description": "Admin-configured live-class presentation videos (welcome, 2 topic videos, and goodbye) for teachers presenting HoneyBees or Royals live classes. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "welcomeUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "welcomeTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "topic1Url": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "topic1Title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "topic2Url": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "topic2Title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "goodbyeUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "goodbyeTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "classId",
+        "welcomeUrl",
+        "welcomeTitle",
+        "topic1Url",
+        "topic1Title",
+        "topic2Url",
+        "topic2Title",
+        "goodbyeUrl",
+        "goodbyeTitle",
+        "updatedAt"
+      ]
+    },
+    "StudentSubmission": {
+      "title": "StudentSubmission",
+      "description": "A parent-authorized practice session summary and grade sent to the Happy English Teacher Dashboard.",
+      "type": "object",
+      "properties": {
+        "submitterUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "groupName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "groupCode": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Optional exact class group code used to route grading access to assigned teachers."
+        },
+        "assignedTeacherUids": {
+          "type": "array",
+          "description": "Optional opaque Firebase UIDs of teachers assigned to this group for zero-get scoped queries (max 10)."
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "completedCount": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "scorePercent": {
+          "type": "integer"
+        },
+        "voiceAnswerCount": {
+          "type": "integer"
+        },
+        "parentAssistedCount": {
+          "type": "integer"
+        },
+        "audioClipCount": {
+          "type": "integer"
+        },
+        "parentConsent": {
+          "type": "boolean"
+        },
+        "teacherStatus": {
+          "type": "string",
+          "enum": ["pending", "reviewed"]
+        },
+        "teacherNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "submitterUid",
+        "studentName",
+        "groupName",
+        "lessonId",
+        "lessonTitle",
+        "completedCount",
+        "totalQuestions",
+        "scorePercent",
+        "voiceAnswerCount",
+        "parentAssistedCount",
+        "audioClipCount",
+        "parentConsent",
+        "teacherStatus",
+        "teacherNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SubmissionAnswer": {
+      "title": "SubmissionAnswer",
+      "description": "Individual question answer and optional compressed voice clip belonging to a parent-authorized StudentSubmission.",
+      "type": "object",
+      "properties": {
+        "submissionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submitterUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignedTeacherUids": {
+          "type": "array",
+          "description": "Optional opaque Firebase UIDs of teachers assigned to this submission's group (max 10)."
+        },
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionOrder": {
+          "type": "integer"
+        },
+        "promptText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "matched": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["voice", "parent_assisted", "skipped"]
+        },
+        "transcript": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "feedbackText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "audioDataUrl": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "audioDurationSec": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "submissionId",
+        "submitterUid",
+        "questionId",
+        "questionOrder",
+        "promptText",
+        "matched",
+        "mode",
+        "transcript",
+        "feedbackText",
+        "audioDataUrl",
+        "audioDurationSec",
+        "createdAt"
+      ]
+    },
+    "ClassGroup": {
+      "title": "ClassGroup",
+      "description": "Admin-managed academy class schedule (HoneyBees, Explorers, or Royals; Online or Presencial) with active module (0 = Clase Muestra, 1-6 = Modules) and unlocked session numbers (1-10). Contains no PII.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "program": {
+          "type": "string",
+          "enum": ["honeybees", "explorers", "royals"]
+        },
+        "modality": {
+          "type": "string",
+          "enum": ["presencial", "online"]
+        },
+        "activeModule": {
+          "type": "integer"
+        },
+        "unlockedSessions": {
+          "type": "array"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "teacherName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional display name of the teacher leading this group (defaults to Miss Ale)."
+        },
+        "assignedTeacherUids": {
+          "type": "array",
+          "description": "Optional opaque Firebase UIDs of invited teachers assigned to this group (max 10, zero PII)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "program",
+        "modality",
+        "activeModule",
+        "unlockedSessions",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentProgress": {
+      "title": "StudentProgress",
+      "description": "Cloud-synced learning progress, completed sessions, and earned games badges per student profile under a verified parent Google account (supports siblings under the same parent account).",
+      "type": "object",
+      "properties": {
+        "progressId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "groupCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "assignedTeacherUids": {
+          "type": "array",
+          "description": "Optional opaque Firebase UIDs of teachers assigned to this student's group (max 10)."
+        },
+        "program": {
+          "type": "string",
+          "enum": ["honeybees", "explorers", "royals"]
+        },
+        "activeModule": {
+          "type": "integer"
+        },
+        "completedSessionKeys": {
+          "type": "array"
+        },
+        "gamesBadges": {
+          "type": "array"
+        },
+        "lastLessonId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "lastLessonTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "totalStars": {
+          "type": "integer"
+        },
+        "claimedRewardIds": {
+          "type": "array",
+          "description": "Optional list of claimed normal-lesson reward chest and bonus IDs (max 40)."
+        },
+        "equippedAccessory": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": [
+            "",
+            "party_hat",
+            "star_shades",
+            "headphones",
+            "golden_crown",
+            "flower_crown",
+            "super_mask",
+            "wizard_hat",
+            "grad_cap"
+          ],
+          "description": "Optional unlocked mascot accessory currently equipped on Benny during normal lessons."
+        },
+        "teacherComment": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Teacher-only general encouragement or feedback note visible to the student and parent."
+        },
+        "teacherCommentUpdatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the teacher last updated teacherComment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "progressId",
+        "ownerUid",
+        "ownerEmail",
+        "studentName",
+        "groupCode",
+        "program",
+        "activeModule",
+        "completedSessionKeys",
+        "gamesBadges",
+        "lastLessonId",
+        "lastLessonTitle",
+        "totalStars",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Admin-managed invited teachers keyed by normalized email doc ID, scoped to assignedGroupCodes."
+    },
+    "/lessonSettings/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonSettings" },
+      "description": "Admin-managed Google Drive and YouTube video links per lesson (public get, admin-only write)."
+    },
+    "/liveClassMedia/{classId}": {
+      "schema": { "$ref": "#/entities/LiveClassMedia" },
+      "description": "Admin-managed 4-slot non-PII video links (welcome, topic1, topic2, goodbye) for live-class presentations and the HoneyBees Songs tab (public single-doc get, admin-only write)."
+    },
+    "/classGroups/{groupCode}": {
+      "schema": { "$ref": "#/entities/ClassGroup" },
+      "description": "Admin-managed class groups and session unlock gates (single-code public get without PII, scoped list for assigned teachers, admin-only create/delete)."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/StudentSubmission" },
+      "description": "Parent-authorized student practice summaries and grades, scoped to Primary Admin, owner parent, or assigned active teachers."
+    },
+    "/submissions/{submissionId}/answers/{answerId}": {
+      "schema": { "$ref": "#/entities/SubmissionAnswer" },
+      "description": "Per-question responses and compressed child voice clips linked atomically to a submission."
+    },
+    "/studentProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/StudentProgress" },
+      "description": "Private per-student cloud progress synced across devices; assigned teachers can read and post comments for their groups only."
+    }
+  }
+}

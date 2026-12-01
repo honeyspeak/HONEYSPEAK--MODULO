@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-honey-purple: #663399;
+  --color-honey-purple-dark: #4B2273;
+  --color-honey-purple-ink: #2A1442;
+  --color-honey-yellow: #FFD600;
+  --color-honey-yellow-soft: #FFF7CC;
+  --color-honey-surface: #FDFBF7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.kid-safe-bottom {
+  padding-bottom: max(1.75rem, calc(env(safe-area-inset-bottom, 0px) + 1rem));
+}
+
+@keyframes bennyIdle {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.022, 0.985);
+  }
+}
+
+@keyframes bennyGreet {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-4px) translateY(-4px) rotate(-4deg);
+  }
+  75% {
+    transform: translateX(4px) translateY(-4px) rotate(4deg);
+  }
+}
+
+@keyframes bennySpeak {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-5px) scale(1.03, 0.98) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-1px) scale(0.99, 1.02) rotate(1.5deg);
+  }
+  75% {
+    transform: translateY(-6px) scale(1.025, 0.985) rotate(-1deg);
+  }
+}
+
+@keyframes bennyListen {
+  0%, 100% {
+    transform: translateX(-2px) translateY(0px) rotate(-4deg) scale(1.02);
+  }
+  50% {
+    transform: translateX(-4px) translateY(-3px) rotate(-6deg) scale(1.04);
+  }
+}
+
+@keyframes bennyCelebrate {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1) rotate(0deg);
+  }
+  20% {
+    transform: translateY(3px) scale(1.05, 0.94) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-15px) scale(0.98, 1.05) rotate(3deg);
+  }
+  78% {
+    transform: translateY(-3px) scale(1.02, 0.98) rotate(-1.5deg);
+  }
+}
+
+@keyframes bennyEncourage {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateY(-4px) rotate(3.5deg) scale(1.02);
+  }
+  65% {
+    transform: translateY(-2px) rotate(-3deg) scale(1.01);
+  }
+}
+
+@keyframes bennySing {
+  0%, 100% {
+    transform: translateY(0px) rotate(-5deg) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-9px) rotate(0deg) scale(1.03, 0.97);
+  }
+  50% {
+    transform: translateY(0px) rotate(5deg) scale(1, 1);
+  }
+  75% {
+    transform: translateY(-9px) rotate(0deg) scale(1.03, 0.97);
+  }
+}
+
+@keyframes bennySparkle {
+  0%, 100% {
+    transform: scale(0.65) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.18) rotate(22deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bennyNoteFloat {
+  0%, 100% {
+    transform: translateY(4px) rotate(-8deg) scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-8px) rotate(10deg) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes micRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes missionPopIn {
+  0% {
+    transform: translateY(10px) scale(0.97);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes missionStarPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-benny-idle {
+  animation: bennyIdle 3.2s ease-in-out infinite;
+}
+
+.animate-benny-greet {
+  animation: bennyGreet 2.2s ease-in-out infinite;
+}
+
+.animate-benny-speak {
+  animation: bennySpeak 0.65s ease-in-out infinite;
+}
+
+.animate-benny-listen {
+  animation: bennyListen 1.8s ease-in-out infinite;
+}
+
+.animate-benny-celebrate {
+  animation: bennyCelebrate 0.95s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-benny-encourage {
+  animation: bennyEncourage 1.7s ease-in-out infinite;
+}
+
+.animate-benny-sing {
+  animation: bennySing 1.15s ease-in-out infinite;
+}
+
+.animate-benny-sparkle {
+  animation: bennySparkle 1.15s ease-in-out infinite;
+}
+
+.animate-benny-note {
+  animation: bennyNoteFloat 1.4s ease-in-out infinite;
+}
+
+.animate-mic-ripple {
+  animation: micRipple 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-mission-pop {
+  animation: missionPopIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mission-star {
+  animation: missionStarPop 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-benny-idle,
+  .animate-benny-greet,
+  .animate-benny-speak,
+  .animate-benny-listen,
+  .animate-benny-celebrate,
+  .animate-benny-encourage,
+  .animate-benny-sing,
+  .animate-benny-sparkle,
+  .animate-benny-note,
+  .animate-mic-ripple,
+  .animate-mission-pop,
+  .animate-mission-star {
+    animation: none !important;
+  }
+}

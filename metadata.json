@@ -1,0 +1,10 @@
+{
+  "name": "Remix HoneyBot — Honey Speak",
+  "description": "Happy English — Honey Speak: a privacy-first, local-browser interactive English speaking partner for Pre-A1 children aged 4–7.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

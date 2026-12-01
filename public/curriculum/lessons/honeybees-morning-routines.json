@@ -1,0 +1,248 @@
+{
+  "id": "honeybees-morning-routines",
+  "moduleId": "honeybees-module-1",
+  "week": 2,
+  "title": "HoneyBees — Morning Routines",
+  "subtitle": "Happy English · Order your morning & speak!",
+  "welcomeAudioId": "mr_welcome",
+  "welcomeText": "Good morning! Let's put your morning routine in order and speak English together!",
+  "completionAudioId": "mr_complete",
+  "completionText": "Fantastic morning routine! You spoke so well today. You are a Honey Speak star!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "routineBuilder": {
+    "title": "Order Your Morning!",
+    "subtitleEs": "Toca 3 o 4 dibujos en el orden en que haces tu mañana. Cada tarjeta habla en inglés.",
+    "promptAudioId": "mr_order_prompt",
+    "promptText": "Tap three or four pictures to show your morning!",
+    "minSteps": 3,
+    "maxSteps": 4,
+    "cards": [
+      {
+        "id": "wake_up",
+        "label": "Wake up",
+        "spokenPhrase": "I wake up!",
+        "audioId": "mr_card_wake_up",
+        "visualType": "wake_up"
+      },
+      {
+        "id": "wash_face",
+        "label": "Wash my face",
+        "spokenPhrase": "I wash my face!",
+        "audioId": "mr_card_wash_face",
+        "visualType": "wash_face"
+      },
+      {
+        "id": "brush_teeth",
+        "label": "Brush my teeth",
+        "spokenPhrase": "I brush my teeth!",
+        "audioId": "mr_card_brush_teeth",
+        "visualType": "brush_teeth"
+      },
+      {
+        "id": "eat_breakfast",
+        "label": "Eat breakfast",
+        "spokenPhrase": "I eat breakfast!",
+        "audioId": "mr_card_eat_breakfast",
+        "visualType": "eat_breakfast"
+      },
+      {
+        "id": "get_dressed",
+        "label": "Get dressed",
+        "spokenPhrase": "I get dressed!",
+        "audioId": "mr_card_get_dressed",
+        "visualType": "get_dressed"
+      },
+      {
+        "id": "go_to_school",
+        "label": "Go to school",
+        "spokenPhrase": "I go to school!",
+        "audioId": "mr_card_go_to_school",
+        "visualType": "go_to_school"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "mr_q1_morning_routine",
+      "order": 1,
+      "visualType": "morning_routine",
+      "promptText": "What do you do in the morning?",
+      "promptAudioId": "mr_q1_prompt",
+      "exampleText": "I wake up and brush my teeth!",
+      "exampleAudioId": "mr_q1_example",
+      "parentTipEs": "Tu peque puede mirar las tarjetas que ordenó arriba y decir una o varias acciones: \"I wake up\", \"I brush my teeth\", \"eat breakfast\", \"get dressed\" o \"go to school\".",
+      "quickChoices": [
+        { "label": "I wake up", "spokenValue": "I wake up", "icon": "sun" },
+        { "label": "I brush my teeth", "spokenValue": "I brush my teeth", "icon": "smile" },
+        { "label": "I eat breakfast", "spokenValue": "I eat breakfast", "icon": "food" },
+        { "label": "I go to school", "spokenValue": "I go to school", "icon": "school" }
+      ],
+      "rules": [
+        {
+          "id": "morning_routine_actions",
+          "keywords": [
+            "wake up", "wake", "get up", "brush my teeth", "brush teeth", "brush", "teeth",
+            "wash my face", "wash face", "wash my hands", "wash", "face",
+            "eat breakfast", "have breakfast", "breakfast", "eat", "drink milk",
+            "get dressed", "dressed", "put on", "clothes", "comb my hair", "hair",
+            "go to school", "school", "take a shower", "shower", "bath", "make my bed", "bed", "play"
+          ],
+          "patterns": [
+            "^(i )?(wake up|get up|wash|brush|eat|have|drink|get dressed|put on|go to school|comb|take).*$"
+          ],
+          "feedbackText": "Awesome morning routine! Great job!",
+          "feedbackAudioId": "mr_fb_q1"
+        }
+      ]
+    },
+    {
+      "id": "mr_q2_first_thing",
+      "order": 2,
+      "visualType": "wake_up",
+      "promptText": "What do you do first?",
+      "promptAudioId": "mr_q2_prompt",
+      "exampleText": "First, I wake up!",
+      "exampleAudioId": "mr_q2_example",
+      "parentTipEs": "Señala el dibujo número 1 de su rutina. Acepta cualquier acción: \"Wake up\", \"I wake up\", \"First I get up\", \"Brush my teeth\", etc.",
+      "quickChoices": [
+        { "label": "I wake up!", "spokenValue": "I wake up", "icon": "sun" },
+        { "label": "I wash my face", "spokenValue": "I wash my face", "icon": "water" },
+        { "label": "I brush my teeth", "spokenValue": "I brush my teeth", "icon": "smile" },
+        { "label": "I eat breakfast", "spokenValue": "I eat breakfast", "icon": "food" }
+      ],
+      "rules": [
+        {
+          "id": "first_routine_step",
+          "keywords": [
+            "wake up", "wake", "get up", "open my eyes", "stretch",
+            "brush my teeth", "brush teeth", "brush", "teeth",
+            "wash my face", "wash face", "wash", "face",
+            "eat breakfast", "breakfast", "eat", "milk", "water",
+            "get dressed", "dressed", "shower", "bath", "bathroom", "potty", "hug", "school"
+          ],
+          "patterns": [
+            "^(first )?(i )?(wake up|get up|wash|brush|eat|drink|get dressed|go).*$"
+          ],
+          "feedbackText": "Super! What a great way to start the day!",
+          "feedbackAudioId": "mr_fb_q2"
+        }
+      ]
+    },
+    {
+      "id": "mr_q3_brush_teeth",
+      "order": 3,
+      "visualType": "brush_teeth",
+      "promptText": "Do you brush your teeth?",
+      "promptAudioId": "mr_q3_prompt",
+      "exampleText": "Yes, I do!",
+      "exampleAudioId": "mr_q3_example",
+      "parentTipEs": "Puede responder \"Yes, I do!\", \"Yes\", \"I brush my teeth\" o en broma \"No, I don't\" / \"No\". ¡Todas las respuestas en inglés cuentan!",
+      "quickChoices": [
+        { "label": "Yes, I do!", "spokenValue": "Yes, I do", "icon": "check" },
+        { "label": "I brush my teeth!", "spokenValue": "I brush my teeth", "icon": "smile" },
+        { "label": "No, I don't", "spokenValue": "No, I don't", "icon": "wave" }
+      ],
+      "rules": [
+        {
+          "id": "brush_yes",
+          "keywords": [
+            "yes", "yeah", "yep", "yup", "ya", "yes i do", "i do",
+            "brush", "teeth", "brush my teeth", "i brush my teeth", "every day", "always", "sure"
+          ],
+          "patterns": [
+            "^(yes|yeah|yep|yup)( i do)?( i brush my teeth)?$"
+          ],
+          "feedbackText": "Sparkly clean teeth! Way to go!",
+          "feedbackAudioId": "mr_fb_q3_yes"
+        },
+        {
+          "id": "brush_no",
+          "keywords": [
+            "no", "nope", "no i do not", "i do not", "not yet"
+          ],
+          "patterns": [
+            "^(no|nope)( i do not)?$"
+          ],
+          "feedbackText": "Haha! Don't forget to brush later — great English!",
+          "feedbackAudioId": "mr_fb_q3_no"
+        }
+      ]
+    },
+    {
+      "id": "mr_q4_breakfast",
+      "order": 4,
+      "visualType": "eat_breakfast",
+      "promptText": "What do you eat for breakfast?",
+      "promptAudioId": "mr_q4_prompt",
+      "exampleText": "I eat cereal!",
+      "exampleAudioId": "mr_q4_example",
+      "parentTipEs": "Puede nombrar cualquier desayuno: \"cereal\", \"eggs\", \"milk\", \"pancakes\", \"toast\", \"banana\", \"fruit\", \"yogurt\" o \"I eat...\".",
+      "quickChoices": [
+        { "label": "Cereal", "spokenValue": "I eat cereal", "icon": "food" },
+        { "label": "Eggs", "spokenValue": "I eat eggs", "icon": "food" },
+        { "label": "Pancakes", "spokenValue": "I eat pancakes", "icon": "food" },
+        { "label": "Fruit & Milk", "spokenValue": "I eat fruit and milk", "icon": "milk" }
+      ],
+      "rules": [
+        {
+          "id": "breakfast_foods",
+          "keywords": [
+            "cereal", "milk", "egg", "eggs", "toast", "bread", "pancake", "pancakes",
+            "waffle", "waffles", "oatmeal", "yogurt", "fruit", "banana", "bananas",
+            "apple", "apples", "strawberry", "strawberries", "orange", "juice",
+            "sandwich", "cheese", "ham", "bacon", "sausage", "quesadilla", "arepa",
+            "taco", "tortilla", "beans", "rice", "avocado", "butter", "jam", "honey",
+            "muffin", "donut", "cookie", "cookies", "cake", "chocolate", "hot chocolate",
+            "smoothie", "water", "tea", "breakfast", "nothing"
+          ],
+          "patterns": [
+            "^(i )?(eat|have|like|drink) [a-z]+( [a-z]+){0,3}$"
+          ],
+          "feedbackText": "Yummy breakfast! Now you have lots of energy!",
+          "feedbackAudioId": "mr_fb_q4"
+        }
+      ]
+    },
+    {
+      "id": "mr_q5_ready_school",
+      "order": 5,
+      "visualType": "go_to_school",
+      "promptText": "Are you ready for school?",
+      "promptAudioId": "mr_q5_prompt",
+      "exampleText": "Yes, I am!",
+      "exampleAudioId": "mr_q5_example",
+      "parentTipEs": "Respuestas válidas: \"Yes, I am!\", \"Yes!\", \"I'm ready!\", \"Go to school!\" o \"No, I'm not\" / \"Not yet\".",
+      "quickChoices": [
+        { "label": "Yes, I am!", "spokenValue": "Yes, I am", "icon": "check" },
+        { "label": "I'm ready!", "spokenValue": "I'm ready", "icon": "star" },
+        { "label": "No, not yet!", "spokenValue": "No, I'm not", "icon": "wave" }
+      ],
+      "rules": [
+        {
+          "id": "ready_yes",
+          "keywords": [
+            "yes", "yeah", "yep", "yup", "ya", "yes i am", "i am", "ready",
+            "i am ready", "school", "go to school", "let us go", "lets go", "always"
+          ],
+          "patterns": [
+            "^(yes|yeah|yep|yup)( i am)?( ready)?$"
+          ],
+          "feedbackText": "Woohoo! Have a wonderful day at school!",
+          "feedbackAudioId": "mr_fb_q5_yes"
+        },
+        {
+          "id": "ready_no",
+          "keywords": [
+            "no", "nope", "no i am not", "i am not", "not ready", "not yet", "sleepy"
+          ],
+          "patterns": [
+            "^(no|nope)( i am not)?( ready)?$"
+          ],
+          "feedbackText": "That's okay! Take your time — great job speaking English!",
+          "feedbackAudioId": "mr_fb_q5_no"
+        }
+      ]
+    }
+  ]
+}

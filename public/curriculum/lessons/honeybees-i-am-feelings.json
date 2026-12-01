@@ -1,0 +1,338 @@
+{
+  "id": "honeybees-i-am-feelings",
+  "moduleId": "honeybees-trial",
+  "week": 1,
+  "title": "HoneyBees — I Am (Feelings)",
+  "subtitle": "Listen & match the feelings, then practice saying I am happy, sad, sleepy, and how you feel today!",
+  "welcomeAudioId": "feel_welcome",
+  "welcomeText": "Hello! I am HoneyBot. Let's play with feelings and speak English together!",
+  "completionAudioId": "feel_complete",
+  "completionText": "Hooray! You practiced your feelings in English! You are a Honey Speak star!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "listenMatch": {
+    "title": "Listen & Match the Feelings!",
+    "subtitleEs": "Escucha a HoneyBot y toca la carita que corresponde.",
+    "promptAudioId": "feel_match_prompt",
+    "promptText": "Listen carefully and tap the right feeling face!",
+    "retryAudioId": "feel_match_retry",
+    "retryText": "Let's listen again! You can do it!",
+    "doneAudioId": "feel_match_done",
+    "doneText": "Awesome! You matched all the feelings!",
+    "items": [
+      {
+        "id": "match_happy",
+        "label": "Happy",
+        "spokenSentence": "I am happy!",
+        "audioId": "feel_item_happy",
+        "successAudioId": "feel_match_ok_happy",
+        "successText": "Yay! I am happy!",
+        "visualType": "feeling_happy"
+      },
+      {
+        "id": "match_sad",
+        "label": "Sad",
+        "spokenSentence": "I am sad.",
+        "audioId": "feel_item_sad",
+        "successAudioId": "feel_match_ok_sad",
+        "successText": "Good job! I am sad!",
+        "visualType": "feeling_sad"
+      },
+      {
+        "id": "match_angry",
+        "label": "Angry",
+        "spokenSentence": "I am angry!",
+        "audioId": "feel_item_angry",
+        "successAudioId": "feel_match_ok_angry",
+        "successText": "Super! I am angry!",
+        "visualType": "feeling_angry"
+      },
+      {
+        "id": "match_sleepy",
+        "label": "Sleepy",
+        "spokenSentence": "I am sleepy.",
+        "audioId": "feel_item_sleepy",
+        "successAudioId": "feel_match_ok_sleepy",
+        "successText": "Awesome! I am sleepy!",
+        "visualType": "feeling_sleepy"
+      }
+    ]
+  },
+  "yesNoGame": {
+    "title": "Yes or No with HoneyBot!",
+    "subtitleEs": "Mira el dibujo, escucha a HoneyBot y dime si tiene razón o está haciendo una broma.",
+    "promptAudioId": "feel_yn_prompt",
+    "promptText": "Look at the picture and listen! Is HoneyBot right? Tap Yes or No!",
+    "doneAudioId": "feel_yn_done",
+    "doneText": "Haha! You caught all my silly jokes! You are so smart!",
+    "rounds": [
+      {
+        "id": "yn_happy_true",
+        "visualType": "feeling_happy",
+        "visualLabel": "Happy",
+        "spokenSentence": "I am happy!",
+        "audioId": "feel_item_happy",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! Look at that big smile: I am happy!",
+        "correctFeedbackAudioId": "feel_yn_ok_happy",
+        "wrongFeedbackText": "Look at the big smile! Listen again!",
+        "wrongFeedbackAudioId": "feel_yn_retry"
+      },
+      {
+        "id": "yn_sleepy_silly",
+        "visualType": "feeling_sleepy",
+        "visualLabel": "Sleepy",
+        "spokenSentence": "I am angry!",
+        "audioId": "feel_item_angry",
+        "isTrue": false,
+        "correctFeedbackText": "Haha! Good catch! Not angry — I am sleepy!",
+        "correctFeedbackAudioId": "feel_yn_ok_sleepy_joke",
+        "wrongFeedbackText": "Wait! Look at the moon and the yawn! Is that angry? Try again!",
+        "wrongFeedbackAudioId": "feel_yn_retry"
+      },
+      {
+        "id": "yn_sad_true",
+        "visualType": "feeling_sad",
+        "visualLabel": "Sad",
+        "spokenSentence": "I am sad.",
+        "audioId": "feel_item_sad",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! That's right! I am sad.",
+        "correctFeedbackAudioId": "feel_yn_ok_sad",
+        "wrongFeedbackText": "Look at the little tear and teddy bear! Listen again!",
+        "wrongFeedbackAudioId": "feel_yn_retry"
+      },
+      {
+        "id": "yn_angry_silly",
+        "visualType": "feeling_angry",
+        "visualLabel": "Angry",
+        "spokenSentence": "I am happy!",
+        "audioId": "feel_item_happy",
+        "isTrue": false,
+        "correctFeedbackText": "Haha! Silly HoneyBot! Look at those grumpy eyebrows: I am angry!",
+        "correctFeedbackAudioId": "feel_yn_ok_angry_joke",
+        "wrongFeedbackText": "Oops! Look closely at the face! Is that happy? Try again!",
+        "wrongFeedbackAudioId": "feel_yn_retry"
+      }
+    ]
+  },
+  "memoryGame": {
+    "title": "Feelings Memory Match!",
+    "subtitleEs": "Voltea las cartas, escucha la frase en inglés y encuentra las 4 parejas.",
+    "promptAudioId": "feel_mem_prompt",
+    "promptText": "Let's play memory! Tap two cards to hear English and find the matching feelings!",
+    "matchAudioId": "feel_mem_match",
+    "matchText": "Yay! You found a pair!",
+    "doneAudioId": "feel_mem_done",
+    "doneText": "Woohoo! You found all the feeling pairs! Now let's speak English!",
+    "pairs": [
+      {
+        "id": "pair_happy",
+        "label": "Happy",
+        "spokenSentence": "I am happy!",
+        "audioId": "feel_item_happy",
+        "visualType": "feeling_happy"
+      },
+      {
+        "id": "pair_sad",
+        "label": "Sad",
+        "spokenSentence": "I am sad.",
+        "audioId": "feel_item_sad",
+        "visualType": "feeling_sad"
+      },
+      {
+        "id": "pair_angry",
+        "label": "Angry",
+        "spokenSentence": "I am angry!",
+        "audioId": "feel_item_angry",
+        "visualType": "feeling_angry"
+      },
+      {
+        "id": "pair_sleepy",
+        "label": "Sleepy",
+        "spokenSentence": "I am sleepy.",
+        "audioId": "feel_item_sleepy",
+        "visualType": "feeling_sleepy"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "feel_q1_happy",
+      "order": 1,
+      "visualType": "feeling_happy",
+      "promptText": "Look at this big smile! Can you say: I am happy?",
+      "promptAudioId": "feel_q1_prompt",
+      "exampleText": "I am happy!",
+      "exampleAudioId": "feel_q1_example",
+      "parentTipEs": "Anima a tu peque a sonreír y decir “I am happy!” (también cuenta si dice “I'm happy” o “happy”).",
+      "quickChoices": [
+        { "label": "I am happy!", "spokenValue": "I am happy", "icon": "smile" },
+        { "label": "Happy!", "spokenValue": "Happy", "icon": "star" }
+      ],
+      "rules": [
+        {
+          "id": "say_happy",
+          "keywords": [
+            "happy",
+            "i am happy",
+            "i'm happy",
+            "im happy",
+            "good",
+            "great",
+            "smile",
+            "yay"
+          ],
+          "patterns": [
+            "\\b(i\\s+am|i'?m|im)\\s+(so\\s+|very\\s+)?happy\\b",
+            "\\bhappy\\b"
+          ],
+          "feedbackText": "Yay! I am happy too! What a bright smile!",
+          "feedbackAudioId": "fb_q1_positive"
+        }
+      ]
+    },
+    {
+      "id": "feel_q2_sad",
+      "order": 2,
+      "visualType": "feeling_sad",
+      "promptText": "Oh no, look at the little tear! Can you say: I am sad?",
+      "promptAudioId": "feel_q2_prompt",
+      "exampleText": "I am sad.",
+      "exampleAudioId": "feel_q2_example",
+      "parentTipEs": "Pueden hacer carita triste jugando y decir “I am sad” (también cuenta “I'm sad” o “sad”).",
+      "quickChoices": [
+        { "label": "I am sad", "spokenValue": "I am sad", "icon": "drop" },
+        { "label": "Sad", "spokenValue": "Sad", "icon": "drop" }
+      ],
+      "rules": [
+        {
+          "id": "say_sad",
+          "keywords": [
+            "sad",
+            "i am sad",
+            "i'm sad",
+            "im sad",
+            "cry",
+            "crying",
+            "bad"
+          ],
+          "patterns": [
+            "\\b(i\\s+am|i'?m|im)\\s+(so\\s+|very\\s+)?sad\\b",
+            "\\bsad\\b"
+          ],
+          "feedbackText": "Awesome English! Sending you a big HoneyBot hug!",
+          "feedbackAudioId": "feel_fb_q2"
+        }
+      ]
+    },
+    {
+      "id": "feel_q3_sleepy",
+      "order": 3,
+      "visualType": "feeling_sleepy",
+      "promptText": "Yaaawn! Look at the moon! Can you say: I am sleepy?",
+      "promptAudioId": "feel_q3_prompt",
+      "exampleText": "I am sleepy.",
+      "exampleAudioId": "feel_q3_example",
+      "parentTipEs": "Hagan un bostezo divertido juntos y digan “I am sleepy!” (también cuenta “sleepy”, “sleep” o “tired”).",
+      "quickChoices": [
+        { "label": "I am sleepy", "spokenValue": "I am sleepy", "icon": "moon" },
+        { "label": "Sleepy", "spokenValue": "Sleepy", "icon": "moon" }
+      ],
+      "rules": [
+        {
+          "id": "say_sleepy",
+          "keywords": [
+            "sleepy",
+            "sleep",
+            "sleeping",
+            "tired",
+            "i am sleepy",
+            "i'm sleepy",
+            "im sleepy",
+            "i am tired",
+            "bed",
+            "night"
+          ],
+          "patterns": [
+            "\\b(i\\s+am|i'?m|im)\\s+(so\\s+|very\\s+)?(sleepy|tired)\\b",
+            "\\b(sleepy|sleep|tired)\\b"
+          ],
+          "feedbackText": "Super job! You said I am sleepy so clearly!",
+          "feedbackAudioId": "feel_fb_q3"
+        }
+      ]
+    },
+    {
+      "id": "feel_q4_how_are_you",
+      "order": 4,
+      "visualType": "feelings",
+      "promptText": "And you? How are you today?",
+      "promptAudioId": "q1_prompt",
+      "exampleText": "I am happy!",
+      "exampleAudioId": "q1_example",
+      "parentTipEs": "¡Turno libre! Deja que tu peque diga cómo se siente hoy: “I am happy”, “I am angry”, “I am sleepy”, “I am sad”, “I am excited” o “I'm good”.",
+      "quickChoices": [
+        { "label": "I am happy!", "spokenValue": "I am happy", "icon": "smile" },
+        { "label": "I am sleepy", "spokenValue": "I am sleepy", "icon": "moon" },
+        { "label": "I am angry", "spokenValue": "I am angry", "icon": "spark" },
+        { "label": "I am sad", "spokenValue": "I am sad", "icon": "drop" }
+      ],
+      "rules": [
+        {
+          "id": "feelings_free_positive",
+          "keywords": [
+            "happy",
+            "good",
+            "fine",
+            "great",
+            "wonderful",
+            "awesome",
+            "super",
+            "fantastic",
+            "excited",
+            "ok",
+            "okay",
+            "alright",
+            "amazing",
+            "cool",
+            "nice",
+            "well"
+          ],
+          "patterns": [
+            "\\b(i\\s+am|i'?m|im)\\s+(so\\s+|very\\s+|really\\s+)?(happy|good|fine|great|ok|okay|excited|super|awesome|amazing)\\b"
+          ],
+          "feedbackText": "Yay! I'm happy too! You speak wonderful English!",
+          "feedbackAudioId": "fb_q1_positive"
+        },
+        {
+          "id": "feelings_free_other",
+          "keywords": [
+            "sad",
+            "angry",
+            "mad",
+            "sleepy",
+            "tired",
+            "hungry",
+            "thirsty",
+            "shy",
+            "scared",
+            "surprised",
+            "bored",
+            "cold",
+            "hot",
+            "sick",
+            "so so",
+            "soso",
+            "bad"
+          ],
+          "patterns": [
+            "\\b(i\\s+am|i'?m|im)\\s+(a\\s+little\\s+|so\\s+|very\\s+)?(sad|angry|mad|sleepy|tired|hungry|thirsty|shy|scared|surprised|bored|cold|hot|sick)\\b"
+          ],
+          "feedbackText": "Thank you for telling me! Let's play together!",
+          "feedbackAudioId": "fb_q1_gentle"
+        }
+      ]
+    }
+  ]
+}

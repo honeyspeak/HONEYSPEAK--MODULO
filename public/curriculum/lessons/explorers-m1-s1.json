@@ -1,0 +1,135 @@
+{
+  "id": "explorers-m1-s1",
+  "moduleId": "explorers-module-1",
+  "week": 1,
+  "title": "Explorers — About Me & Favorites",
+  "subtitle": "Answer 5 speaking questions about your feelings, favorite food, drink, and daily routine!",
+  "welcomeAudioId": "exp_m1_s1_welcome",
+  "welcomeText": "Hello Explorer! Ready to speak English? Tap Start and answer five fun questions!",
+  "completionAudioId": "exp_m1_s1_complete",
+  "completionText": "Awesome work, Explorer! You completed Session 1!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Nice try! Let's say it one more time!",
+  "questions": [
+    {
+      "id": "exp_q1",
+      "order": 1,
+      "visualType": "feelings",
+      "promptText": "How are you feeling today?",
+      "promptAudioId": "exp_m1_s1_q1",
+      "exampleText": "I am feeling happy today!",
+      "exampleAudioId": "exp_m1_s1_q1_ex",
+      "parentTipEs": "Anima a tu hijo/a a responder con frase completa: “I am happy / great / excited / tired”.",
+      "quickChoices": [
+        { "label": "I am happy", "spokenValue": "I am happy today", "icon": "smile" },
+        { "label": "I am great", "spokenValue": "I am great", "icon": "star" },
+        { "label": "I am excited", "spokenValue": "I am excited", "icon": "spark" },
+        { "label": "I am fine", "spokenValue": "I am fine", "icon": "check" }
+      ],
+      "rules": [
+        {
+          "id": "feeling_positive",
+          "keywords": ["happy", "great", "good", "fine", "excited", "wonderful", "awesome", "tired", "sleepy", "okay", "ok"],
+          "feedbackText": "Awesome! Thanks for sharing how you feel!",
+          "feedbackAudioId": "exp_m1_s1_fb1"
+        }
+      ]
+    },
+    {
+      "id": "exp_q2",
+      "order": 2,
+      "visualType": "food",
+      "promptText": "What is your favorite food?",
+      "promptAudioId": "exp_m1_s1_q2",
+      "exampleText": "My favorite food is pizza!",
+      "exampleAudioId": "exp_m1_s1_q2_ex",
+      "parentTipEs": "Pueden responder con “My favorite food is…” o “I like…” seguido de cualquier comida.",
+      "quickChoices": [
+        { "label": "Pizza", "spokenValue": "My favorite food is pizza", "icon": "pizza" },
+        { "label": "Tacos", "spokenValue": "My favorite food is tacos", "icon": "food" },
+        { "label": "Pasta", "spokenValue": "My favorite food is pasta", "icon": "food" },
+        { "label": "Burger", "spokenValue": "My favorite food is burger", "icon": "food" }
+      ],
+      "rules": [
+        {
+          "id": "food_any",
+          "keywords": ["pizza", "taco", "tacos", "pasta", "spaghetti", "burger", "hamburger", "chicken", "rice", "fruit", "apple", "banana", "ice cream", "salad", "sandwich", "soup", "sushi", "cake", "chocolate", "favorite", "like"],
+          "feedbackText": "Yummy! That sounds delicious!",
+          "feedbackAudioId": "exp_m1_s1_fb2"
+        }
+      ]
+    },
+    {
+      "id": "exp_q3",
+      "order": 3,
+      "visualType": "drink",
+      "promptText": "What do you like to drink?",
+      "promptAudioId": "exp_m1_s1_q3",
+      "exampleText": "I like to drink orange juice!",
+      "exampleAudioId": "exp_m1_s1_q3_ex",
+      "parentTipEs": "Pueden decir “I like water / milk / juice / lemonade”.",
+      "quickChoices": [
+        { "label": "Water", "spokenValue": "I like to drink water", "icon": "drop" },
+        { "label": "Juice", "spokenValue": "I like to drink juice", "icon": "cup" },
+        { "label": "Milk", "spokenValue": "I like to drink milk", "icon": "cup" },
+        { "label": "Lemonade", "spokenValue": "I like to drink lemonade", "icon": "cup" }
+      ],
+      "rules": [
+        {
+          "id": "drink_any",
+          "keywords": ["water", "milk", "juice", "orange", "apple", "lemonade", "chocolate", "tea", "soda", "smoothie", "drink", "like"],
+          "feedbackText": "Great choice! Refreshing!",
+          "feedbackAudioId": "exp_m1_s1_fb3"
+        }
+      ]
+    },
+    {
+      "id": "exp_q4",
+      "order": 4,
+      "visualType": "morning_routine",
+      "promptText": "What do you do in the morning?",
+      "promptAudioId": "exp_m1_s1_q4",
+      "exampleText": "I brush my teeth and eat breakfast!",
+      "exampleAudioId": "exp_m1_s1_q4_ex",
+      "parentTipEs": "Acepta cualquier rutina matutina: wake up, brush my teeth, eat breakfast, go to school.",
+      "quickChoices": [
+        { "label": "Wake up", "spokenValue": "I wake up", "icon": "sun" },
+        { "label": "Brush teeth", "spokenValue": "I brush my teeth", "icon": "spark" },
+        { "label": "Eat breakfast", "spokenValue": "I eat breakfast", "icon": "food" },
+        { "label": "Go to school", "spokenValue": "I go to school", "icon": "school" }
+      ],
+      "rules": [
+        {
+          "id": "routine_any",
+          "keywords": ["wake", "wash", "face", "brush", "teeth", "eat", "breakfast", "dressed", "clothes", "school", "morning", "shower"],
+          "feedbackText": "Super! What a great morning routine!",
+          "feedbackAudioId": "exp_m1_s1_fb4"
+        }
+      ]
+    },
+    {
+      "id": "exp_q5",
+      "order": 5,
+      "visualType": "wearing",
+      "promptText": "What are you wearing right now?",
+      "promptAudioId": "exp_m1_s1_q5",
+      "exampleText": "I am wearing a blue t-shirt and jeans!",
+      "exampleAudioId": "exp_m1_s1_q5_ex",
+      "parentTipEs": "Anima a mencionar una o dos prendas: “I am wearing a t-shirt / pants / shoes / dress”.",
+      "quickChoices": [
+        { "label": "A t-shirt", "spokenValue": "I am wearing a t-shirt", "icon": "shirt" },
+        { "label": "Pants", "spokenValue": "I am wearing pants", "icon": "pants" },
+        { "label": "Shoes", "spokenValue": "I am wearing shoes", "icon": "shoe" },
+        { "label": "A jacket", "spokenValue": "I am wearing a jacket", "icon": "jacket" }
+      ],
+      "rules": [
+        {
+          "id": "wearing_any",
+          "keywords": ["wearing", "shirt", "t-shirt", "tshirt", "pants", "jeans", "shorts", "shoes", "sneakers", "dress", "skirt", "jacket", "sweater", "hoodie", "hat", "socks", "pajamas"],
+          "feedbackText": "Fantastic! Great full sentence!",
+          "feedbackAudioId": "exp_m1_s1_fb5"
+        }
+      ]
+    }
+  ]
+}

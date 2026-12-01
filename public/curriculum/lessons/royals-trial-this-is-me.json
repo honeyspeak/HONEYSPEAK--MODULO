@@ -1,0 +1,506 @@
+{
+  "id": "royals-trial-this-is-me",
+  "moduleId": "royals-trial",
+  "week": 1,
+  "title": "Royals — This Is Me!",
+  "subtitle": "Repasa lo que viste en tu clase muestra: emociones (I am...), tu edad y números, tu comida favorita, tu animal favorito y lo que te gusta.",
+  "welcomeAudioId": "roy_trial_welcome",
+  "welcomeText": "Hey! Welcome to Royals! Let's review your first English class: emotions, your age, your favorite food, and your favorite animal. Ready?",
+  "completionAudioId": "roy_trial_complete",
+  "completionText": "Awesome job! You reviewed emotions, numbers, your favorite food, and your favorite animal in English! Welcome to Happy English Royals!",
+  "retryAudioId": "roy_trial_retry",
+  "retryText": "Nice try! Listen to the example and say it one more time!",
+  "listenMatch": {
+    "title": "Listen & Match: Emotions & Favorites",
+    "subtitleEs": "Escucha cada frase corta de la clase de ayer y toca la imagen correcta.",
+    "promptAudioId": "roy_trial_match_prompt",
+    "promptText": "Listen and tap the matching picture!",
+    "retryAudioId": "roy_trial_match_retry",
+    "retryText": "Close! Listen one more time and tap the match!",
+    "doneAudioId": "roy_trial_match_done",
+    "doneText": "Nice! You matched all four phrases! Now let's complete the blanks!",
+    "items": [
+      {
+        "id": "roy_match_happy",
+        "label": "I am happy!",
+        "spokenSentence": "I am happy!",
+        "audioId": "roy_trial_item_happy",
+        "successAudioId": "roy_trial_ok_happy",
+        "successText": "Yes! I am happy!",
+        "visualType": "feeling_happy"
+      },
+      {
+        "id": "roy_match_pizza",
+        "label": "My favorite food is pizza!",
+        "spokenSentence": "My favorite food is pizza!",
+        "audioId": "roy_trial_item_fav_pizza",
+        "successAudioId": "roy_trial_ok_fav_pizza",
+        "successText": "Yum! My favorite food is pizza!",
+        "visualType": "royals_pizza"
+      },
+      {
+        "id": "roy_match_dog",
+        "label": "My favorite animal is a dog!",
+        "spokenSentence": "My favorite animal is a dog!",
+        "audioId": "roy_trial_item_fav_dog",
+        "successAudioId": "roy_trial_ok_fav_dog",
+        "successText": "Awesome! My favorite animal is a dog!",
+        "visualType": "royals_dog"
+      },
+      {
+        "id": "roy_match_sleepy",
+        "label": "I am sleepy!",
+        "spokenSentence": "I am sleepy!",
+        "audioId": "roy_trial_item_sleepy",
+        "successAudioId": "roy_trial_ok_sleepy",
+        "successText": "Yes! I am sleepy!",
+        "visualType": "feeling_sleepy"
+      }
+    ]
+  },
+  "fillBlankGame": {
+    "title": "Fill in the Blanks · Completa los espacios",
+    "subtitleEs": "Lee la pregunta, escribe tu respuesta en el espacio o toca una palabra del banco.",
+    "promptAudioId": "roy_trial_blank_prompt",
+    "promptText": "Type or tap a word to complete each sentence about you!",
+    "doneAudioId": "roy_trial_blank_done",
+    "doneText": "Amazing! You completed all five sentences in English!",
+    "items": [
+      {
+        "id": "roy_fb_emotion",
+        "questionEn": "How are you today?",
+        "questionEs": "¿Cómo estás hoy? (Emociones con I am...)",
+        "questionAudioId": "roy_trial_blank_q1",
+        "sentenceBefore": "I am",
+        "sentenceAfter": "!",
+        "acceptedAnswers": [
+          "happy",
+          "sad",
+          "angry",
+          "sleepy",
+          "good",
+          "great",
+          "fine",
+          "excited",
+          "tired"
+        ],
+        "wordBank": ["happy", "sad", "angry", "sleepy", "good", "great"],
+        "allowAnyWord": false,
+        "exampleAnswer": "happy",
+        "fullSentenceAudioId": "roy_trial_blank_a1",
+        "visualType": "feeling_happy",
+        "visualLabel": "Emotions: I am happy"
+      },
+      {
+        "id": "roy_fb_age",
+        "questionEn": "How old are you?",
+        "questionEs": "¿Cuántos años tienes? (Edad y números)",
+        "questionAudioId": "roy_trial_q2_prompt",
+        "sentenceBefore": "I am",
+        "sentenceAfter": "years old.",
+        "acceptedAnswers": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "seven",
+          "eight",
+          "nine",
+          "ten",
+          "eleven",
+          "twelve",
+          "thirteen",
+          "fourteen",
+          "fifteen"
+        ],
+        "wordBank": ["8", "9", "10", "11", "12", "13", "ten", "eleven", "twelve"],
+        "allowAnyWord": false,
+        "exampleAnswer": "eleven",
+        "fullSentenceAudioId": "roy_trial_blank_a2",
+        "visualType": "royals_greeting",
+        "visualLabel": "Age and numbers"
+      },
+      {
+        "id": "roy_fb_food",
+        "questionEn": "What is your favorite food?",
+        "questionEs": "¿Cuál es tu comida favorita? (Puedes tocar una o escribir la tuya)",
+        "questionAudioId": "roy_trial_q3_fav_food_prompt",
+        "sentenceBefore": "My favorite food is",
+        "sentenceAfter": "!",
+        "acceptedAnswers": ["pizza", "tacos", "pasta", "ice cream", "chicken", "sushi", "burgers"],
+        "wordBank": ["pizza", "tacos", "pasta", "ice cream", "chicken", "sushi"],
+        "allowAnyWord": true,
+        "exampleAnswer": "pizza",
+        "fullSentenceAudioId": "roy_trial_blank_a3",
+        "visualType": "royals_pizza",
+        "visualLabel": "Favorite food"
+      },
+      {
+        "id": "roy_fb_animal",
+        "questionEn": "What is your favorite animal?",
+        "questionEs": "¿Cuál es tu animal favorito? (Puedes tocar uno o escribir el tuyo)",
+        "questionAudioId": "roy_trial_q4_fav_animal_prompt",
+        "sentenceBefore": "My favorite animal is a",
+        "sentenceAfter": "!",
+        "acceptedAnswers": ["dog", "cat", "lion", "dolphin", "horse", "panda", "tiger"],
+        "wordBank": ["dog", "cat", "lion", "dolphin", "horse", "panda"],
+        "allowAnyWord": true,
+        "exampleAnswer": "dog",
+        "fullSentenceAudioId": "roy_trial_blank_a4",
+        "visualType": "royals_dog",
+        "visualLabel": "Favorite animal"
+      },
+      {
+        "id": "roy_fb_like",
+        "questionEn": "Do you like pizza?",
+        "questionEs": "¿Te gusta la pizza? Usa “like” (me gusta) o “don't like” (no me gusta).",
+        "questionAudioId": "roy_trial_blank_q5",
+        "sentenceBefore": "I",
+        "sentenceAfter": "pizza!",
+        "acceptedAnswers": ["like", "don't like", "dont like", "do not like", "love"],
+        "wordBank": ["like", "don't like", "love"],
+        "allowAnyWord": false,
+        "exampleAnswer": "like",
+        "fullSentenceAudioId": "roy_trial_blank_a5",
+        "visualType": "royals_pizza",
+        "visualLabel": "I like / I don't like"
+      }
+    ]
+  },
+  "yesNoGame": {
+    "title": "Quick Check: Yes or No!",
+    "subtitleEs": "Mira la imagen, escucha la frase y decide si coincide (YES) o es falsa (NO).",
+    "promptAudioId": "roy_trial_yn_prompt",
+    "promptText": "Look at the picture and listen! Does it match? Tap Yes or No!",
+    "doneAudioId": "roy_trial_yn_done",
+    "doneText": "Great focus! You got them all right!",
+    "rounds": [
+      {
+        "id": "roy_yn_happy_true",
+        "visualType": "feeling_happy",
+        "visualLabel": "Happy",
+        "spokenSentence": "I am happy!",
+        "audioId": "roy_trial_item_happy",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! Big smile — I am happy!",
+        "correctFeedbackAudioId": "roy_trial_yn_ok_happy",
+        "wrongFeedbackText": "Look at that big smile! Try again!",
+        "wrongFeedbackAudioId": "roy_trial_yn_retry"
+      },
+      {
+        "id": "roy_yn_dog_false",
+        "visualType": "royals_dog",
+        "visualLabel": "Dog",
+        "spokenSentence": "My favorite animal is a cat!",
+        "audioId": "roy_trial_item_fav_cat",
+        "isTrue": false,
+        "correctFeedbackText": "Nice catch! Not a cat — that is a dog!",
+        "correctFeedbackAudioId": "roy_trial_yn_ok_dog",
+        "wrongFeedbackText": "Wait! Look at the picture! Is that a cat or a dog? Try again!",
+        "wrongFeedbackAudioId": "roy_trial_yn_retry"
+      },
+      {
+        "id": "roy_yn_pizza_true",
+        "visualType": "royals_pizza",
+        "visualLabel": "Pizza",
+        "spokenSentence": "My favorite food is pizza!",
+        "audioId": "roy_trial_item_fav_pizza",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! Yum — my favorite food is pizza!",
+        "correctFeedbackAudioId": "roy_trial_yn_ok_pizza",
+        "wrongFeedbackText": "Look at that slice of pizza! Listen again!",
+        "wrongFeedbackAudioId": "roy_trial_yn_retry"
+      },
+      {
+        "id": "roy_yn_sleepy_false",
+        "visualType": "feeling_sleepy",
+        "visualLabel": "Sleepy",
+        "spokenSentence": "I am angry!",
+        "audioId": "roy_trial_item_angry",
+        "isTrue": false,
+        "correctFeedbackText": "Sharp eyes! Not angry — I am sleepy!",
+        "correctFeedbackAudioId": "roy_trial_yn_ok_sleepy",
+        "wrongFeedbackText": "Look at the sleepy eyes and Zzz! Is that angry? Try again!",
+        "wrongFeedbackAudioId": "roy_trial_yn_retry"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "roy_trial_q1_feeling",
+      "order": 1,
+      "visualType": "feeling_happy",
+      "promptText": "Hi! How are you today?",
+      "promptAudioId": "roy_trial_q1_feeling_prompt",
+      "exampleText": "I am happy!",
+      "exampleAudioId": "roy_trial_q1_feeling_example",
+      "parentTipEs": "Repaso de emociones: responde “I am happy”, “I am good”, “I am sleepy”, “I am sad” o “I am angry”.",
+      "quickChoices": [
+        { "label": "I am happy!", "spokenValue": "I am happy", "icon": "smile" },
+        { "label": "I am good!", "spokenValue": "I am good", "icon": "star" },
+        { "label": "I am sleepy!", "spokenValue": "I am sleepy", "icon": "spark" },
+        { "label": "I am sad", "spokenValue": "I am sad", "icon": "smile" }
+      ],
+      "rules": [
+        {
+          "id": "say_feeling_positive",
+          "keywords": [
+            "happy",
+            "good",
+            "great",
+            "fine",
+            "excited",
+            "cool",
+            "awesome",
+            "super",
+            "ok",
+            "okay",
+            "amazing",
+            "nice",
+            "well"
+          ],
+          "patterns": [
+            "\\b(i\\s+am|im)\\s+(so\\s+|very\\s+|really\\s+)?(happy|good|great|fine|excited|cool|ok|okay|awesome|super)\\b"
+          ],
+          "feedbackText": "Awesome! I am happy to hear that!",
+          "feedbackAudioId": "roy_trial_fb_q1_pos"
+        },
+        {
+          "id": "say_feeling_other",
+          "keywords": [
+            "sad",
+            "angry",
+            "sleepy",
+            "tired",
+            "hungry",
+            "nervous",
+            "shy",
+            "bored",
+            "so so",
+            "bad"
+          ],
+          "patterns": [
+            "\\b(i\\s+am|im)\\s+(a\\s+little\\s+|so\\s+|very\\s+)?(sad|angry|sleepy|tired|hungry|nervous|shy|bored)\\b"
+          ],
+          "feedbackText": "Great English! Thanks for sharing how you feel!",
+          "feedbackAudioId": "roy_trial_fb_q1_other"
+        }
+      ]
+    },
+    {
+      "id": "roy_trial_q2_age",
+      "order": 2,
+      "visualType": "royals_greeting",
+      "promptText": "How old are you?",
+      "promptAudioId": "roy_trial_q2_prompt",
+      "exampleText": "I am eleven years old.",
+      "exampleAudioId": "roy_trial_q2_example",
+      "parentTipEs": "Repaso de edad y números: di “I am eight”, “I am nine”, “I am ten”, “I am eleven”, “I am twelve” o “I am thirteen”.",
+      "quickChoices": [
+        { "label": "I am 8 / 9", "spokenValue": "I am nine years old", "icon": "star" },
+        { "label": "I am 10", "spokenValue": "I am ten years old", "icon": "star" },
+        { "label": "I am 11", "spokenValue": "I am eleven years old", "icon": "star" },
+        { "label": "I am 12 / 13", "spokenValue": "I am twelve years old", "icon": "star" }
+      ],
+      "rules": [
+        {
+          "id": "say_age",
+          "keywords": [
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "eleven",
+            "twelve",
+            "thirteen",
+            "fourteen",
+            "fifteen",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "years old",
+            "year old"
+          ],
+          "patterns": [
+            "\\b(i\\s+am|im)\\s+(7|8|9|10|11|12|13|14|15|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen)\\b"
+          ],
+          "feedbackText": "Awesome! You said your age clearly in English!",
+          "feedbackAudioId": "roy_trial_fb_q2"
+        }
+      ]
+    },
+    {
+      "id": "roy_trial_q3_food",
+      "order": 3,
+      "visualType": "royals_pizza",
+      "promptText": "What is your favorite food?",
+      "promptAudioId": "roy_trial_q3_fav_food_prompt",
+      "exampleText": "My favorite food is pizza!",
+      "exampleAudioId": "roy_trial_q3_fav_food_example",
+      "parentTipEs": "Di “My favorite food is...” + tu comida favorita (pizza, tacos, pasta, sushi, chicken, burgers o ice cream).",
+      "quickChoices": [
+        { "label": "My favorite food is pizza", "spokenValue": "My favorite food is pizza", "icon": "pizza" },
+        { "label": "My favorite food is tacos", "spokenValue": "My favorite food is tacos", "icon": "food" },
+        { "label": "My favorite food is pasta", "spokenValue": "My favorite food is pasta", "icon": "food" },
+        { "label": "My favorite food is ice cream", "spokenValue": "My favorite food is ice cream", "icon": "star" }
+      ],
+      "rules": [
+        {
+          "id": "say_favorite_food",
+          "keywords": [
+            "pizza",
+            "taco",
+            "tacos",
+            "pasta",
+            "burger",
+            "burgers",
+            "hamburger",
+            "chicken",
+            "sushi",
+            "ice cream",
+            "chocolate",
+            "fruit",
+            "apple",
+            "apples",
+            "banana",
+            "salad",
+            "sandwich",
+            "rice",
+            "fries",
+            "chips",
+            "cake",
+            "cookies",
+            "hot dog",
+            "spaghetti",
+            "soup",
+            "meat",
+            "fish",
+            "bread",
+            "cheese",
+            "enchiladas",
+            "quesadilla",
+            "nuggets",
+            "wings"
+          ],
+          "patterns": [
+            "\\bmy\\s+favo(u)?rite\\s+food\\s+is\\s+[a-z]{2,}\\b",
+            "\\bi\\s+(really\\s+)?(like|love)\\s+[a-z]{2,}\\b"
+          ],
+          "feedbackText": "Yum! My favorite food is delicious too! Great English!",
+          "feedbackAudioId": "roy_trial_fb_q3"
+        }
+      ]
+    },
+    {
+      "id": "roy_trial_q4_animal",
+      "order": 4,
+      "visualType": "royals_dog",
+      "promptText": "What is your favorite animal?",
+      "promptAudioId": "roy_trial_q4_fav_animal_prompt",
+      "exampleText": "My favorite animal is a dog!",
+      "exampleAudioId": "roy_trial_q4_fav_animal_example",
+      "parentTipEs": "Di “My favorite animal is a...” + tu animal favorito (dog, cat, lion, dolphin, horse, panda, tiger o rabbit).",
+      "quickChoices": [
+        { "label": "My favorite animal is a dog", "spokenValue": "My favorite animal is a dog", "icon": "star" },
+        { "label": "My favorite animal is a cat", "spokenValue": "My favorite animal is a cat", "icon": "star" },
+        { "label": "My favorite animal is a lion", "spokenValue": "My favorite animal is a lion", "icon": "spark" },
+        { "label": "My favorite animal is a dolphin", "spokenValue": "My favorite animal is a dolphin", "icon": "spark" }
+      ],
+      "rules": [
+        {
+          "id": "say_favorite_animal",
+          "keywords": [
+            "dog",
+            "dogs",
+            "puppy",
+            "cat",
+            "cats",
+            "kitten",
+            "lion",
+            "tiger",
+            "dolphin",
+            "horse",
+            "panda",
+            "bear",
+            "wolf",
+            "rabbit",
+            "bunny",
+            "bird",
+            "fish",
+            "shark",
+            "monkey",
+            "elephant",
+            "giraffe",
+            "turtle",
+            "hamster",
+            "butterfly",
+            "fox",
+            "owl",
+            "penguin",
+            "capybara",
+            "axolotl",
+            "snake",
+            "frog",
+            "duck",
+            "unicorn",
+            "dragon"
+          ],
+          "patterns": [
+            "\\bmy\\s+favo(u)?rite\\s+animal\\s+is\\s+(a\\s+|an\\s+)?[a-z]{2,}\\b",
+            "\\bi\\s+(really\\s+)?(like|love)\\s+[a-z]{2,}\\b"
+          ],
+          "feedbackText": "Cool animal! You said it super clearly in English!",
+          "feedbackAudioId": "roy_trial_fb_q4"
+        }
+      ]
+    },
+    {
+      "id": "roy_trial_q5_like_dont_like",
+      "order": 5,
+      "visualType": "royals_pizza",
+      "promptText": "Last question! Do you like pizza?",
+      "promptAudioId": "roy_trial_q5_like_prompt",
+      "exampleText": "Yes, I like pizza! Or: No, I don't like pizza!",
+      "exampleAudioId": "roy_trial_q5_like_example",
+      "parentTipEs": "Practica responder preguntas con “Yes, I like pizza!” o “No, I don't like pizza!”.",
+      "quickChoices": [
+        { "label": "Yes, I like pizza!", "spokenValue": "Yes, I like pizza", "icon": "pizza" },
+        { "label": "No, I don't like pizza", "spokenValue": "No, I don't like pizza", "icon": "food" },
+        { "label": "I love pizza!", "spokenValue": "I love pizza", "icon": "star" }
+      ],
+      "rules": [
+        {
+          "id": "say_yes_like",
+          "keywords": ["yes", "yeah", "yep", "i like", "i love", "pizza"],
+          "patterns": [
+            "\\b(yes|yeah)?\\s*,?\\s*i\\s+(really\\s+)?(like|love)\\b",
+            "\\byes\\b"
+          ],
+          "feedbackText": "Awesome! Yes, I like pizza! You finished your Royals review!",
+          "feedbackAudioId": "roy_trial_fb_q5_yes"
+        },
+        {
+          "id": "say_no_dont_like",
+          "keywords": ["no", "nope", "don't like", "dont like", "do not like"],
+          "patterns": [
+            "\\b(no)?\\s*,?\\s*i\\s+(don't|dont|do\\s+not)\\s+like\\b",
+            "\\bno\\b"
+          ],
+          "feedbackText": "Great answer! No, I don't like pizza! You finished your Royals review!",
+          "feedbackAudioId": "roy_trial_fb_q5_no"
+        }
+      ]
+    }
+  ]
+}
