@@ -6,11 +6,13 @@ import {
 } from '../data/week5VisualAssets';
 import type { Lesson, QuestionVisualType, RoutineCard } from '../types/curriculum';
 import type { SessionAnswerCapture } from '../types/submissions';
+import type { AgreedMissionPlan } from './AskBennyStage';
 import { QuestionVisualCard } from './QuestionVisualCard';
 
 interface MissionFinaleShowcaseProps {
   lesson: Lesson;
   orderedRoutineCards?: RoutineCard[];
+  agreedPlan?: AgreedMissionPlan | null;
   sessionCaptures: Record<string, SessionAnswerCapture>;
 }
 
@@ -27,6 +29,7 @@ const DEFAULT_EXPLORERS_PARTY_CARDS: Array<{
 export function MissionFinaleShowcase({
   lesson,
   orderedRoutineCards = [],
+  agreedPlan = null,
   sessionCaptures,
 }: MissionFinaleShowcaseProps) {
   const coverArt = getMissionCoverArt(lesson.id);
@@ -76,22 +79,25 @@ export function MissionFinaleShowcase({
 
   // ── 2. EXPLORERS W5: Dynamic Custom Christmas Party Built From Student's Exact Choices ──
   if (lesson.id === 'presencial-explorers-m2-w05') {
+    const agreedFromAskBenny = agreedPlan?.activities ?? [];
     const chosenCards: Array<{ id: string; label: string; visualType: QuestionVisualType }> =
-      orderedRoutineCards.length > 0
-        ? orderedRoutineCards.map((c) => ({
-            id: c.id,
-            label: c.label,
-            visualType: c.visualType,
-          }))
-        : DEFAULT_EXPLORERS_PARTY_CARDS;
+      agreedFromAskBenny.length > 0
+        ? agreedFromAskBenny
+        : orderedRoutineCards.length > 0
+          ? orderedRoutineCards.map((c) => ({
+              id: c.id,
+              label: c.label,
+              visualType: c.visualType,
+            }))
+          : DEFAULT_EXPLORERS_PARTY_CARDS;
 
     const spokenActivities = Object.values(sessionCaptures)
       .filter((c) => c.matched && c.transcript)
       .map((c) => detectHolidayActivityVisual(c.transcript, 'xmas_tree'));
 
-    // Merge unique spoken activities if student skipped RoutineBuilder
+    // Merge unique spoken activities if student skipped RoutineBuilder & Ask Benny contextual picks
     const finalPartyCards = [...chosenCards];
-    if (orderedRoutineCards.length === 0 && spokenActivities.length > 0) {
+    if (agreedFromAskBenny.length === 0 && orderedRoutineCards.length === 0 && spokenActivities.length > 0) {
       for (const act of spokenActivities) {
         if (!finalPartyCards.some((c) => c.visualType === act.visualType)) {
           finalPartyCards.push({
@@ -160,16 +166,21 @@ export function MissionFinaleShowcase({
     const allTranscripts = Object.values(sessionCaptures)
       .map((c) => c.transcript || '')
       .join(' ');
-    const agreedDay = /sunday/i.test(allTranscripts)
-      ? 'Sunday'
-      : /friday/i.test(allTranscripts)
-        ? 'Friday'
-        : /saturday/i.test(allTranscripts)
-          ? 'Saturday'
-          : 'Sunday';
+    const agreedDay =
+      agreedPlan?.day ||
+      (/sunday/i.test(allTranscripts)
+        ? 'Sunday'
+        : /friday/i.test(allTranscripts)
+          ? 'Friday'
+          : /saturday/i.test(allTranscripts)
+            ? 'Saturday'
+            : 'Sunday');
 
-    // Collect every distinct activity the student invited or agreed to in Q3, Q4, Q5, Ask Benny
+    // Collect every distinct activity from Ask Benny agreed plan + spoken captures
     const activityMap = new Map<QuestionVisualType, { visualType: QuestionVisualType; label: string }>();
+    for (const act of agreedPlan?.activities ?? []) {
+      activityMap.set(act.visualType, { visualType: act.visualType, label: act.label });
+    }
     for (const capture of Object.values(sessionCaptures)) {
       if (!capture.transcript) continue;
       const detected = detectHolidayActivityVisual(capture.transcript, 'generic');
@@ -215,26 +226,38 @@ export function MissionFinaleShowcase({
             <div className="flex items-center gap-2">
               <div className="flex -space-x-2">
                 <img
-                  src={ROYALS_CHAT_AVATARS.mia.src}
-                  alt="Mia"
+                  src={ROYALS_CHAT_AVATARS.emma.src}
+                  alt="Emma"
                   referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover border-2 border-white shadow-2xs"
+                  className="w-9 h-9 rounded-full object-cover border-2 border-white bg-white shadow-2xs"
                 />
                 <img
                   src={ROYALS_CHAT_AVATARS.leo.src}
                   alt="Leo"
                   referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover border-2 border-white shadow-2xs"
+                  className="w-9 h-9 rounded-full object-cover border-2 border-white bg-white shadow-2xs"
+                />
+                <img
+                  src={ROYALS_CHAT_AVATARS.sofia.src}
+                  alt="Sofia"
+                  referrerPolicy="no-referrer"
+                  className="w-9 h-9 rounded-full object-cover border-2 border-white bg-white shadow-2xs"
+                />
+                <img
+                  src={ROYALS_CHAT_AVATARS.mateo.src}
+                  alt="Mateo"
+                  referrerPolicy="no-referrer"
+                  className="w-9 h-9 rounded-full object-cover border-2 border-white bg-white shadow-2xs"
                 />
                 <img
                   src={ROYALS_CHAT_AVATARS.benny.src}
                   alt="Royal Benny"
                   referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover border-2 border-white shadow-2xs"
+                  className="w-9 h-9 rounded-full object-cover border-2 border-white bg-white shadow-2xs"
                 />
               </div>
               <p className="text-xs font-bold text-[#2A1442]">
-                Mia, Leo, Royal Benny &amp; You · <span className="text-[#663399]">See you on {agreedDay}!</span>
+                Emma, Leo, Sofia, Mateo &amp; Benny · <span className="text-[#663399]">See you on {agreedDay}!</span>
               </p>
             </div>
           </div>

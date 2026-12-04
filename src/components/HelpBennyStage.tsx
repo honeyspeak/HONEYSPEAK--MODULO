@@ -268,7 +268,32 @@ export function HelpBennyStage({
             >
               <div className="flex flex-col lg:flex-row items-center justify-center gap-4 sm:gap-6">
                 <div className="shrink-0 relative w-full lg:w-auto flex flex-col items-center gap-3">
-                  {currentRound.chatMessages && currentRound.chatMessages.length > 0 ? (
+                  {currentRound.dualCalendars ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+                      <InteractiveWeekendCalendar
+                        title={currentRound.dualCalendars.leftLabel}
+                        compact
+                        state={{
+                          ...currentRound.dualCalendars.leftState,
+                          sun:
+                            solvedChoiceId && currentRound.dualCalendars.leftState.sun === 'free'
+                              ? 'agreed'
+                              : currentRound.dualCalendars.leftState.sun,
+                        }}
+                      />
+                      <InteractiveWeekendCalendar
+                        title={currentRound.dualCalendars.rightLabel}
+                        compact
+                        state={{
+                          ...currentRound.dualCalendars.rightState,
+                          sun:
+                            solvedChoiceId && currentRound.dualCalendars.rightState.sun === 'free'
+                              ? 'agreed'
+                              : currentRound.dualCalendars.rightState.sun,
+                        }}
+                      />
+                    </div>
+                  ) : currentRound.chatMessages && currentRound.chatMessages.length > 0 ? (
                     <RoyalsGroupChatCard
                       title={currentRound.sceneBadgeEs}
                       messages={currentRound.chatMessages}
@@ -303,14 +328,17 @@ export function HelpBennyStage({
                       }}
                     />
                   )}
-                  {solvedChoiceId && !currentRound.chatMessages && !currentRound.calendarState && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-emerald-600 text-white border-3 border-white shadow-md flex items-center justify-center"
-                    >
-                      <Check className="w-5 h-5 stroke-[3]" />
-                    </span>
-                  )}
+                  {solvedChoiceId &&
+                    !currentRound.dualCalendars &&
+                    !currentRound.chatMessages &&
+                    !currentRound.calendarState && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-emerald-600 text-white border-3 border-white shadow-md flex items-center justify-center"
+                      >
+                        <Check className="w-5 h-5 stroke-[3]" />
+                      </span>
+                    )}
                 </div>
 
                 <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-2.5 max-w-md">

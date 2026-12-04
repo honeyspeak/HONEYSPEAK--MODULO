@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+    <defs><linearGradient id="rbg3" x1="0" y1="0" x2="640" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#1E1B4B"/><stop offset="1" stop-color="#663399"/></linearGradient></defs>
+    <rect width="640" height="280" fill="url(#rbg3)"/>
+    <!-- Dual calendar comparison cards -->
+    <rect x="64" y="44" width="210" height="192" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+    <rect x="64" y="44" width="210" height="44" rx="16" fill="#663399"/>
+    <rect x="82" y="106" width="52" height="52" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+    <rect x="144" y="106" width="52" height="52" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
+    <rect x="206" y="106" width="52" height="52" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
+    <rect x="82" y="172" width="176" height="44" rx="12" fill="#FFF7CC" stroke="#FFD600" stroke-width="3"/>
+    <!-- Right calendar -->
+    <rect x="366" y="44" width="210" height="192" rx="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+    <rect x="366" y="44" width="210" height="44" rx="16" fill="#2563EB"/>
+    <rect x="384" y="106" width="52" height="52" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
+    <rect x="446" y="106" width="52" height="52" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+    <rect x="508" y="106" width="52" height="52" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
+    <rect x="384" y="172" width="176" height="44" rx="12" fill="#FFF7CC" stroke="#FFD600" stroke-width="3"/>
+    <!-- Center match badge -->
+    <circle cx="320" cy="140" r="34" fill="#FFD600" stroke="#0F172A" stroke-width="4"/>
+    <path d="M304 140 L315 151 L337 129" stroke="#2A1442" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>

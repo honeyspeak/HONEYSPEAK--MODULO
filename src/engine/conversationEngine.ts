@@ -72,6 +72,51 @@ const NOISE_ONLY_UTTERANCES = new Set([
   'so',
 ]);
 
+// Bare stop/function words MUST NEVER count alone as valid evidence of a question or communicative chunk.
+const NON_MEANINGFUL_STANDALONE_WORDS = new Set([
+  'do',
+  'does',
+  'did',
+  'you',
+  'your',
+  'want',
+  'like',
+  'would',
+  'are',
+  'is',
+  'am',
+  'be',
+  'it',
+  'to',
+  'a',
+  'an',
+  'the',
+  'my',
+  'on',
+  'in',
+  'at',
+  'of',
+  'for',
+  'i',
+  'we',
+  'he',
+  'she',
+  'they',
+  'let',
+  'us',
+  'what',
+  'how',
+  'where',
+  'who',
+  'can',
+  'with',
+  'this',
+  'that',
+  'or',
+  'and',
+  'have',
+]);
+
 // Communicative frames used across HoneyBees Pre-A1 missions for tier classification
 const AUTONOMOUS_FRAME_REGEXES: RegExp[] = [
   /\bi am wearing\s+\w+/,
@@ -111,9 +156,9 @@ const GUIDED_FRAME_REGEXES: RegExp[] = [
 ];
 
 const TIER_LABELS_ES: Record<SpeechMatchTier, string> = {
-  autonomous_chunk: '¡Frase completa en inglés!',
-  guided_chunk: '¡Buena expresión con apoyo!',
-  vocabulary: '¡Palabra clave lograda!',
+  autonomous_chunk: '¡Producción completa en inglés!',
+  guided_chunk: '¡Chunk parcial en progreso!',
+  vocabulary: '¡Vocabulario clave reconocido!',
 };
 
 function matchesAnyPattern(text: string, patterns?: string[]): boolean {
@@ -242,7 +287,11 @@ export function evaluateSpokenRules(
 ): MatchResult {
   const normalized = normalizeUtterance(rawTranscript);
 
-  if (!normalized || NOISE_ONLY_UTTERANCES.has(normalized)) {
+  if (
+    !normalized ||
+    NOISE_ONLY_UTTERANCES.has(normalized) ||
+    NON_MEANINGFUL_STANDALONE_WORDS.has(normalized)
+  ) {
     return {
       matched: false,
       feedbackText: retryText,
@@ -267,10 +316,11 @@ export function evaluateSpokenRules(
       return buildMatchedResult(rule, normalized, rawTranscript);
     }
 
-    // 2. Check keyword / phrase match with clean word boundaries
+    // 2. Check meaningful keyword / phrase match with clean word boundaries
+    // Never accept isolated function/stop words even if present in a legacy JSON rule.
     for (const rawKeyword of rule.keywords) {
       const keyword = normalizeUtterance(rawKeyword);
-      if (!keyword) continue;
+      if (!keyword || NON_MEANINGFUL_STANDALONE_WORDS.has(keyword)) continue;
 
       if (normalized === keyword) {
         return buildMatchedResult(rule, normalized, rawTranscript);
@@ -294,16 +344,39 @@ export function evaluateSpokenRules(
 }
 
 /**
- * Deterministic, rule-based conversation matcher.
- * Never tells a child their pronunciation is wrong; returns warm encouragement
- * on valid matches (distinguishing vocabulary, guided chunk, and autonomous chunk)
- * or "Let's try again!" when recognition is uncertain.
+ * Extracts a weekend day mentioned by the student ("friday" | "saturday" | "sunday").
+ */
+export function extractWeekendDay(raw: string): 'friday' | 'saturday' | 'sunday' | null {
+  const norm = normalizeUtterance(raw);
+  if (/\bsunday\b/.test(norm)) return 'sunday';
+  if (/\bsaturday\b/.test(norm)) return 'saturday';
+  if (/\bfriday\b/.test(norm)) return 'friday';
+  return null;
+}
+
+/**
+ * Deterministic, rule-based conversation matcher with optional multi-turn day coherence
+ * (e.g., if Sunday was agreed earlier in Royals W3/W5, do not accept Saturday on confirmation!).
  */
 export function evaluateAnswer(
   question: PracticeQuestion,
   rawTranscript: string,
   retryText = "Let's try again!",
   retryAudioId = 'retry_try_again',
+  agreedDay?: 'friday' | 'saturday' | 'sunday' | null,
 ): MatchResult {
+  if (agreedDay && /confirm|see you on/i.test(`${question.promptText} ${question.exampleText}`)) {
+    const spokenDay = extractWeekendDay(rawTranscript);
+    if (spokenDay && spokenDay !== agreedDay) {
+      const dayTitle = agreedDay.charAt(0).toUpperCase() + agreedDay.slice(1);
+      return {
+        matched: false,
+        feedbackText: `Almost! We agreed on ${dayTitle}! Try: "Great! See you on ${dayTitle}!"`,
+        feedbackAudioId: question.exampleAudioId || retryAudioId,
+        normalizedText: normalizeUtterance(rawTranscript),
+        rawText: rawTranscript,
+      };
+    }
+  }
   return evaluateSpokenRules(question.rules, rawTranscript, retryText, retryAudioId);
 }

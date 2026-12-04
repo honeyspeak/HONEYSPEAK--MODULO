@@ -5,7 +5,7 @@
   "title": "Semana 2: Daily Chores",
   "subtitle": "Daily Life Challenge · Módulo 2 Presencial (My Environment)",
   "reviewStatus": "draft_pending_review",
-  "communicativeObjectiveEs": "Comunicar responsabilidades cotidianas usando frases claras con make my bed, clean my room, wash the dishes y take out the trash.",
+  "communicativeObjectiveEs": "Comprender y comunicar responsabilidades cotidianas en casa usando los 4 chunks base: I make my bed, I clean my room, I wash the dishes y I take out the trash.",
   "mainChunks": [
     "I make my bed.",
     "I clean my room.",
@@ -14,390 +14,9 @@
   ],
   "priorKnowledgeRecycled": [
     "Do you help at home?",
-    "Yes, I do.",
-    "I like / I don't like...",
-    "I have finished"
+    "Yes, I do. / No, I don't.",
+    "I like..."
   ],
-  "presencialSequenceHintEs": "Vocabulario validado: make my bed, clean my room, wash the dishes, take out the trash. Estructuras adicionales como I usually / I have to quedan pendientes de validación pedagógica.",
-  "estimatedMinutes": 10,
-  "welcomeAudioId": "proy_m2_welcome",
-  "welcomeText": "Welcome to Daily Chores! Let's talk about everyday responsibilities at home.",
-  "completionAudioId": "proy_m2_complete",
-  "completionText": "I have finished! Awesome job talking about daily chores!",
-  "retryAudioId": "proy_m2_retry",
-  "retryText": "Good try! Use a clear phrase like: I clean my room or I wash the dishes.",
-  "listenMatch": {
-    "title": "Daily Chores: Listen & Match",
-    "subtitleEs": "Escucha cada actividad cotidiana y selecciona la tarjeta correcta.",
-    "promptAudioId": "proy_m2_lm_prompt",
-    "promptText": "Listen to each daily chore and tap the matching card!",
-    "retryAudioId": "proy_m2_lm_retry",
-    "retryText": "Listen again to the chore and choose the right card.",
-    "doneAudioId": "proy_m2_lm_done",
-    "doneText": "Great listening! You know all four daily chores!",
-    "items": [
-      {
-        "id": "proy_m2_lm_1",
-        "label": "Make my bed",
-        "spokenSentence": "Every morning I make my bed before breakfast.",
-        "audioId": "proy_m2_lm_1",
-        "successAudioId": "proy_m2_lm_1_ok",
-        "successText": "Correct! I make my bed.",
-        "visualType": "chore_make_bed"
-      },
-      {
-        "id": "proy_m2_lm_2",
-        "label": "Clean my room",
-        "spokenSentence": "On weekends I clean my room and organize my desk.",
-        "audioId": "proy_m2_lm_2",
-        "successAudioId": "proy_m2_lm_2_ok",
-        "successText": "Nice! I clean my room.",
-        "visualType": "chore_clean_room"
-      },
-      {
-        "id": "proy_m2_lm_3",
-        "label": "Wash the dishes",
-        "spokenSentence": "After dinner I wash the dishes in the kitchen.",
-        "audioId": "proy_m2_lm_3",
-        "successAudioId": "proy_m2_lm_3_ok",
-        "successText": "Awesome! I wash the dishes.",
-        "visualType": "chore_wash_dishes"
-      },
-      {
-        "id": "proy_m2_lm_4",
-        "label": "Take out the trash",
-        "spokenSentence": "In the evening I take out the trash.",
-        "audioId": "proy_m2_lm_4",
-        "successAudioId": "proy_m2_lm_4_ok",
-        "successText": "Spot on! I take out the trash.",
-        "visualType": "chore_take_out_trash"
-      }
-    ]
-  },
-  "fillBlankGame": {
-    "title": "Build the Chore Expressions",
-    "subtitleEs": "Completa cada expresión cotidiana con el verbo o sustantivo correcto.",
-    "promptAudioId": "proy_m2_fb_prompt",
-    "promptText": "Complete each daily chore sentence!",
-    "doneAudioId": "proy_m2_fb_done",
-    "doneText": "Clean sweep! Every chore sentence is complete!",
-    "items": [
-      {
-        "id": "proy_m2_fb_1",
-        "questionEn": "Complete the chore:",
-        "questionEs": "Completa la actividad:",
-        "questionAudioId": "proy_m2_fb_1_q",
-        "sentenceBefore": "I",
-        "sentenceAfter": "my bed in the morning.",
-        "acceptedAnswers": [
-          "make"
-        ],
-        "wordBank": [
-          "make",
-          "wash",
-          "take"
-        ],
-        "exampleAnswer": "make",
-        "fullSentenceAudioId": "proy_m2_fb_1_full",
-        "visualType": "chore_make_bed",
-        "visualLabel": "Make my bed"
-      },
-      {
-        "id": "proy_m2_fb_2",
-        "questionEn": "Complete the chore:",
-        "questionEs": "Completa la actividad:",
-        "questionAudioId": "proy_m2_fb_2_q",
-        "sentenceBefore": "I clean my",
-        "sentenceAfter": "on Saturday.",
-        "acceptedAnswers": [
-          "room"
-        ],
-        "wordBank": [
-          "room",
-          "dishes",
-          "trash"
-        ],
-        "exampleAnswer": "room",
-        "fullSentenceAudioId": "proy_m2_fb_2_full",
-        "visualType": "chore_clean_room",
-        "visualLabel": "Clean my room"
-      },
-      {
-        "id": "proy_m2_fb_3",
-        "questionEn": "Complete the chore:",
-        "questionEs": "Completa la actividad:",
-        "questionAudioId": "proy_m2_fb_3_q",
-        "sentenceBefore": "I",
-        "sentenceAfter": "the dishes after dinner.",
-        "acceptedAnswers": [
-          "wash"
-        ],
-        "wordBank": [
-          "wash",
-          "make",
-          "take"
-        ],
-        "exampleAnswer": "wash",
-        "fullSentenceAudioId": "proy_m2_fb_3_full",
-        "visualType": "chore_wash_dishes",
-        "visualLabel": "Wash the dishes"
-      },
-      {
-        "id": "proy_m2_fb_4",
-        "questionEn": "Complete the chore:",
-        "questionEs": "Completa la actividad:",
-        "questionAudioId": "proy_m2_fb_4_q",
-        "sentenceBefore": "I take out the",
-        "sentenceAfter": ".",
-        "acceptedAnswers": [
-          "trash"
-        ],
-        "wordBank": [
-          "trash",
-          "bed",
-          "room"
-        ],
-        "exampleAnswer": "trash",
-        "fullSentenceAudioId": "proy_m2_fb_4_full",
-        "visualType": "chore_take_out_trash",
-        "visualLabel": "Take out the trash"
-      }
-    ]
-  },
-  "questions": [
-    {
-      "id": "proy_m2_q1",
-      "order": 1,
-      "visualType": "chore_clean_room",
-      "promptText": "What chores do you do at home? Mention one or two!",
-      "promptAudioId": "proy_m2_q1_prompt",
-      "exampleText": "I make my bed and clean my room.",
-      "exampleAudioId": "proy_m2_q1_example",
-      "parentTipEs": "Usa oraciones sencillas con make my bed, clean my room, wash the dishes o take out the trash.",
-      "quickChoices": [
-        {
-          "label": "I make my bed",
-          "spokenValue": "I make my bed",
-          "icon": "🛏️"
-        },
-        {
-          "label": "I clean my room",
-          "spokenValue": "I clean my room",
-          "icon": "🧹"
-        },
-        {
-          "label": "I wash the dishes",
-          "spokenValue": "I wash the dishes",
-          "icon": "🍽️"
-        }
-      ],
-      "rules": [
-        {
-          "id": "proy_m2_q1_r",
-          "keywords": [
-            "make",
-            "bed",
-            "clean",
-            "room",
-            "wash",
-            "dishes",
-            "take",
-            "trash"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bi\\s+(make\\s+my\\s+bed|clean\\s+my\\s+room|wash\\s+the\\s+dishes|take\\s+out\\s+the\\s+trash)\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\b(make\\s+my\\s+bed|clean\\s+my\\s+room|wash\\s+the\\s+dishes|take\\s+out\\s+the\\s+trash)\\b"
-          ],
-          "feedbackText": "Responsible! Great job expressing your daily chores!",
-          "feedbackAudioId": "proy_m2_q1_fb"
-        }
-      ]
-    },
-    {
-      "id": "proy_m2_q2",
-      "order": 2,
-      "visualType": "chore_wash_dishes",
-      "promptText": "Look at the kitchen! What chore is this?",
-      "promptAudioId": "proy_m2_q2_prompt",
-      "exampleText": "I wash the dishes.",
-      "exampleAudioId": "proy_m2_q2_example",
-      "parentTipEs": "Di la frase completa: I wash the dishes.",
-      "quickChoices": [
-        {
-          "label": "I wash the dishes",
-          "spokenValue": "I wash the dishes",
-          "icon": "🍽️"
-        },
-        {
-          "label": "I take out the trash",
-          "spokenValue": "I take out the trash",
-          "icon": "🗑️"
-        }
-      ],
-      "rules": [
-        {
-          "id": "proy_m2_q2_r",
-          "keywords": [
-            "wash",
-            "dishes",
-            "dish"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bi\\s+wash\\s+the\\s+dishes\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bwash\\s+(the\\s+)?dishes\\b"
-          ],
-          "feedbackText": "Spotless! I wash the dishes!",
-          "feedbackAudioId": "proy_m2_q2_fb"
-        }
-      ]
-    },
-    {
-      "id": "proy_m2_q3",
-      "order": 3,
-      "visualType": "chore_take_out_trash",
-      "promptText": "Look at the trash bag! Say the full sentence.",
-      "promptAudioId": "proy_m2_q3_prompt",
-      "exampleText": "I take out the trash.",
-      "exampleAudioId": "proy_m2_q3_example",
-      "parentTipEs": "Di la frase completa: I take out the trash.",
-      "quickChoices": [
-        {
-          "label": "I take out the trash",
-          "spokenValue": "I take out the trash",
-          "icon": "🗑️"
-        },
-        {
-          "label": "I clean my room",
-          "spokenValue": "I clean my room",
-          "icon": "🧹"
-        }
-      ],
-      "rules": [
-        {
-          "id": "proy_m2_q3_r",
-          "keywords": [
-            "take",
-            "out",
-            "trash",
-            "garbage"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bi\\s+take\\s+out\\s+the\\s+trash\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\btake\\s+out\\s+(the\\s+)?trash\\b"
-          ],
-          "feedbackText": "Great! I take out the trash!",
-          "feedbackAudioId": "proy_m2_q3_fb"
-        }
-      ]
-    },
-    {
-      "id": "proy_m2_q4",
-      "order": 4,
-      "visualType": "chore_make_bed",
-      "promptText": "Do you help at home? Answer and add one chore you do!",
-      "promptAudioId": "proy_m2_q4_prompt",
-      "exampleText": "Yes, I do! I clean my room.",
-      "exampleAudioId": "proy_m2_q4_example",
-      "parentTipEs": "Combina Yes, I do con una de las 4 responsabilidades.",
-      "quickChoices": [
-        {
-          "label": "Yes, I do! I make my bed",
-          "spokenValue": "Yes, I do! I make my bed",
-          "icon": "✅"
-        },
-        {
-          "label": "Yes, I do! I clean my room",
-          "spokenValue": "Yes, I do! I clean my room",
-          "icon": "🧹"
-        },
-        {
-          "label": "Yes, I do! I take out the trash",
-          "spokenValue": "Yes, I do! I take out the trash",
-          "icon": "🗑️"
-        }
-      ],
-      "rules": [
-        {
-          "id": "proy_m2_q4_r",
-          "keywords": [
-            "yes",
-            "do",
-            "make",
-            "bed",
-            "clean",
-            "room",
-            "wash",
-            "dishes",
-            "take",
-            "trash"
-          ],
-          "autonomousChunkPatterns": [
-            "\\byes\\s+i\\s+do\\b",
-            "\\bi\\s+(make\\s+my\\s+bed|clean\\s+my\\s+room|wash\\s+the\\s+dishes|take\\s+out\\s+the\\s+trash)\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\b(bed|room|dishes|trash)\\b"
-          ],
-          "feedbackText": "Awesome teamwork at home!",
-          "feedbackAudioId": "proy_m2_q4_fb"
-        }
-      ]
-    }
-  ],
-  "askBenny": {
-    "title": "Ask Benny About His Chores",
-    "subtitleEs": "Pregúntale a Benny si ayuda en casa.",
-    "promptAudioId": "proy_m2_ab_prompt",
-    "promptText": "Ask Benny: Do you help at home?",
-    "targetQuestionText": "Do you help at home?",
-    "targetQuestionAudioId": "proy_m2_ab_target",
-    "parentTipEs": "Pregunta: Do you help at home?",
-    "visualType": "chore_clean_room",
-    "rules": [
-      {
-        "id": "proy_m2_ab_r1",
-        "keywords": [
-          "do",
-          "you",
-          "help",
-          "home",
-          "chores"
-        ],
-        "autonomousChunkPatterns": [
-          "\\bdo\\s+you\\s+help\\s+at\\s+home\\b"
-        ],
-        "guidedChunkPatterns": [
-          "\\bhelp\\s+at\\s+home\\b"
-        ],
-        "feedbackText": "Great question!",
-        "feedbackAudioId": "proy_m2_ab_ok"
-      }
-    ],
-    "bennyReplies": [
-      {
-        "id": "proy_m2_ab_rep1",
-        "replyText": "Yes, I do! I clean my room and I wash the dishes after dinner.",
-        "replyAudioId": "proy_m2_ab_rep1",
-        "visualType": "chore_wash_dishes",
-        "visualLabel": "Clean room & Wash dishes"
-      },
-      {
-        "id": "proy_m2_ab_rep2",
-        "replyText": "Yes, I do! I make my bed every day and take out the trash!",
-        "replyAudioId": "proy_m2_ab_rep2",
-        "visualType": "chore_take_out_trash",
-        "visualLabel": "Make bed & Take out trash"
-      }
-    ],
-    "doneAudioId": "proy_m2_ab_done",
-    "doneText": "Daily Chores mission complete!"
-  },
   "vocabulary": [
     "make my bed",
     "clean my room",
@@ -405,12 +24,375 @@
     "take out the trash"
   ],
   "pedagogicalFlow": [
-    "RECOVER",
-    "LISTEN",
-    "PLAY",
-    "SPEAK",
-    "USE"
+    "Listen & Match: Identifica 4 escenas realistas de tareas diarias",
+    "Help Benny (Daily Life Challenge): Elige la tarea correcta para cada situación",
+    "Fill in the Blank: Completa las 4 frases clave de responsabilidad en casa",
+    "Speak: Comunica qué tareas haces en tu cuarto y cocina",
+    "Ask Benny: Pregúntale a Benny cómo ayuda en casa"
   ],
-  "validationNoteEs": "Estructuras como I usually / I have to quedan fuera hasta comprobar que se enseñaron en esta semana.",
-  "cardVisualType": "chore_clean_room"
+  "validationNoteEs": "Semana 2 Royals pendiente de validación final contra hojas presenciales oficiales (PDF). Sin estructuras I usually / I have to obligatorias.",
+  "cardVisualType": "chore_clean_room",
+  "presencialSequenceHintEs": "Secuencia presencial Royals (10–13 años): Semana 2 del Módulo 2 My Environment con escenas cotidianas realistas y sin estructuras no verificadas.",
+  "estimatedMinutes": 10,
+  "welcomeAudioId": "proy_m2_welcome",
+  "welcomeText": "Welcome to the Daily Life Challenge! Let's practice talking about daily chores at home.",
+  "completionAudioId": "proy_m2_complete",
+  "completionText": "Awesome teamwork! You nailed the Daily Life Challenge!",
+  "retryAudioId": "proy_m2_retry",
+  "retryText": "Nice try! Say a full phrase like: I make my bed, I clean my room, I wash the dishes, or I take out the trash.",
+  "listenMatch": {
+    "title": "Daily Life Challenge: Listen & Match",
+    "subtitleEs": "Escucha cada tarea diaria y toca la escena que le corresponde.",
+    "promptAudioId": "proy_m2_lm_prompt",
+    "promptText": "Listen to each daily chore and tap the matching scene!",
+    "retryAudioId": "proy_m2_lm_retry",
+    "retryText": "Look closely at what each teen is doing at home! Try again!",
+    "doneAudioId": "proy_m2_lm_done",
+    "doneText": "Great listening! You know all four daily chores!",
+    "items": [
+      {
+        "id": "proy_m2_lm_1",
+        "label": "Make my bed",
+        "spokenSentence": "In the morning, I make my bed.",
+        "audioId": "proy_m2_lm_1",
+        "successAudioId": "proy_m2_lm_1_ok",
+        "successText": "Yes! I make my bed!",
+        "visualType": "roy_chore_make_bed"
+      },
+      {
+        "id": "proy_m2_lm_2",
+        "label": "Clean my room",
+        "spokenSentence": "On weekends, I clean my room.",
+        "audioId": "proy_m2_lm_2",
+        "successAudioId": "proy_m2_lm_2_ok",
+        "successText": "Super tidy! I clean my room!",
+        "visualType": "chore_clean_room"
+      },
+      {
+        "id": "proy_m2_lm_3",
+        "label": "Wash the dishes",
+        "spokenSentence": "After dinner, I wash the dishes.",
+        "audioId": "proy_m2_lm_3",
+        "successAudioId": "proy_m2_lm_3_ok",
+        "successText": "Sparkling clean! I wash the dishes!",
+        "visualType": "chore_wash_dishes"
+      },
+      {
+        "id": "proy_m2_lm_4",
+        "label": "Take out the trash",
+        "spokenSentence": "At night, I take out the trash.",
+        "audioId": "proy_m2_lm_4",
+        "successAudioId": "proy_m2_lm_4_ok",
+        "successText": "Helpful! I take out the trash!",
+        "visualType": "chore_take_out_trash"
+      }
+    ]
+  },
+  "helpBennyGame": {
+    "title": "Home Responsibility Mission",
+    "subtitleEs": "Escucha cada situación del día y elige la tarea correcta para ayudar en casa.",
+    "theme": "house",
+    "promptAudioId": "proy_m2_hb_prompt",
+    "promptText": "Listen to each home situation and pick the matching chore!",
+    "doneAudioId": "proy_m2_hb_done",
+    "doneText": "Every room looks awesome! Great job!",
+    "rounds": [
+      {
+        "id": "proy_m2_hb_r1",
+        "sceneVisualType": "chore_wash_dishes",
+        "sceneBadgeEs": "En la cocina",
+        "bennyPromptText": "Dinner is over and there are plates in the sink. What chore do you do?",
+        "bennyPromptAudioId": "proy_m2_hb_r1_p",
+        "helperTipEs": "Hay platos en el fregadero: elige I wash the dishes.",
+        "choices": [
+          {
+            "id": "proy_m2_hb_r1_c1",
+            "label": "I wash the dishes.",
+            "visualType": "chore_wash_dishes",
+            "isCorrect": true,
+            "spokenOnTap": "I wash the dishes.",
+            "audioId": "proy_m2_hb_r1_c1"
+          },
+          {
+            "id": "proy_m2_hb_r1_c2",
+            "label": "I make my bed.",
+            "visualType": "roy_chore_make_bed",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Awesome! I wash the dishes!",
+        "successAudioId": "proy_m2_hb_r1_ok",
+        "retryText": "Look at the kitchen sink! Pick: I wash the dishes.",
+        "retryAudioId": "proy_m2_hb_r1_no"
+      },
+      {
+        "id": "proy_m2_hb_r2",
+        "sceneVisualType": "chore_take_out_trash",
+        "sceneBadgeEs": "Bote lleno",
+        "bennyPromptText": "The trash bag is full! What chore helps right now?",
+        "bennyPromptAudioId": "proy_m2_hb_r2_p",
+        "helperTipEs": "La bolsa de basura está llena: elige I take out the trash.",
+        "choices": [
+          {
+            "id": "proy_m2_hb_r2_c1",
+            "label": "I clean my room.",
+            "visualType": "chore_clean_room",
+            "isCorrect": false
+          },
+          {
+            "id": "proy_m2_hb_r2_c2",
+            "label": "I take out the trash.",
+            "visualType": "chore_take_out_trash",
+            "isCorrect": true,
+            "spokenOnTap": "I take out the trash.",
+            "audioId": "proy_m2_hb_r2_c2"
+          }
+        ],
+        "successText": "Right! I take out the trash!",
+        "successAudioId": "proy_m2_hb_r2_ok",
+        "retryText": "Look at the full trash bag! Try: I take out the trash.",
+        "retryAudioId": "proy_m2_hb_r2_no"
+      },
+      {
+        "id": "proy_m2_hb_r3",
+        "sceneVisualType": "chore_clean_room",
+        "sceneBadgeEs": "En tu cuarto",
+        "bennyPromptText": "Clothes and books are on the desk and floor. What chore do you do?",
+        "bennyPromptAudioId": "proy_m2_hb_r3_p",
+        "helperTipEs": "Ordena tu habitación: I clean my room.",
+        "choices": [
+          {
+            "id": "proy_m2_hb_r3_c1",
+            "label": "I clean my room.",
+            "visualType": "chore_clean_room",
+            "isCorrect": true,
+            "spokenOnTap": "I clean my room.",
+            "audioId": "proy_m2_hb_r3_c1"
+          },
+          {
+            "id": "proy_m2_hb_r3_c2",
+            "label": "I wash the dishes.",
+            "visualType": "chore_wash_dishes",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Great! I clean my room!",
+        "successAudioId": "proy_m2_hb_r3_ok",
+        "retryText": "This is your bedroom! Pick: I clean my room.",
+        "retryAudioId": "proy_m2_hb_r3_no"
+      }
+    ]
+  },
+  "fillBlankGame": {
+    "title": "Build Your Chore List",
+    "subtitleEs": "Completa las cuatro frases de responsabilidades cotidianas.",
+    "promptAudioId": "proy_m2_fb_prompt",
+    "promptText": "Tap the missing word to complete each daily chore!",
+    "doneAudioId": "proy_m2_fb_done",
+    "doneText": "Chore list complete! Now let's speak!",
+    "items": [
+      {
+        "id": "proy_m2_fb_1",
+        "questionEn": "Morning bedroom chore:",
+        "questionEs": "Tarea en la mañana:",
+        "questionAudioId": "proy_m2_fb_1_q",
+        "sentenceBefore": "I",
+        "sentenceAfter": "my bed.",
+        "acceptedAnswers": ["make"],
+        "wordBank": ["make", "wash", "take"],
+        "exampleAnswer": "make",
+        "fullSentenceAudioId": "proy_m2_fb_1_full",
+        "visualType": "roy_chore_make_bed",
+        "visualLabel": "I make my bed."
+      },
+      {
+        "id": "proy_m2_fb_2",
+        "questionEn": "Organizing your room:",
+        "questionEs": "Ordenar tu cuarto:",
+        "questionAudioId": "proy_m2_fb_2_q",
+        "sentenceBefore": "I",
+        "sentenceAfter": "my room.",
+        "acceptedAnswers": ["clean"],
+        "wordBank": ["clean", "dishes", "trash"],
+        "exampleAnswer": "clean",
+        "fullSentenceAudioId": "proy_m2_fb_2_full",
+        "visualType": "chore_clean_room",
+        "visualLabel": "I clean my room."
+      },
+      {
+        "id": "proy_m2_fb_3",
+        "questionEn": "After dinner:",
+        "questionEs": "Después de cenar:",
+        "questionAudioId": "proy_m2_fb_3_q",
+        "sentenceBefore": "I",
+        "sentenceAfter": "the dishes.",
+        "acceptedAnswers": ["wash"],
+        "wordBank": ["wash", "make", "room"],
+        "exampleAnswer": "wash",
+        "fullSentenceAudioId": "proy_m2_fb_3_full",
+        "visualType": "chore_wash_dishes",
+        "visualLabel": "I wash the dishes."
+      },
+      {
+        "id": "proy_m2_fb_4",
+        "questionEn": "Helping at night:",
+        "questionEs": "Ayudar por la noche:",
+        "questionAudioId": "proy_m2_fb_4_q",
+        "sentenceBefore": "I take out the",
+        "sentenceAfter": ".",
+        "acceptedAnswers": ["trash"],
+        "wordBank": ["trash", "bed", "dishes"],
+        "exampleAnswer": "trash",
+        "fullSentenceAudioId": "proy_m2_fb_4_full",
+        "visualType": "chore_take_out_trash",
+        "visualLabel": "I take out the trash."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "proy_m2_q1",
+      "order": 1,
+      "visualType": "roy_chore_make_bed",
+      "promptText": "Look at the scene! What morning chore is this?",
+      "promptAudioId": "proy_m2_q1_prompt",
+      "exampleText": "I make my bed.",
+      "exampleAudioId": "proy_m2_q1_example",
+      "parentTipEs": "Di la frase completa: I make my bed.",
+      "quickChoices": [
+        { "label": "I make my bed.", "spokenValue": "I make my bed.", "icon": "🛏️" },
+        { "label": "I clean my room.", "spokenValue": "I clean my room.", "icon": "🧹" }
+      ],
+      "rules": [
+        {
+          "id": "proy_m2_q1_r",
+          "keywords": ["bed", "make"],
+          "autonomousChunkPatterns": ["\\bi\\s+make\\s+my\\s+bed\\b"],
+          "guidedChunkPatterns": ["\\bmake\\s+my\\s+bed\\b", "\\bmy\\s+bed\\b"],
+          "feedbackText": "Great! I make my bed!",
+          "feedbackAudioId": "proy_m2_q1_fb"
+        }
+      ]
+    },
+    {
+      "id": "proy_m2_q2",
+      "order": 2,
+      "visualType": "chore_clean_room",
+      "promptText": "Your room needs organizing! What do you say?",
+      "promptAudioId": "proy_m2_q2_prompt",
+      "exampleText": "I clean my room.",
+      "exampleAudioId": "proy_m2_q2_example",
+      "parentTipEs": "Practica el chunk completo: I clean my room.",
+      "quickChoices": [
+        { "label": "I clean my room.", "spokenValue": "I clean my room.", "icon": "✨" },
+        { "label": "I make my bed.", "spokenValue": "I make my bed.", "icon": "🛏️" }
+      ],
+      "rules": [
+        {
+          "id": "proy_m2_q2_r",
+          "keywords": ["clean", "room"],
+          "autonomousChunkPatterns": ["\\bi\\s+clean\\s+my\\s+room\\b"],
+          "guidedChunkPatterns": ["\\bclean\\s+my\\s+room\\b", "\\bmy\\s+room\\b"],
+          "feedbackText": "Awesome! I clean my room!",
+          "feedbackAudioId": "proy_m2_q2_fb"
+        }
+      ]
+    },
+    {
+      "id": "proy_m2_q3",
+      "order": 3,
+      "visualType": "chore_wash_dishes",
+      "promptText": "Now look at the kitchen! Say a kitchen chore you do at home.",
+      "promptAudioId": "proy_m2_q3_prompt",
+      "exampleText": "I wash the dishes.",
+      "exampleAudioId": "proy_m2_q3_example",
+      "parentTipEs": "Puedes decir I wash the dishes o I take out the trash.",
+      "quickChoices": [
+        { "label": "I wash the dishes.", "spokenValue": "I wash the dishes.", "icon": "🍽️" },
+        { "label": "I take out the trash.", "spokenValue": "I take out the trash.", "icon": "🗑️" }
+      ],
+      "rules": [
+        {
+          "id": "proy_m2_q3_dishes",
+          "keywords": ["wash", "dishes"],
+          "autonomousChunkPatterns": ["\\bi\\s+wash\\s+the\\s+dishes\\b"],
+          "guidedChunkPatterns": ["\\bwash\\s+the\\s+dishes\\b", "\\bdishes\\b"],
+          "feedbackText": "Nice! I wash the dishes!",
+          "feedbackAudioId": "proy_m2_q3_fb_dishes"
+        },
+        {
+          "id": "proy_m2_q3_trash",
+          "keywords": ["trash", "garbage"],
+          "autonomousChunkPatterns": ["\\bi\\s+take\\s+out\\s+the\\s+(trash|garbage)\\b"],
+          "guidedChunkPatterns": ["\\btake\\s+out\\s+the\\s+trash\\b"],
+          "feedbackText": "Helpful! I take out the trash!",
+          "feedbackAudioId": "proy_m2_q3_fb_trash"
+        }
+      ]
+    },
+    {
+      "id": "proy_m2_q4",
+      "order": 4,
+      "visualType": "chore_take_out_trash",
+      "promptText": "Tell Benny! Which daily chore do you really do at home?",
+      "promptAudioId": "proy_m2_q4_prompt",
+      "exampleText": "I take out the trash.",
+      "exampleAudioId": "proy_m2_q4_example",
+      "parentTipEs": "Responde libremente con cualquier tarea que hagas en casa.",
+      "quickChoices": [
+        { "label": "I make my bed.", "spokenValue": "I make my bed.", "icon": "🛏️" },
+        { "label": "I clean my room.", "spokenValue": "I clean my room.", "icon": "🧹" },
+        { "label": "I wash the dishes.", "spokenValue": "I wash the dishes.", "icon": "🍽️" },
+        { "label": "I take out the trash.", "spokenValue": "I take out the trash.", "icon": "🗑️" }
+      ],
+      "rules": [
+        {
+          "id": "proy_m2_q4_r",
+          "keywords": ["bed", "room", "dishes", "trash", "clean", "wash"],
+          "autonomousChunkPatterns": ["\\bi\\s+(make\\s+my\\s+bed|clean\\s+my\\s+room|wash\\s+the\\s+dishes|take\\s+out\\s+the\\s+trash)\\b"],
+          "guidedChunkPatterns": ["\\b(make\\s+my\\s+bed|clean\\s+my\\s+room|wash\\s+the\\s+dishes|take\\s+out\\s+the\\s+trash)\\b"],
+          "feedbackText": "Awesome responsibility! Thanks for sharing!",
+          "feedbackAudioId": "proy_m2_q4_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny: Daily Chores",
+    "subtitleEs": "Pregúntale a Benny si ayuda en casa o qué tarea hace hoy.",
+    "promptAudioId": "proy_m2_ab_prompt",
+    "promptText": "Your turn! Ask Benny: Do you help at home?",
+    "targetQuestionText": "Do you help at home?",
+    "targetQuestionAudioId": "proy_m2_ab_target",
+    "parentTipEs": "Pregunta: Do you help at home? (o Do you clean your room?).",
+    "visualType": "chore_clean_room",
+    "rules": [
+      {
+        "id": "proy_m2_ab_r1",
+        "keywords": ["help", "home", "clean", "room", "dishes", "trash", "bed"],
+        "autonomousChunkPatterns": ["\\bdo\\s+you\\s+(help\\s+at\\s+home|clean\\s+your\\s+room|make\\s+your\\s+bed|wash\\s+the\\s+dishes|take\\s+out\\s+the\\s+trash)\\b"],
+        "guidedChunkPatterns": ["\\bhelp\\s+at\\s+home\\b", "\\bdo\\s+you\\s+help\\b"],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "proy_m2_ab_ok"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "proy_m2_ab_rep1",
+        "replyText": "Yes, I do! I clean my room and I wash the dishes!",
+        "replyAudioId": "proy_m2_ab_rep1",
+        "visualType": "chore_clean_room",
+        "visualLabel": "I clean my room!"
+      },
+      {
+        "id": "proy_m2_ab_rep2",
+        "replyText": "Yes, I do! I make my bed and I take out the trash!",
+        "replyAudioId": "proy_m2_ab_rep2",
+        "visualType": "chore_take_out_trash",
+        "visualLabel": "I take out the trash!"
+      }
+    ],
+    "doneAudioId": "proy_m2_ab_done",
+    "doneText": "Daily Life Challenge complete! Awesome English!"
+  }
 }

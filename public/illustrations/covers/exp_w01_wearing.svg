@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+    <defs><linearGradient id="bg1" x1="0" y1="0" x2="640" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#3B1A63"/><stop offset="1" stop-color="#663399"/></linearGradient></defs>
+    <rect width="640" height="280" fill="url(#bg1)"/>
+    <circle cx="560" cy="48" r="76" fill="#FFD600" fill-opacity="0.16"/>
+    <circle cx="72" cy="230" r="90" fill="#FFD600" fill-opacity="0.12"/>
+    <rect x="0" y="220" width="640" height="60" fill="#2A1442" fill-opacity="0.45"/>
+    <!-- Kid 1: Blue T-shirt -->
+    <circle cx="150" cy="96" r="28" fill="#FFE0A3" stroke="#2A1442" stroke-width="4"/>
+    <path d="M122 92 C124 62 176 62 178 92 Z" fill="#451A03"/>
+    <circle cx="141" cy="96" r="3.5" fill="#2A1442"/><circle cx="159" cy="96" r="3.5" fill="#2A1442"/>
+    <path d="M142 108 Q150 116 158 108" stroke="#2A1442" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="116" y="128" width="68" height="72" rx="18" fill="#2563EB" stroke="#2A1442" stroke-width="4"/>
+    <polygon points="150,144 155,156 168,157 158,165 161,178 150,171 139,178 142,165 132,157 145,156" fill="#FFD600"/>
+    <rect x="124" y="198" width="22" height="44" rx="8" fill="#1E293B" stroke="#2A1442" stroke-width="3.5"/>
+    <rect x="154" y="198" width="22" height="44" rx="8" fill="#1E293B" stroke="#2A1442" stroke-width="3.5"/>
+    <!-- Kid 2: Red Jacket -->
+    <circle cx="320" cy="84" r="30" fill="#F1C27D" stroke="#2A1442" stroke-width="4"/>
+    <path d="M290 78 C292 48 348 48 350 78 Z" fill="#2A1442"/>
+    <circle cx="310" cy="84" r="3.5" fill="#2A1442"/><circle cx="330" cy="84" r="3.5" fill="#2A1442"/>
+    <path d="M311 96 Q320 105 329 96" stroke="#2A1442" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="282" y="118" width="76" height="82" rx="20" fill="#EF4444" stroke="#2A1442" stroke-width="4"/>
+    <rect x="310" y="118" width="20" height="82" fill="#FFFFFF"/>
+    <line x1="310" y1="118" x2="310" y2="200" stroke="#FFD600" stroke-width="4"/>
+    <line x1="330" y1="118" x2="330" y2="200" stroke="#FFD600" stroke-width="4"/>
+    <rect x="292" y="198" width="24" height="44" rx="8" fill="#1D4ED8" stroke="#2A1442" stroke-width="3.5"/>
+    <rect x="324" y="198" width="24" height="44" rx="8" fill="#1D4ED8" stroke="#2A1442" stroke-width="3.5"/>
+    <!-- Kid 3: Yellow Hat + Pink Dress -->
+    <circle cx="490" cy="96" r="28" fill="#FFE0A3" stroke="#2A1442" stroke-width="4"/>
+    <path d="M460 80 C464 52 516 52 520 80 Z" fill="#FFD600" stroke="#2A1442" stroke-width="4"/>
+    <path d="M450 80 H532" stroke="#2A1442" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="481" cy="96" r="3.5" fill="#2A1442"/><circle cx="499" cy="96" r="3.5" fill="#2A1442"/>
+    <path d="M482 108 Q490 116 498 108" stroke="#2A1442" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M462 128 H518 L542 222 H438 Z" fill="#EC4899" stroke="#2A1442" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="456" y="164" width="68" height="12" rx="6" fill="#FFD600" stroke="#2A1442" stroke-width="3"/>
+    <!-- Sparkles -->
+    <polygon points="82,54 87,66 100,68 90,76 93,88 82,81 71,88 74,76 64,68 77,66" fill="#FFD600"/>
+    <polygon points="566,112 570,122 580,124 572,130 575,140 566,134 557,140 560,130 552,124 562,122" fill="#FFD600"/>
+  </svg>

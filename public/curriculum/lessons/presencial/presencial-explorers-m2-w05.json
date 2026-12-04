@@ -3,9 +3,9 @@
   "moduleId": "presencial-explorers-m2",
   "week": 5,
   "title": "Semana 5: Christmas Together",
-  "subtitle": "Our Christmas Party · Módulo 2 Presencial (My Environment)",
+  "subtitle": "Our Christmas Party · Do you want to...?",
   "reviewStatus": "draft_pending_review",
-  "communicativeObjectiveEs": "Identificar 6 actividades navideñas, formular Do you want to...?, responder con libertad Yes, I do! o No, I don't (sin penalizar respuestas negativas) y organizar una fiesta con Let's...",
+  "communicativeObjectiveEs": "Proponer, aceptar y rechazar actividades navideñas con Do you want to...?, Yes, I do! y No, I don't., acordando 3 actividades compartidas con Benny para Our Christmas Party.",
   "mainChunks": [
     "Do you want to...?",
     "Yes, I do!",
@@ -13,594 +13,8 @@
   ],
   "priorKnowledgeRecycled": [
     "I want to...",
-    "I want a...",
-    "Let's...",
-    "Thank you"
+    "I like..."
   ],
-  "presencialSequenceHintEs": "Refuerzo Semana 5 presencial Explorers: 6 actividades navideñas + respuestas personales afirmativas y negativas válidas. Enfoque navideño escolar y familiar.",
-  "estimatedMinutes": 11,
-  "welcomeAudioId": "pexp_m5_welcome",
-  "welcomeText": "Let's plan Our Christmas Party together! You can say Yes, I do! or No, I don't!",
-  "completionAudioId": "pexp_m5_complete",
-  "completionText": "Woohoo! Our Christmas Party is going to be amazing!",
-  "retryAudioId": "pexp_m5_retry",
-  "retryText": "Good try! You can answer Yes, I do! or No, I don't!",
-  "listenMatch": {
-    "title": "Christmas Party Activities: Listen & Tap",
-    "subtitleEs": "Escucha las 6 actividades navideñas y toca la tarjeta correcta.",
-    "promptAudioId": "pexp_m5_lm_prompt",
-    "promptText": "Listen to each Christmas party activity and tap the picture!",
-    "retryAudioId": "pexp_m5_lm_retry",
-    "retryText": "Listen carefully to the activity and tap again!",
-    "doneAudioId": "pexp_m5_lm_done",
-    "doneText": "Awesome! You know all six Christmas party activities!",
-    "items": [
-      {
-        "id": "pexp_m5_lm_1",
-        "label": "Make Christmas cookies",
-        "spokenSentence": "Let's make Christmas cookies!",
-        "audioId": "pexp_m5_lm_1",
-        "successAudioId": "pexp_m5_lm_1_ok",
-        "successText": "Yum! Make Christmas cookies!",
-        "visualType": "xmas_cookies"
-      },
-      {
-        "id": "pexp_m5_lm_2",
-        "label": "Decorate the tree",
-        "spokenSentence": "Let's decorate the tree!",
-        "audioId": "pexp_m5_lm_2",
-        "successAudioId": "pexp_m5_lm_2_ok",
-        "successText": "Sparkly! Decorate the tree!",
-        "visualType": "xmas_tree"
-      },
-      {
-        "id": "pexp_m5_lm_3",
-        "label": "Wrap presents",
-        "spokenSentence": "Let's wrap presents!",
-        "audioId": "pexp_m5_lm_3",
-        "successAudioId": "pexp_m5_lm_3_ok",
-        "successText": "Colorful! Wrap presents!",
-        "visualType": "xmas_wrap_presents"
-      },
-      {
-        "id": "pexp_m5_lm_4",
-        "label": "Exchange gifts",
-        "spokenSentence": "Let's exchange gifts!",
-        "audioId": "pexp_m5_lm_4",
-        "successAudioId": "pexp_m5_lm_4_ok",
-        "successText": "How kind! Exchange gifts!",
-        "visualType": "xmas_exchange_gifts"
-      },
-      {
-        "id": "pexp_m5_lm_5",
-        "label": "Drink hot chocolate",
-        "spokenSentence": "Let's drink hot chocolate!",
-        "audioId": "pexp_m5_lm_5",
-        "successAudioId": "pexp_m5_lm_5_ok",
-        "successText": "Cozy! Drink hot chocolate!",
-        "visualType": "xmas_hot_chocolate"
-      },
-      {
-        "id": "pexp_m5_lm_6",
-        "label": "Watch a Christmas movie",
-        "spokenSentence": "Let's watch a Christmas movie!",
-        "audioId": "pexp_m5_lm_6",
-        "successAudioId": "pexp_m5_lm_6_ok",
-        "successText": "Popcorn time! Watch a Christmas movie!",
-        "visualType": "xmas_movie"
-      }
-    ]
-  },
-  "fillBlankGame": {
-    "title": "Build Party Questions!",
-    "subtitleEs": "Construye preguntas con Do you want to...? e invitaciones con Let's...",
-    "promptAudioId": "pexp_m5_fb_prompt",
-    "promptText": "Complete each question to invite your friends!",
-    "doneAudioId": "pexp_m5_fb_done",
-    "doneText": "Great! Now you can build party invitations!",
-    "items": [
-      {
-        "id": "pexp_m5_fb_1",
-        "questionEn": "Build the invitation:",
-        "questionEs": "Construye la pregunta:",
-        "questionAudioId": "pexp_m5_fb_1_q",
-        "sentenceBefore": "Do you",
-        "sentenceAfter": "to make Christmas cookies?",
-        "acceptedAnswers": [
-          "want"
-        ],
-        "wordBank": [
-          "want",
-          "wearing",
-          "bed"
-        ],
-        "exampleAnswer": "want",
-        "fullSentenceAudioId": "pexp_m5_fb_1_full",
-        "visualType": "xmas_cookies",
-        "visualLabel": "Make cookies?"
-      },
-      {
-        "id": "pexp_m5_fb_2",
-        "questionEn": "Build the invitation:",
-        "questionEs": "Construye la pregunta:",
-        "questionAudioId": "pexp_m5_fb_2_q",
-        "sentenceBefore": "Do you want",
-        "sentenceAfter": "decorate the tree?",
-        "acceptedAnswers": [
-          "to"
-        ],
-        "wordBank": [
-          "to",
-          "a",
-          "in"
-        ],
-        "exampleAnswer": "to",
-        "fullSentenceAudioId": "pexp_m5_fb_2_full",
-        "visualType": "xmas_tree",
-        "visualLabel": "Decorate the tree?"
-      },
-      {
-        "id": "pexp_m5_fb_3",
-        "questionEn": "Build the invitation:",
-        "questionEs": "Construye la pregunta:",
-        "questionAudioId": "pexp_m5_fb_3_q",
-        "sentenceBefore": "",
-        "sentenceAfter": "you want to watch a Christmas movie?",
-        "acceptedAnswers": [
-          "Do",
-          "do"
-        ],
-        "wordBank": [
-          "Do",
-          "Is",
-          "Are"
-        ],
-        "exampleAnswer": "Do",
-        "fullSentenceAudioId": "pexp_m5_fb_3_full",
-        "visualType": "xmas_movie",
-        "visualLabel": "Watch a movie?"
-      },
-      {
-        "id": "pexp_m5_fb_4",
-        "questionEn": "Pick a party plan:",
-        "questionEs": "Propón un plan con Let's:",
-        "questionAudioId": "pexp_m5_fb_4_q",
-        "sentenceBefore": "Let's",
-        "sentenceAfter": "!",
-        "acceptedAnswers": [
-          "drink hot chocolate",
-          "exchange gifts",
-          "wrap presents"
-        ],
-        "wordBank": [
-          "drink hot chocolate",
-          "exchange gifts",
-          "wrap presents"
-        ],
-        "allowAnyWord": true,
-        "exampleAnswer": "drink hot chocolate",
-        "fullSentenceAudioId": "pexp_m5_fb_4_full",
-        "visualType": "xmas_hot_chocolate",
-        "visualLabel": "Let's celebrate!"
-      }
-    ]
-  },
-  "routineBuilder": {
-    "title": "Plan Our Christmas Party!",
-    "subtitleEs": "Elige 3 o 4 actividades para organizar tu fiesta navideña con Benny.",
-    "promptAudioId": "pexp_m5_rb_prompt",
-    "promptText": "Choose three or four activities for Our Christmas Party!",
-    "minSteps": 3,
-    "maxSteps": 4,
-    "stepLabel": "Plan",
-    "stripTitle": "Agenda de Nuestra Fiesta",
-    "hearAllLabel": "Escuchar mi fiesta",
-    "cueStripTitle": "Actividades elegidas:",
-    "cards": [
-      {
-        "id": "pexp_m5_rb_1",
-        "label": "Make Christmas cookies",
-        "spokenPhrase": "Let's make Christmas cookies!",
-        "audioId": "pexp_m5_rb_1",
-        "visualType": "xmas_cookies"
-      },
-      {
-        "id": "pexp_m5_rb_2",
-        "label": "Decorate the tree",
-        "spokenPhrase": "Let's decorate the tree!",
-        "audioId": "pexp_m5_rb_2",
-        "visualType": "xmas_tree"
-      },
-      {
-        "id": "pexp_m5_rb_3",
-        "label": "Wrap presents",
-        "spokenPhrase": "Let's wrap presents!",
-        "audioId": "pexp_m5_rb_3",
-        "visualType": "xmas_wrap_presents"
-      },
-      {
-        "id": "pexp_m5_rb_4",
-        "label": "Exchange gifts",
-        "spokenPhrase": "Let's exchange gifts!",
-        "audioId": "pexp_m5_rb_4",
-        "visualType": "xmas_exchange_gifts"
-      },
-      {
-        "id": "pexp_m5_rb_5",
-        "label": "Drink hot chocolate",
-        "spokenPhrase": "Let's drink hot chocolate!",
-        "audioId": "pexp_m5_rb_5",
-        "visualType": "xmas_hot_chocolate"
-      },
-      {
-        "id": "pexp_m5_rb_6",
-        "label": "Watch a Christmas movie",
-        "spokenPhrase": "Let's watch a Christmas movie!",
-        "audioId": "pexp_m5_rb_6",
-        "visualType": "xmas_movie"
-      }
-    ]
-  },
-  "questions": [
-    {
-      "id": "pexp_m5_q1",
-      "order": 1,
-      "visualType": "xmas_cookies",
-      "promptText": "Do you want to make Christmas cookies? Answer honestly!",
-      "promptAudioId": "pexp_m5_q1_prompt",
-      "exampleText": "Yes, I do! (or No, I don't.)",
-      "exampleAudioId": "pexp_m5_q1_example",
-      "parentTipEs": "Ambas respuestas personales son 100% válidas: Yes, I do! o No, I don't.",
-      "quickChoices": [
-        {
-          "label": "Yes, I do!",
-          "spokenValue": "Yes, I do!",
-          "icon": "✅"
-        },
-        {
-          "label": "No, I don't.",
-          "spokenValue": "No, I don't.",
-          "icon": "🙅"
-        }
-      ],
-      "rules": [
-        {
-          "id": "pexp_m5_q1_no",
-          "keywords": [
-            "no",
-            "dont",
-            "not"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bno\\s+i\\s+do\\s+not\\b",
-            "\\bno\\s+i\\s+dont\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bi\\s+do\\s+not\\b",
-            "\\bno\\b"
-          ],
-          "feedbackText": "No problem! Thanks for telling me honestly!",
-          "feedbackAudioId": "pexp_m5_q1_fb_no"
-        },
-        {
-          "id": "pexp_m5_q1_yes",
-          "keywords": [
-            "yes",
-            "cookies"
-          ],
-          "autonomousChunkPatterns": [
-            "\\byes\\s+i\\s+do\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bi\\s+do(?!\\s+not)\\b"
-          ],
-          "feedbackText": "Yes, I do! Awesome, let's bake cookies!",
-          "feedbackAudioId": "pexp_m5_q1_fb_yes"
-        }
-      ]
-    },
-    {
-      "id": "pexp_m5_q2",
-      "order": 2,
-      "visualType": "xmas_tree",
-      "promptText": "Do you want to decorate the tree?",
-      "promptAudioId": "pexp_m5_q2_prompt",
-      "exampleText": "Yes, I do! (or No, I don't.)",
-      "exampleAudioId": "pexp_m5_q2_example",
-      "parentTipEs": "Responde libremente: Yes, I do! o No, I don't.",
-      "quickChoices": [
-        {
-          "label": "Yes, I do!",
-          "spokenValue": "Yes, I do!",
-          "icon": "🎄"
-        },
-        {
-          "label": "No, I don't.",
-          "spokenValue": "No, I don't.",
-          "icon": "🙅"
-        }
-      ],
-      "rules": [
-        {
-          "id": "pexp_m5_q2_no",
-          "keywords": [
-            "no",
-            "dont",
-            "not"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bno\\s+i\\s+do\\s+not\\b",
-            "\\bno\\s+i\\s+dont\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bi\\s+do\\s+not\\b",
-            "\\bno\\b"
-          ],
-          "feedbackText": "That's totally okay! We have more party ideas!",
-          "feedbackAudioId": "pexp_m5_q2_fb_no"
-        },
-        {
-          "id": "pexp_m5_q2_yes",
-          "keywords": [
-            "yes",
-            "tree",
-            "decorate"
-          ],
-          "autonomousChunkPatterns": [
-            "\\byes\\s+i\\s+do\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bi\\s+do(?!\\s+not)\\b"
-          ],
-          "feedbackText": "Yay! Let's put lights on the tree!",
-          "feedbackAudioId": "pexp_m5_q2_fb_yes"
-        }
-      ]
-    },
-    {
-      "id": "pexp_m5_q3",
-      "order": 3,
-      "visualType": "xmas_wrap_presents",
-      "promptText": "Do you want to wrap presents?",
-      "promptAudioId": "pexp_m5_q3_prompt",
-      "exampleText": "No, I don't. (or Yes, I do!)",
-      "exampleAudioId": "pexp_m5_q3_example",
-      "parentTipEs": "Decir No, I don't es tan correcto como Yes, I do! Se practica expresar preferencias reales.",
-      "quickChoices": [
-        {
-          "label": "Yes, I do!",
-          "spokenValue": "Yes, I do!",
-          "icon": "🎁"
-        },
-        {
-          "label": "No, I don't.",
-          "spokenValue": "No, I don't.",
-          "icon": "🙅"
-        }
-      ],
-      "rules": [
-        {
-          "id": "pexp_m5_q3_no",
-          "keywords": [
-            "no",
-            "dont",
-            "not"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bno\\s+i\\s+do\\s+not\\b",
-            "\\bno\\s+i\\s+dont\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bi\\s+do\\s+not\\b",
-            "\\bno\\b"
-          ],
-          "feedbackText": "Great answer! You said No, I don't clearly!",
-          "feedbackAudioId": "pexp_m5_q3_fb_no"
-        },
-        {
-          "id": "pexp_m5_q3_yes",
-          "keywords": [
-            "yes",
-            "wrap",
-            "presents"
-          ],
-          "autonomousChunkPatterns": [
-            "\\byes\\s+i\\s+do\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bi\\s+do(?!\\s+not)\\b"
-          ],
-          "feedbackText": "Awesome! Let's use colorful paper!",
-          "feedbackAudioId": "pexp_m5_q3_fb_yes"
-        }
-      ]
-    },
-    {
-      "id": "pexp_m5_q4",
-      "order": 4,
-      "visualType": "xmas_movie",
-      "promptText": "Do you want to watch a Christmas movie?",
-      "promptAudioId": "pexp_m5_q4_prompt",
-      "exampleText": "Yes, I do!",
-      "exampleAudioId": "pexp_m5_q4_example",
-      "parentTipEs": "Responde Yes, I do! o No, I don't.",
-      "quickChoices": [
-        {
-          "label": "Yes, I do!",
-          "spokenValue": "Yes, I do!",
-          "icon": "🎬"
-        },
-        {
-          "label": "No, I don't.",
-          "spokenValue": "No, I don't.",
-          "icon": "🙅"
-        }
-      ],
-      "rules": [
-        {
-          "id": "pexp_m5_q4_no",
-          "keywords": [
-            "no",
-            "dont",
-            "not"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bno\\s+i\\s+do\\s+not\\b",
-            "\\bno\\s+i\\s+dont\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bi\\s+do\\s+not\\b",
-            "\\bno\\b"
-          ],
-          "feedbackText": "Got it! Let's pick another fun game instead!",
-          "feedbackAudioId": "pexp_m5_q4_fb_no"
-        },
-        {
-          "id": "pexp_m5_q4_yes",
-          "keywords": [
-            "yes",
-            "movie",
-            "watch"
-          ],
-          "autonomousChunkPatterns": [
-            "\\byes\\s+i\\s+do\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bi\\s+do(?!\\s+not)\\b"
-          ],
-          "feedbackText": "Movie night! Let's drink hot chocolate too!",
-          "feedbackAudioId": "pexp_m5_q4_fb_yes"
-        }
-      ]
-    },
-    {
-      "id": "pexp_m5_q5",
-      "order": 5,
-      "visualType": "xmas_exchange_gifts",
-      "promptText": "Propose a party activity using Let's... or I want to...!",
-      "promptAudioId": "pexp_m5_q5_prompt",
-      "exampleText": "Let's exchange gifts!",
-      "exampleAudioId": "pexp_m5_q5_example",
-      "parentTipEs": "Reciclamos Let's... o I want to... con cualquiera de las 6 actividades.",
-      "quickChoices": [
-        {
-          "label": "Let's exchange gifts!",
-          "spokenValue": "Let's exchange gifts!",
-          "icon": "🎁"
-        },
-        {
-          "label": "Let's drink hot chocolate!",
-          "spokenValue": "Let's drink hot chocolate!",
-          "icon": "☕"
-        },
-        {
-          "label": "I want to make Christmas cookies",
-          "spokenValue": "I want to make Christmas cookies",
-          "icon": "🍪"
-        }
-      ],
-      "rules": [
-        {
-          "id": "pexp_m5_q5_r",
-          "keywords": [
-            "lets",
-            "let",
-            "want",
-            "cookies",
-            "tree",
-            "decorate",
-            "wrap",
-            "presents",
-            "exchange",
-            "gifts",
-            "drink",
-            "chocolate",
-            "watch",
-            "movie"
-          ],
-          "autonomousChunkPatterns": [
-            "\\blet\\s+us\\b",
-            "\\bi\\s+want\\s+to\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bwant\\s+to\\b",
-            "\\b(cookies|tree|presents|gifts|chocolate|movie)\\b"
-          ],
-          "feedbackText": "Best party plan ever! Let's do it!",
-          "feedbackAudioId": "pexp_m5_q5_fb"
-        }
-      ]
-    }
-  ],
-  "askBenny": {
-    "title": "Ask Benny to Join the Party!",
-    "subtitleEs": "Usa el micrófono para invitar a Benny con Do you want to...?",
-    "promptAudioId": "pexp_m5_ab_prompt",
-    "promptText": "Invite Benny! Ask: Do you want to make cookies? Or choose any party activity!",
-    "targetQuestionText": "Do you want to make Christmas cookies?",
-    "targetQuestionAudioId": "pexp_m5_ab_target",
-    "parentTipEs": "Puede preguntar por cualquier actividad: Do you want to decorate the tree / drink hot chocolate / watch a Christmas movie / exchange gifts / wrap presents?",
-    "visualType": "xmas_cookies",
-    "reactionStyle": "party_negotiation",
-    "rules": [
-      {
-        "id": "pexp_m5_ab_r1",
-        "keywords": [
-          "do",
-          "you",
-          "want",
-          "cookies",
-          "tree",
-          "decorate",
-          "wrap",
-          "presents",
-          "exchange",
-          "gifts",
-          "drink",
-          "chocolate",
-          "watch",
-          "movie"
-        ],
-        "autonomousChunkPatterns": [
-          "\\bdo\\s+you\\s+want\\s+to\\b"
-        ],
-        "guidedChunkPatterns": [
-          "\\byou\\s+want\\s+to\\b",
-          "\\bwant\\s+to\\b"
-        ],
-        "feedbackText": "Awesome invitation!",
-        "feedbackAudioId": "pexp_m5_ab_ok"
-      }
-    ],
-    "bennyReplies": [
-      {
-        "id": "pexp_m5_ab_rep1",
-        "replyText": "Yes, I do! Let's make Christmas cookies and drink hot chocolate!",
-        "replyAudioId": "pexp_m5_ab_rep1",
-        "visualType": "xmas_cookies",
-        "visualLabel": "Yes, I do!",
-        "responseTone": "accept"
-      },
-      {
-        "id": "pexp_m5_ab_rep2",
-        "replyText": "No, I don't want to wrap presents yet, let's watch a Christmas movie first!",
-        "replyAudioId": "pexp_m5_ab_rep2",
-        "visualType": "xmas_movie",
-        "visualLabel": "Let's watch a movie instead!",
-        "responseTone": "alternative"
-      },
-      {
-        "id": "pexp_m5_ab_rep3",
-        "replyText": "No, I don't, sorry! Let's try a cozy party game later!",
-        "replyAudioId": "pexp_m5_ab_rep3",
-        "visualType": "xmas_hot_chocolate",
-        "visualLabel": "No, I don't, sorry!",
-        "responseTone": "decline"
-      }
-    ],
-    "doneAudioId": "pexp_m5_ab_done",
-    "doneText": "Our Christmas Party is ready! Awesome speaking!"
-  },
   "vocabulary": [
     "make Christmas cookies",
     "decorate the tree",
@@ -610,12 +24,467 @@
     "watch a Christmas movie"
   ],
   "pedagogicalFlow": [
-    "RECOVER",
-    "LISTEN",
-    "PLAY",
-    "SPEAK",
-    "USE"
+    "Listen & Match: 6 escenas de actividades navideñas",
+    "Fill in the Blank: Completa invitaciones con Do you want to...?",
+    "Routine Builder: Arma tu secuencia navideña favorita",
+    "Speak: Responde honestamente a Benny (Yes, I do! / No, I don't.)",
+    "Ask Benny (Our Christmas Party): Encuentra 3 actividades que ambos quieran hacer"
   ],
-  "validationNoteEs": "Tema confirmado con hojas presenciales. Respuestas afirmativas y negativas personales válidas. Pendiente de aprobación docente.",
-  "cardVisualType": "xmas_cookies"
+  "validationNoteEs": "Basado en materiales presenciales confirmados de Semana 5 Explorers (Christmas Together & Our Christmas Party).",
+  "cardVisualType": "xmas_tree",
+  "presencialSequenceHintEs": "Secuencia presencial Explorers (7-9 años): Semana 5 confirmada del Módulo 2 My Environment.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "pexp_m5_welcome",
+  "welcomeText": "Welcome to Christmas Together! Let's plan Our Christmas Party with Benny!",
+  "completionAudioId": "pexp_m5_complete",
+  "completionText": "Our Christmas Party is ready! Amazing job planning together in English!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Nice try! Say: Yes, I do! or No, I don't! or Do you want to make cookies?",
+  "listenMatch": {
+    "title": "Christmas Party Stations!",
+    "subtitleEs": "Escucha cada actividad navideña y toca la escena correcta.",
+    "promptAudioId": "pexp_m5_lm_prompt",
+    "promptText": "Listen to each Christmas activity and tap the matching scene!",
+    "retryAudioId": "lm_retry",
+    "retryText": "Look closely at what the friends are doing! Try again!",
+    "doneAudioId": "pexp_m5_lm_done",
+    "doneText": "Awesome! You know all six Christmas party activities!",
+    "items": [
+      {
+        "id": "cookies",
+        "label": "Make Christmas cookies",
+        "spokenSentence": "Do you want to make Christmas cookies?",
+        "audioId": "pexp_m5_lm_cookies",
+        "successAudioId": "pexp_m5_lm_cookies_ok",
+        "successText": "Yummy! Make Christmas cookies!",
+        "visualType": "xmas_cookies"
+      },
+      {
+        "id": "tree",
+        "label": "Decorate the tree",
+        "spokenSentence": "Do you want to decorate the tree?",
+        "audioId": "pexp_m5_lm_tree",
+        "successAudioId": "pexp_m5_lm_tree_ok",
+        "successText": "Sparkly! Decorate the tree!",
+        "visualType": "xmas_tree"
+      },
+      {
+        "id": "wrap",
+        "label": "Wrap presents",
+        "spokenSentence": "Do you want to wrap presents?",
+        "audioId": "pexp_m5_lm_wrap",
+        "successAudioId": "pexp_m5_lm_wrap_ok",
+        "successText": "Nice bow! Wrap presents!",
+        "visualType": "xmas_wrap_presents"
+      },
+      {
+        "id": "exchange",
+        "label": "Exchange gifts",
+        "spokenSentence": "Do you want to exchange gifts?",
+        "audioId": "pexp_m5_lm_exchange",
+        "successAudioId": "pexp_m5_lm_exchange_ok",
+        "successText": "So fun! Exchange gifts!",
+        "visualType": "xmas_exchange_gifts"
+      },
+      {
+        "id": "cocoa",
+        "label": "Drink hot chocolate",
+        "spokenSentence": "Do you want to drink hot chocolate?",
+        "audioId": "pexp_m5_lm_cocoa",
+        "successAudioId": "pexp_m5_lm_cocoa_ok",
+        "successText": "Warm and cozy! Drink hot chocolate!",
+        "visualType": "xmas_hot_chocolate"
+      },
+      {
+        "id": "movie",
+        "label": "Watch a Christmas movie",
+        "spokenSentence": "Do you want to watch a Christmas movie?",
+        "audioId": "pexp_m5_lm_movie",
+        "successAudioId": "pexp_m5_lm_movie_ok",
+        "successText": "Popcorn time! Watch a Christmas movie!",
+        "visualType": "xmas_movie"
+      }
+    ]
+  },
+  "fillBlankGame": {
+    "title": "Build the Invitation!",
+    "subtitleEs": "Completa cada pregunta para invitar a un amigo.",
+    "promptAudioId": "pexp_m5_fb_prompt",
+    "promptText": "Tap the right word to complete each party question!",
+    "doneAudioId": "pexp_m5_fb_done",
+    "doneText": "Great! You can ask Do you want to...? cleanly!",
+    "items": [
+      {
+        "id": "fb_cookies",
+        "questionEn": "Invite Benny to bake!",
+        "questionEs": "Completa la pregunta sobre galletas.",
+        "questionAudioId": "pexp_m5_lm_cookies",
+        "sentenceBefore": "Do you want to make Christmas",
+        "sentenceAfter": "?",
+        "acceptedAnswers": ["cookies"],
+        "wordBank": ["cookies", "movie", "tree"],
+        "exampleAnswer": "cookies",
+        "fullSentenceAudioId": "pexp_m5_lm_cookies",
+        "visualType": "xmas_cookies",
+        "visualLabel": "Make Christmas cookies"
+      },
+      {
+        "id": "fb_tree",
+        "questionEn": "Invite Benny to decorate!",
+        "questionEs": "Completa la pregunta sobre el árbol.",
+        "questionAudioId": "pexp_m5_lm_tree",
+        "sentenceBefore": "Do you want to decorate the",
+        "sentenceAfter": "?",
+        "acceptedAnswers": ["tree"],
+        "wordBank": ["tree", "presents", "chocolate"],
+        "exampleAnswer": "tree",
+        "fullSentenceAudioId": "pexp_m5_lm_tree",
+        "visualType": "xmas_tree",
+        "visualLabel": "Decorate the tree"
+      },
+      {
+        "id": "fb_cocoa",
+        "questionEn": "Invite Benny for a warm drink!",
+        "questionEs": "Completa la pregunta sobre el chocolate caliente.",
+        "questionAudioId": "pexp_m5_lm_cocoa",
+        "sentenceBefore": "Do you want to drink hot",
+        "sentenceAfter": "?",
+        "acceptedAnswers": ["chocolate"],
+        "wordBank": ["chocolate", "gifts", "cookies"],
+        "exampleAnswer": "chocolate",
+        "fullSentenceAudioId": "pexp_m5_lm_cocoa",
+        "visualType": "xmas_hot_chocolate",
+        "visualLabel": "Drink hot chocolate"
+      }
+    ]
+  },
+  "routineBuilder": {
+    "title": "Plan Your Party Stations!",
+    "subtitleEs": "Elige 3 o 4 actividades para tu fiesta navideña y escúchalas en orden.",
+    "promptAudioId": "pexp_m5_rb_prompt",
+    "promptText": "Choose three or four activities for Our Christmas Party!",
+    "minSteps": 3,
+    "maxSteps": 4,
+    "stepLabel": "Station",
+    "stripTitle": "Our Christmas Party Plan",
+    "hearAllLabel": "Hear Our Party Plan!",
+    "cueStripTitle": "Tus estaciones de fiesta (toca para oír)",
+    "cards": [
+      {
+        "id": "rb_cookies",
+        "label": "Make Christmas cookies",
+        "spokenPhrase": "I want to make Christmas cookies!",
+        "audioId": "pexp_m5_rb_cookies",
+        "visualType": "xmas_cookies"
+      },
+      {
+        "id": "rb_tree",
+        "label": "Decorate the tree",
+        "spokenPhrase": "I want to decorate the tree!",
+        "audioId": "pexp_m5_rb_tree",
+        "visualType": "xmas_tree"
+      },
+      {
+        "id": "rb_wrap",
+        "label": "Wrap presents",
+        "spokenPhrase": "I want to wrap presents!",
+        "audioId": "pexp_m5_rb_wrap",
+        "visualType": "xmas_wrap_presents"
+      },
+      {
+        "id": "rb_exchange",
+        "label": "Exchange gifts",
+        "spokenPhrase": "I want to exchange gifts!",
+        "audioId": "pexp_m5_rb_exchange",
+        "visualType": "xmas_exchange_gifts"
+      },
+      {
+        "id": "rb_cocoa",
+        "label": "Drink hot chocolate",
+        "spokenPhrase": "I want to drink hot chocolate!",
+        "audioId": "pexp_m5_rb_cocoa",
+        "visualType": "xmas_hot_chocolate"
+      },
+      {
+        "id": "rb_movie",
+        "label": "Watch a Christmas movie",
+        "spokenPhrase": "I want to watch a Christmas movie!",
+        "audioId": "pexp_m5_rb_movie",
+        "visualType": "xmas_movie"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "pexp_m5_q1",
+      "order": 1,
+      "visualType": "xmas_cookies",
+      "promptText": "Do you want to make Christmas cookies?",
+      "promptAudioId": "pexp_m5_lm_cookies",
+      "exampleText": "Yes, I do! / No, I don't.",
+      "exampleAudioId": "pexp_m5_q_yes_no_ex",
+      "parentTipEs": "Ambas respuestas honestas son válidas: \"Yes, I do!\" o \"No, I don't.\"",
+      "quickChoices": [
+        { "label": "Yes, I do!", "spokenValue": "Yes, I do!", "icon": "✅" },
+        { "label": "No, I don't.", "spokenValue": "No, I don't.", "icon": "🙂" }
+      ],
+      "rules": [
+        {
+          "id": "q1_yes",
+          "keywords": ["yes"],
+          "autonomousChunkPatterns": ["\\byes i do\\b"],
+          "guidedChunkPatterns": ["\\bi do\\b"],
+          "rejectPatterns": ["\\bno\\b", "\\bdo not\\b"],
+          "feedbackText": "Yummy! Yes, I do! Let's make Christmas cookies!",
+          "feedbackAudioId": "pexp_m5_q1_fb_yes"
+        },
+        {
+          "id": "q1_no",
+          "keywords": ["no", "do not"],
+          "autonomousChunkPatterns": ["\\bno i do not\\b"],
+          "guidedChunkPatterns": ["\\bi do not\\b"],
+          "rejectPatterns": ["^yes\\b"],
+          "feedbackText": "No problem! No, I don't! Let's try another activity!",
+          "feedbackAudioId": "pexp_m5_q_fb_no"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m5_q2",
+      "order": 2,
+      "visualType": "xmas_tree",
+      "promptText": "Do you want to decorate the tree?",
+      "promptAudioId": "pexp_m5_lm_tree",
+      "exampleText": "Yes, I do! / No, I don't.",
+      "exampleAudioId": "pexp_m5_q_yes_no_ex",
+      "parentTipEs": "Responde con honestidad: \"Yes, I do!\" o \"No, I don't.\"",
+      "quickChoices": [
+        { "label": "Yes, I do!", "spokenValue": "Yes, I do!", "icon": "🎄" },
+        { "label": "No, I don't.", "spokenValue": "No, I don't.", "icon": "🙂" }
+      ],
+      "rules": [
+        {
+          "id": "q2_yes",
+          "keywords": ["yes"],
+          "autonomousChunkPatterns": ["\\byes i do\\b"],
+          "guidedChunkPatterns": ["\\bi do\\b"],
+          "rejectPatterns": ["\\bno\\b", "\\bdo not\\b"],
+          "feedbackText": "Awesome! Yes, I do! The tree will look so bright!",
+          "feedbackAudioId": "pexp_m5_q2_fb_yes"
+        },
+        {
+          "id": "q2_no",
+          "keywords": ["no", "do not"],
+          "autonomousChunkPatterns": ["\\bno i do not\\b"],
+          "guidedChunkPatterns": ["\\bi do not\\b"],
+          "rejectPatterns": ["^yes\\b"],
+          "feedbackText": "Okay! No, I don't! Good honest answer!",
+          "feedbackAudioId": "pexp_m5_q_fb_no"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m5_q3",
+      "order": 3,
+      "visualType": "xmas_wrap_presents",
+      "promptText": "Do you want to wrap presents?",
+      "promptAudioId": "pexp_m5_lm_wrap",
+      "exampleText": "Yes, I do! / No, I don't.",
+      "exampleAudioId": "pexp_m5_q_yes_no_ex",
+      "parentTipEs": "Se acepta tanto \"Yes, I do!\" como \"No, I don't.\"",
+      "quickChoices": [
+        { "label": "Yes, I do!", "spokenValue": "Yes, I do!", "icon": "🎁" },
+        { "label": "No, I don't.", "spokenValue": "No, I don't.", "icon": "🙂" }
+      ],
+      "rules": [
+        {
+          "id": "q3_yes",
+          "keywords": ["yes"],
+          "autonomousChunkPatterns": ["\\byes i do\\b"],
+          "guidedChunkPatterns": ["\\bi do\\b"],
+          "rejectPatterns": ["\\bno\\b", "\\bdo not\\b"],
+          "feedbackText": "Great! Yes, I do! Let's wrap presents!",
+          "feedbackAudioId": "pexp_m5_q3_fb_yes"
+        },
+        {
+          "id": "q3_no",
+          "keywords": ["no", "do not"],
+          "autonomousChunkPatterns": ["\\bno i do not\\b"],
+          "guidedChunkPatterns": ["\\bi do not\\b"],
+          "rejectPatterns": ["^yes\\b"],
+          "feedbackText": "No problem! No, I don't! Thanks for telling Benny!",
+          "feedbackAudioId": "pexp_m5_q_fb_no"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m5_q4",
+      "order": 4,
+      "visualType": "xmas_movie",
+      "promptText": "Do you want to watch a Christmas movie?",
+      "promptAudioId": "pexp_m5_lm_movie",
+      "exampleText": "Yes, I do! / No, I don't.",
+      "exampleAudioId": "pexp_m5_q_yes_no_ex",
+      "parentTipEs": "Responde \"Yes, I do!\" o \"No, I don't.\"",
+      "quickChoices": [
+        { "label": "Yes, I do!", "spokenValue": "Yes, I do!", "icon": "🎬" },
+        { "label": "No, I don't.", "spokenValue": "No, I don't.", "icon": "🙂" }
+      ],
+      "rules": [
+        {
+          "id": "q4_yes",
+          "keywords": ["yes"],
+          "autonomousChunkPatterns": ["\\byes i do\\b"],
+          "guidedChunkPatterns": ["\\bi do\\b"],
+          "rejectPatterns": ["\\bno\\b", "\\bdo not\\b"],
+          "feedbackText": "Popcorn ready! Yes, I do!",
+          "feedbackAudioId": "pexp_m5_q4_fb_yes"
+        },
+        {
+          "id": "q4_no",
+          "keywords": ["no", "do not"],
+          "autonomousChunkPatterns": ["\\bno i do not\\b"],
+          "guidedChunkPatterns": ["\\bi do not\\b"],
+          "rejectPatterns": ["^yes\\b"],
+          "feedbackText": "Got it! No, I don't! Good speaking!",
+          "feedbackAudioId": "pexp_m5_q_fb_no"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m5_q5",
+      "order": 5,
+      "visualType": "xmas_hot_chocolate",
+      "promptText": "Propose a fun party activity for Benny! What do you want to do?",
+      "promptAudioId": "pexp_m5_q5_prompt",
+      "exampleText": "I want to drink hot chocolate!",
+      "exampleAudioId": "pexp_m5_rb_cocoa",
+      "parentTipEs": "Anímalo a proponer cualquier actividad navideña: \"I want to...\" o \"Do you want to...?\"",
+      "quickChoices": [
+        { "label": "I want to drink hot chocolate", "spokenValue": "I want to drink hot chocolate", "icon": "☕" },
+        { "label": "I want to make Christmas cookies", "spokenValue": "I want to make Christmas cookies", "icon": "🍪" },
+        { "label": "I want to decorate the tree", "spokenValue": "I want to decorate the tree", "icon": "🎄" },
+        { "label": "I want to exchange gifts", "spokenValue": "I want to exchange gifts", "icon": "🎁" }
+      ],
+      "rules": [
+        {
+          "id": "q5_propose",
+          "keywords": ["cookies", "tree", "decorate", "wrap", "presents", "exchange", "gifts", "hot chocolate", "chocolate", "movie"],
+          "autonomousChunkPatterns": ["\\b(i want to|do you want to|let us)\\s+(make|decorate|wrap|exchange|drink|watch)\\b"],
+          "guidedChunkPatterns": ["\\b(want to|make cookies|decorate the tree|wrap presents|exchange gifts|hot chocolate|watch a)\\b"],
+          "feedbackText": "Awesome idea for Our Christmas Party!",
+          "feedbackAudioId": "pexp_m5_q5_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Our Christmas Party: Ask Benny!",
+    "subtitleEs": "Pregúntale a Benny sobre distintas actividades para encontrar 3 actividades que ambos quieran hacer juntos.",
+    "promptAudioId": "pexp_m5_ask_prompt",
+    "promptText": "Let's plan Our Christmas Party! Ask Benny Do you want to... and find three shared activities!",
+    "targetQuestionText": "Do you want to make Christmas cookies?",
+    "targetQuestionAudioId": "pexp_m5_lm_cookies",
+    "parentTipEs": "Toca cualquier tarjeta de actividad (o di otra en el micrófono) y pregunta: \"Do you want to...?\" Benny responderá según sus preferencias reales.",
+    "visualType": "xmas_cookies",
+    "reactionStyle": "party_negotiation",
+    "contextualMode": "explorers_party",
+    "targetAgreements": 3,
+    "bennyPreferences": [
+      {
+        "id": "pref_cookies",
+        "matchTerms": ["cookies", "cookie", "bake"],
+        "label": "Make Christmas cookies",
+        "accepts": true,
+        "replyText": "Yes, I do! I love making Christmas cookies!",
+        "replyAudioId": "pexp_m5_pref_cookies_yes",
+        "visualType": "xmas_cookies"
+      },
+      {
+        "id": "pref_tree",
+        "matchTerms": ["tree", "decorate"],
+        "label": "Decorate the tree",
+        "accepts": true,
+        "replyText": "Yes, I do! Let's decorate the Christmas tree together!",
+        "replyAudioId": "pexp_m5_pref_tree_yes",
+        "visualType": "xmas_tree"
+      },
+      {
+        "id": "pref_wrap",
+        "matchTerms": ["wrap", "presents"],
+        "label": "Wrap presents",
+        "accepts": false,
+        "replyText": "No, I don't. Wrapping presents is tricky! Try another activity!",
+        "replyAudioId": "pexp_m5_pref_wrap_no",
+        "visualType": "xmas_wrap_presents",
+        "alternativeText": "Try asking about hot chocolate or a movie!"
+      },
+      {
+        "id": "pref_exchange",
+        "matchTerms": ["exchange", "gifts", "gift"],
+        "label": "Exchange gifts",
+        "accepts": false,
+        "replyText": "No, I don't right now. Let's pick another fun party station!",
+        "replyAudioId": "pexp_m5_pref_exchange_no",
+        "visualType": "xmas_exchange_gifts",
+        "alternativeText": "Try asking about cookies or the tree!"
+      },
+      {
+        "id": "pref_cocoa",
+        "matchTerms": ["chocolate", "cocoa", "drink"],
+        "label": "Drink hot chocolate",
+        "accepts": true,
+        "replyText": "Yes, I do! Hot chocolate with marshmallows sounds awesome!",
+        "replyAudioId": "pexp_m5_pref_cocoa_yes",
+        "visualType": "xmas_hot_chocolate"
+      },
+      {
+        "id": "pref_movie",
+        "matchTerms": ["movie", "film", "watch"],
+        "label": "Watch a Christmas movie",
+        "accepts": true,
+        "replyText": "Yes, I do! Let's watch a Christmas movie with popcorn!",
+        "replyAudioId": "pexp_m5_pref_movie_yes",
+        "visualType": "xmas_movie"
+      }
+    ],
+    "rules": [
+      {
+        "id": "ask_party_activity",
+        "keywords": ["cookies", "decorate", "tree", "wrap", "presents", "exchange", "gifts", "chocolate", "cocoa", "movie"],
+        "autonomousChunkPatterns": ["\\bdo you want to\\s+(make|decorate|wrap|exchange|drink|watch)\\b"],
+        "guidedChunkPatterns": ["\\bwant to\\s+(make|decorate|wrap|exchange|drink|watch)\\b", "\\b(make christmas cookies|make cookies|decorate the tree|wrap presents|exchange gifts|drink hot chocolate|watch a christmas movie|watch a movie)\\b"],
+        "feedbackText": "Yes, I do! Great party question!",
+        "feedbackAudioId": "pexp_m5_pref_cookies_yes"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "r_cookies",
+        "replyText": "Yes, I do! I love making Christmas cookies!",
+        "replyAudioId": "pexp_m5_pref_cookies_yes",
+        "visualType": "xmas_cookies",
+        "visualLabel": "Make Christmas cookies",
+        "responseTone": "accept"
+      },
+      {
+        "id": "r_tree",
+        "replyText": "Yes, I do! Let's decorate the Christmas tree together!",
+        "replyAudioId": "pexp_m5_pref_tree_yes",
+        "visualType": "xmas_tree",
+        "visualLabel": "Decorate the tree",
+        "responseTone": "accept"
+      },
+      {
+        "id": "r_wrap_no",
+        "replyText": "No, I don't. Wrapping presents is tricky! Try another activity!",
+        "replyAudioId": "pexp_m5_pref_wrap_no",
+        "visualType": "xmas_wrap_presents",
+        "visualLabel": "Wrap presents",
+        "responseTone": "decline"
+      }
+    ],
+    "doneAudioId": "pexp_m5_complete",
+    "doneText": "Our Christmas Party is planned and ready!"
+  }
 }

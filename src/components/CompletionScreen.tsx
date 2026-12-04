@@ -25,6 +25,7 @@ import type { Lesson, RoutineCard } from '../types/curriculum';
 import { DEFAULT_TEACHER_NAME, type AcademyProgram } from '../types/groups';
 import type { SessionAnswerCapture } from '../types/submissions';
 import { ActionIllustration } from './ActionIllustration';
+import type { AgreedMissionPlan } from './AskBennyStage';
 import { HoneyBotMascot } from './HoneyBotMascot';
 import { LessonRewardChestCard } from './LessonRewardChestCard';
 import { MissionFinaleShowcase } from './MissionFinaleShowcase';
@@ -47,6 +48,7 @@ interface CompletionScreenProps {
   onClaimChest?: () => void;
   onEquipAccessory?: (accessoryId: BennyAccessoryId) => void;
   orderedRoutineCards?: RoutineCard[];
+  agreedPlan?: AgreedMissionPlan | null;
   sessionCaptures: Record<string, SessionAnswerCapture>;
   user: User | null;
   defaultStudentName?: string;
@@ -75,6 +77,7 @@ export function CompletionScreen({
   onClaimChest,
   onEquipAccessory,
   orderedRoutineCards = [],
+  agreedPlan = null,
   sessionCaptures,
   user,
   defaultStudentName = '',
@@ -240,6 +243,7 @@ export function CompletionScreen({
         <MissionFinaleShowcase
           lesson={lesson}
           orderedRoutineCards={orderedRoutineCards}
+          agreedPlan={agreedPlan}
           sessionCaptures={sessionCaptures}
         />
 

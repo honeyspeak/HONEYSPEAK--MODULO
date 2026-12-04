@@ -20,10 +20,50 @@ export const WEEK5_MISSION_COVERS: Record<string, MissionCoverArt> = {
     alt: "Benny's Mystery Toy Workshop",
     taglineEs: 'Taller navideño de juguetes misteriosos con Benny',
   },
+  'presencial-explorers-m2-w01': {
+    src: './illustrations/covers/exp_w01_wearing.svg',
+    alt: 'Explorers Outfit Detective characters',
+    taglineEs: 'Describe ropa y colores como todo un Outfit Detective',
+  },
+  'presencial-explorers-m2-w02': {
+    src: './illustrations/covers/exp_w02_dream_jobs.svg',
+    alt: 'Explorers Dream Jobs challenge',
+    taglineEs: 'Descubre profesiones y comparte qué quieres ser de grande',
+  },
+  'presencial-explorers-m2-w03': {
+    src: './illustrations/covers/exp_w03_help_home.svg',
+    alt: 'Explorers Home Helper challenge',
+    taglineEs: 'Cuenta cómo ayudas en casa con Benny',
+  },
+  'presencial-explorers-m2-w04': {
+    src: './illustrations/covers/exp_w04_wishes.svg',
+    alt: 'Explorers My Christmas Wishes',
+    taglineEs: 'Comparte tus regalos y actividades navideñas favoritas',
+  },
   'presencial-explorers-m2-w05': {
     src: expW5PartyCover,
     alt: 'Benny preparing Our Christmas Party',
     taglineEs: '¡Prepara las estaciones de nuestra fiesta navideña con Benny!',
+  },
+  'presencial-royals-m2-w01': {
+    src: './illustrations/covers/roy_w01_wearing.svg',
+    alt: 'Royals Outfit Challenge preteens',
+    taglineEs: 'Describe outfits y combinaciones reales con tus amigos',
+  },
+  'presencial-royals-m2-w02': {
+    src: './illustrations/covers/roy_w02_chores.svg',
+    alt: 'Royals Daily Chores scenes',
+    taglineEs: 'Habla de tus actividades y responsabilidades en casa',
+  },
+  'presencial-royals-m2-w03': {
+    src: './illustrations/covers/roy_w03_plans.svg',
+    alt: 'Royals Weekend Planner dual calendars',
+    taglineEs: 'Compara calendarios, encuentra un día libre y arma un plan',
+  },
+  'presencial-royals-m2-w04': {
+    src: './illustrations/covers/roy_w04_wishes.svg',
+    alt: 'Royals Christmas Wishlist scene',
+    taglineEs: 'Expresa lo que quieres y lo que quieres hacer estas fiestas',
   },
   'presencial-royals-m2-w05': {
     src: royW5HangoutCover,
@@ -45,10 +85,25 @@ export const ROYALS_CHAT_AVATARS = {
     src: royAvatarMia,
     accentClass: 'ring-[#663399]/35',
   },
+  emma: {
+    name: 'Emma',
+    src: './illustrations/avatars/roy_avatar_emma.svg',
+    accentClass: 'ring-[#663399]/40',
+  },
   leo: {
     name: 'Leo',
     src: royAvatarLeo,
     accentClass: 'ring-[#FFD600]/70',
+  },
+  sofia: {
+    name: 'Sofia',
+    src: './illustrations/avatars/roy_avatar_sofia.svg',
+    accentClass: 'ring-emerald-400/70',
+  },
+  mateo: {
+    name: 'Mateo',
+    src: './illustrations/avatars/roy_avatar_mateo.svg',
+    accentClass: 'ring-sky-400/70',
   },
   benny: {
     name: 'Royal Benny',
@@ -66,7 +121,7 @@ export function detectHolidayActivityVisual(
   fallback: QuestionVisualType,
 ): { visualType: QuestionVisualType; label: string } {
   const normalized = (text || '').toLowerCase();
-  if (/video\s*game|games|gaming|play/.test(normalized) && !/music/.test(normalized)) {
+  if (/video\s*game|games|gaming|play/.test(normalized) && !/music|guitar/.test(normalized)) {
     return { visualType: 'royals_games', label: 'Play video games' };
   }
   if (/pizza/.test(normalized)) {
@@ -74,6 +129,9 @@ export function detectHolidayActivityVisual(
   }
   if (/music|song|playlist/.test(normalized)) {
     return { visualType: 'royals_music', label: 'Listen to music' };
+  }
+  if (/guitar/.test(normalized)) {
+    return { visualType: 'gift_guitar', label: 'Guitar' };
   }
   if (/cookie|bake/.test(normalized)) {
     return { visualType: 'xmas_cookies', label: 'Make Christmas cookies' };

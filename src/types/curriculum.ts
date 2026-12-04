@@ -110,8 +110,22 @@ export type QuestionVisualType =
   | 'xmas_movie'
   | 'calendar_sat_free'
   | 'calendar_sat_busy_sun_free'
+  | 'calendar_dual_compare'
   | 'chat_friends_plans'
   | 'outfit_detective'
+  | 'exp_outfit_blue_tshirt'
+  | 'exp_outfit_black_pants'
+  | 'exp_outfit_red_jacket'
+  | 'exp_outfit_white_shoes'
+  | 'exp_outfit_dress'
+  | 'exp_outfit_shorts_hat'
+  | 'exp_outfit_lineup'
+  | 'roy_outfit_black_hoodie_jeans'
+  | 'roy_outfit_white_tshirt_sneakers'
+  | 'roy_outfit_red_jacket'
+  | 'roy_outfit_lineup'
+  | 'roy_chore_make_bed'
+  | 'gift_guitar'
   | 'generic';
 
 export type SpeechMatchTier = 'vocabulary' | 'guided_chunk' | 'autonomous_chunk';
@@ -326,7 +340,7 @@ export interface HelpBennyChoice {
 
 export interface RoyalsChatMessage {
   id: string;
-  sender: 'mia' | 'leo' | 'benny' | 'you';
+  sender: 'mia' | 'emma' | 'leo' | 'sofia' | 'mateo' | 'benny' | 'you';
   text: string;
   time?: string;
 }
@@ -337,6 +351,14 @@ export interface WeekendCalendarState {
   sun: 'free' | 'busy' | 'agreed';
   highlightDay?: 'fri' | 'sat' | 'sun';
   planLabel?: string;
+  ownerLabel?: string;
+}
+
+export interface DualCalendarCompare {
+  leftLabel: string;
+  leftState: WeekendCalendarState;
+  rightLabel: string;
+  rightState: WeekendCalendarState;
 }
 
 export interface HelpBennyRound {
@@ -348,6 +370,7 @@ export interface HelpBennyRound {
   helperTipEs: string;
   chatMessages?: RoyalsChatMessage[];
   calendarState?: WeekendCalendarState;
+  dualCalendars?: DualCalendarCompare;
   choices: HelpBennyChoice[];
   successText: string;
   successAudioId: string;
@@ -411,6 +434,28 @@ export interface AskBennyReply {
   responseTone?: 'accept' | 'decline' | 'alternative';
 }
 
+export interface ContextualPreferenceEntry {
+  id: string;
+  matchTerms: string[];
+  label: string;
+  accepts: boolean;
+  replyText: string;
+  replyAudioId: string;
+  visualType: QuestionVisualType;
+  alternativeText?: string;
+  alternativeAudioId?: string;
+}
+
+export interface DayActivityPickerConfig {
+  days: Array<{ id: 'fri' | 'sat' | 'sun'; label: string; free: boolean }>;
+  activities: Array<{
+    id: string;
+    label: string;
+    spokenChunk: string;
+    visualType: QuestionVisualType;
+  }>;
+}
+
 export interface AskBennyConfig {
   title: string;
   subtitleEs: string;
@@ -422,6 +467,15 @@ export interface AskBennyConfig {
   visualType: QuestionVisualType;
   hideVisualUntilReply?: boolean;
   reactionStyle?: 'mystery_box' | 'party_negotiation' | 'hangout_invite';
+  contextualMode?: 'explorers_party' | 'royals_plans' | 'royals_invitation';
+  targetAgreements?: number;
+  bennyPreferences?: ContextualPreferenceEntry[];
+  bennyAvailability?: {
+    fri: 'free' | 'busy';
+    sat: 'free' | 'busy';
+    sun: 'free' | 'busy';
+  };
+  dayActivityPicker?: DayActivityPickerConfig;
   rules: AnswerRule[];
   bennyReplies: AskBennyReply[];
   doneAudioId: string;

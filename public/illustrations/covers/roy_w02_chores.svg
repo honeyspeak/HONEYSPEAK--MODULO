@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+    <defs><linearGradient id="rbg2" x1="0" y1="0" x2="640" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#1E293B"/><stop offset="1" stop-color="#663399"/></linearGradient></defs>
+    <rect width="640" height="280" fill="url(#rbg2)"/>
+    <!-- Tidy room panel left -->
+    <rect x="46" y="42" width="168" height="196" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFD600" stroke-opacity="0.4" stroke-width="3"/>
+    <rect x="76" y="148" width="108" height="54" rx="10" fill="#663399" stroke="#0F172A" stroke-width="3.5"/>
+    <rect x="82" y="128" width="40" height="22" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+    <rect x="76" y="148" width="30" height="54" rx="6" fill="#FFD600" stroke="#0F172A" stroke-width="3"/>
+    <!-- Kitchen dishes panel center -->
+    <rect x="236" y="42" width="168" height="196" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="3"/>
+    <circle cx="320" cy="148" r="44" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+    <circle cx="320" cy="148" r="28" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
+    <circle cx="282" cy="96" r="14" fill="#E0F2FE" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="358" cy="102" r="18" fill="#E0F2FE" stroke="#38BDF8" stroke-width="3"/>
+    <!-- Outdoor bin panel right -->
+    <rect x="426" y="42" width="168" height="196" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.5" stroke-width="3"/>
+    <path d="M472 114 H548 L540 206 H480 Z" fill="#475569" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="464" y="100" width="92" height="16" rx="6" fill="#64748B" stroke="#0F172A" stroke-width="3.5"/>
+    <path d="M510 64 L515 74 L526 76 L518 83 L520 94 L510 88 L500 94 L502 83 L494 76 L505 74 Z" fill="#FFD600"/>
+  </svg>

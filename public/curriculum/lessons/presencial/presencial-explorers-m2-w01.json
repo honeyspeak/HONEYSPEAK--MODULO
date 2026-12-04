@@ -3,176 +3,253 @@
   "moduleId": "presencial-explorers-m2",
   "week": 1,
   "title": "Semana 1: I'm Wearing",
-  "subtitle": "Outfit Detective · Módulo 2 Presencial (My Environment)",
+  "subtitle": "Outfit Detective · Describe clothes & colors",
   "reviewStatus": "draft_pending_review",
-  "communicativeObjectiveEs": "Identificar prendas y colores en descripciones auditivas, construir oraciones con I'm wearing y preguntar What are you wearing?",
+  "communicativeObjectiveEs": "Comprender y describir prendas y conjuntos de ropa con colores usando I'm wearing... y What are you wearing?",
   "mainChunks": [
     "I'm wearing...",
     "What are you wearing?"
   ],
   "priorKnowledgeRecycled": [
-    "Colors + clothes",
-    "I like...",
-    "Excuse me / Thank you"
+    "Colors (blue, black, red, white, green, yellow, pink)",
+    "I like..."
   ],
-  "presencialSequenceHintEs": "Refuerzo Semana 1 presencial Explorers (7–9 años): escucha de descripciones y producción de conjuntos completos.",
-  "estimatedMinutes": 9,
+  "vocabulary": [
+    "T-shirt",
+    "pants",
+    "shoes",
+    "jacket",
+    "hat",
+    "dress",
+    "shorts"
+  ],
+  "pedagogicalFlow": [
+    "Listen & Match: Identifica personajes por color y prenda",
+    "Help Benny: Outfit Detective con escenas de personajes",
+    "Fill in the Blank: Completa oraciones con I'm wearing...",
+    "Speak: Describe prendas, colores y tu ropa",
+    "Ask Benny: What are you wearing?"
+  ],
+  "validationNoteEs": "Contenido provisional alineado a la metodología presencial Explorers; pendiente de validación final contra el PDF presencial de Semana 1.",
+  "cardVisualType": "exp_outfit_lineup",
+  "presencialSequenceHintEs": "Secuencia presencial Explorers (7-9 años): Semana 1 del Módulo 2 My Environment.",
+  "estimatedMinutes": 7,
   "welcomeAudioId": "pexp_m1_welcome",
-  "welcomeText": "Welcome to Outfit Detective! Listen to the descriptions, build sentences, and talk about clothes!",
+  "welcomeText": "Welcome, Explorers! Let's become Outfit Detectives and describe clothes and colors!",
   "completionAudioId": "pexp_m1_complete",
-  "completionText": "I have finished! Awesome job in Outfit Detective!",
-  "retryAudioId": "pexp_m1_retry",
-  "retryText": "Good try! Say the full sentence: I'm wearing a blue t-shirt!",
+  "completionText": "Awesome detective work! You described outfits with colors like a pro!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Nice try! Listen closely and say the clothes and color again!",
   "listenMatch": {
-    "title": "Outfit Detective: Listen & Identify",
-    "subtitleEs": "Escucha la descripción completa del conjunto y selecciona la prenda correcta.",
+    "title": "Listen & Spot the Outfit!",
+    "subtitleEs": "Escucha a cada personaje y toca quién lleva esa ropa.",
     "promptAudioId": "pexp_m1_lm_prompt",
-    "promptText": "Listen to the outfit description and tap the matching item!",
-    "retryAudioId": "pexp_m1_lm_retry",
-    "retryText": "Listen again to the color and clothes!",
+    "promptText": "Listen to each Explorer and tap the right character!",
+    "retryAudioId": "lm_retry",
+    "retryText": "Look closely at the clothes and color! Try again!",
     "doneAudioId": "pexp_m1_lm_done",
-    "doneText": "Awesome! You identified every outfit!",
+    "doneText": "Great listening! You spotted every Explorer's outfit!",
     "items": [
       {
-        "id": "pexp_m1_lm_1",
+        "id": "blue_tshirt",
         "label": "Blue T-shirt",
-        "spokenSentence": "I'm wearing a blue t-shirt today.",
-        "audioId": "pexp_m1_lm_1",
-        "successAudioId": "pexp_m1_lm_1_ok",
-        "successText": "Correct! A blue t-shirt!",
-        "visualType": "tshirt"
+        "spokenSentence": "I'm wearing a blue T-shirt!",
+        "audioId": "pexp_m1_lm_blue_tshirt",
+        "successAudioId": "pexp_m1_lm_blue_tshirt_ok",
+        "successText": "Yes! I'm wearing a blue T-shirt!",
+        "visualType": "exp_outfit_blue_tshirt"
       },
       {
-        "id": "pexp_m1_lm_2",
-        "label": "Green Jacket",
-        "spokenSentence": "I'm wearing a green jacket because it's cool.",
-        "audioId": "pexp_m1_lm_2",
-        "successAudioId": "pexp_m1_lm_2_ok",
-        "successText": "Nice! A green jacket!",
-        "visualType": "jacket"
+        "id": "black_pants",
+        "label": "Black pants",
+        "spokenSentence": "I'm wearing black pants!",
+        "audioId": "pexp_m1_lm_black_pants",
+        "successAudioId": "pexp_m1_lm_black_pants_ok",
+        "successText": "Spot on! I'm wearing black pants!",
+        "visualType": "exp_outfit_black_pants"
       },
       {
-        "id": "pexp_m1_lm_3",
-        "label": "Red Shoes",
-        "spokenSentence": "I'm wearing my favorite red shoes.",
-        "audioId": "pexp_m1_lm_3",
-        "successAudioId": "pexp_m1_lm_3_ok",
-        "successText": "Great! Red shoes!",
-        "visualType": "shoes"
+        "id": "red_jacket",
+        "label": "Red jacket",
+        "spokenSentence": "I'm wearing a red jacket!",
+        "audioId": "pexp_m1_lm_red_jacket",
+        "successAudioId": "pexp_m1_lm_red_jacket_ok",
+        "successText": "Awesome! I'm wearing a red jacket!",
+        "visualType": "exp_outfit_red_jacket"
       },
       {
-        "id": "pexp_m1_lm_4",
-        "label": "Yellow Hat",
-        "spokenSentence": "I'm wearing a yellow hat in the sun.",
-        "audioId": "pexp_m1_lm_4",
-        "successAudioId": "pexp_m1_lm_4_ok",
-        "successText": "Spot on! A yellow hat!",
-        "visualType": "hat"
+        "id": "white_shoes",
+        "label": "White shoes",
+        "spokenSentence": "I'm wearing white shoes!",
+        "audioId": "pexp_m1_lm_white_shoes",
+        "successAudioId": "pexp_m1_lm_white_shoes_ok",
+        "successText": "Nice! I'm wearing white shoes!",
+        "visualType": "exp_outfit_white_shoes"
+      }
+    ]
+  },
+  "helpBennyGame": {
+    "title": "Outfit Detective!",
+    "subtitleEs": "Ayuda a Benny a encontrar al personaje correcto según su ropa.",
+    "theme": "general",
+    "promptAudioId": "pexp_m1_hb_prompt",
+    "promptText": "Be an Outfit Detective! Listen to the clue and choose the right character!",
+    "doneAudioId": "pexp_m1_hb_done",
+    "doneText": "Case closed! You are a super Outfit Detective!",
+    "rounds": [
+      {
+        "id": "detective_dress",
+        "sceneVisualType": "exp_outfit_lineup",
+        "sceneBadgeEs": "Pista 1 · Outfit Detective",
+        "bennyPromptText": "I'm wearing a pink dress!",
+        "bennyPromptAudioId": "pexp_m1_hb_r1_prompt",
+        "helperTipEs": "Escucha la prenda y el color, luego toca al personaje correcto.",
+        "choices": [
+          {
+            "id": "c_dress",
+            "label": "Pink dress",
+            "visualType": "exp_outfit_dress",
+            "isCorrect": true,
+            "spokenOnTap": "I'm wearing a pink dress!",
+            "audioId": "pexp_m1_hb_r1_ok"
+          },
+          {
+            "id": "c_jacket",
+            "label": "Red jacket",
+            "visualType": "exp_outfit_red_jacket",
+            "isCorrect": false
+          },
+          {
+            "id": "c_tshirt",
+            "label": "Blue T-shirt",
+            "visualType": "exp_outfit_blue_tshirt",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Great eye! I'm wearing a pink dress!",
+        "successAudioId": "pexp_m1_hb_r1_ok",
+        "retryText": "Look again! Who is wearing a pink dress?",
+        "retryAudioId": "pexp_m1_hb_retry"
       },
       {
-        "id": "pexp_m1_lm_5",
-        "label": "Pink Dress",
-        "spokenSentence": "I'm wearing a pink dress for the party.",
-        "audioId": "pexp_m1_lm_5",
-        "successAudioId": "pexp_m1_lm_5_ok",
-        "successText": "Awesome! A pink dress!",
-        "visualType": "dress"
+        "id": "detective_shorts_hat",
+        "sceneVisualType": "exp_outfit_lineup",
+        "sceneBadgeEs": "Pista 2 · Outfit Detective",
+        "bennyPromptText": "I'm wearing a yellow hat and green shorts!",
+        "bennyPromptAudioId": "pexp_m1_hb_r2_prompt",
+        "helperTipEs": "Busca sombrero amarillo y shorts verdes.",
+        "choices": [
+          {
+            "id": "c_pants",
+            "label": "Black pants",
+            "visualType": "exp_outfit_black_pants",
+            "isCorrect": false
+          },
+          {
+            "id": "c_shorts_hat",
+            "label": "Yellow hat & shorts",
+            "visualType": "exp_outfit_shorts_hat",
+            "isCorrect": true,
+            "spokenOnTap": "I'm wearing a yellow hat and green shorts!",
+            "audioId": "pexp_m1_hb_r2_ok"
+          },
+          {
+            "id": "c_shoes",
+            "label": "White shoes",
+            "visualType": "exp_outfit_white_shoes",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Awesome! I'm wearing a yellow hat and green shorts!",
+        "successAudioId": "pexp_m1_hb_r2_ok",
+        "retryText": "Almost! Look for the yellow hat and green shorts!",
+        "retryAudioId": "pexp_m1_hb_retry"
+      },
+      {
+        "id": "detective_red_jacket",
+        "sceneVisualType": "exp_outfit_lineup",
+        "sceneBadgeEs": "Pista 3 · Outfit Detective",
+        "bennyPromptText": "I'm wearing a red jacket!",
+        "bennyPromptAudioId": "pexp_m1_hb_r3_prompt",
+        "helperTipEs": "Encuentra al personaje que lleva una chamarra roja.",
+        "choices": [
+          {
+            "id": "c_tshirt_3",
+            "label": "Blue T-shirt",
+            "visualType": "exp_outfit_blue_tshirt",
+            "isCorrect": false
+          },
+          {
+            "id": "c_dress_3",
+            "label": "Pink dress",
+            "visualType": "exp_outfit_dress",
+            "isCorrect": false
+          },
+          {
+            "id": "c_jacket_3",
+            "label": "Red jacket",
+            "visualType": "exp_outfit_red_jacket",
+            "isCorrect": true,
+            "spokenOnTap": "I'm wearing a red jacket!",
+            "audioId": "pexp_m1_hb_r3_ok"
+          }
+        ],
+        "successText": "You found it! I'm wearing a red jacket!",
+        "successAudioId": "pexp_m1_hb_r3_ok",
+        "retryText": "Look closely! Find the red jacket!",
+        "retryAudioId": "pexp_m1_hb_retry"
       }
     ]
   },
   "fillBlankGame": {
-    "title": "Build the Outfit Sentence",
-    "subtitleEs": "Completa cada frase o pregunta sobre ropa.",
+    "title": "Complete the Outfit!",
+    "subtitleEs": "Completa las oraciones con la prenda correcta.",
     "promptAudioId": "pexp_m1_fb_prompt",
     "promptText": "Tap the right word to complete each outfit sentence!",
     "doneAudioId": "pexp_m1_fb_done",
-    "doneText": "Great sentence building!",
+    "doneText": "Well done! Your outfit sentences look awesome!",
     "items": [
       {
-        "id": "pexp_m1_fb_1",
-        "questionEn": "Complete Benny's sentence:",
-        "questionEs": "Completa la frase de Benny:",
-        "questionAudioId": "pexp_m1_fb_1_q",
-        "sentenceBefore": "I'm",
-        "sentenceAfter": "a blue t-shirt.",
-        "acceptedAnswers": [
-          "wearing"
-        ],
-        "wordBank": [
-          "wearing",
-          "eating",
-          "sleeping"
-        ],
-        "exampleAnswer": "wearing",
-        "fullSentenceAudioId": "pexp_m1_fb_1_full",
-        "visualType": "tshirt",
+        "id": "fb_tshirt",
+        "questionEn": "What are you wearing?",
+        "questionEs": "Completa con la prenda del dibujo.",
+        "questionAudioId": "pexp_m1_q_what_wearing",
+        "sentenceBefore": "I'm wearing a blue",
+        "sentenceAfter": ".",
+        "acceptedAnswers": ["T-shirt", "t-shirt", "tshirt"],
+        "wordBank": ["T-shirt", "jacket", "hat"],
+        "exampleAnswer": "T-shirt",
+        "fullSentenceAudioId": "pexp_m1_lm_blue_tshirt",
+        "visualType": "exp_outfit_blue_tshirt",
         "visualLabel": "Blue T-shirt"
       },
       {
-        "id": "pexp_m1_fb_2",
-        "questionEn": "Complete the outfit:",
-        "questionEs": "Completa el conjunto:",
-        "questionAudioId": "pexp_m1_fb_2_q",
-        "sentenceBefore": "I'm wearing blue",
-        "sentenceAfter": "and red shoes.",
-        "acceptedAnswers": [
-          "pants",
-          "shorts"
-        ],
-        "wordBank": [
-          "pants",
-          "shorts",
-          "hat"
-        ],
+        "id": "fb_pants",
+        "questionEn": "What are you wearing?",
+        "questionEs": "Elige la prenda negra del personaje.",
+        "questionAudioId": "pexp_m1_q_what_wearing",
+        "sentenceBefore": "I'm wearing black",
+        "sentenceAfter": ".",
+        "acceptedAnswers": ["pants"],
+        "wordBank": ["pants", "dress", "hat"],
         "exampleAnswer": "pants",
-        "fullSentenceAudioId": "pexp_m1_fb_2_full",
-        "visualType": "pants",
-        "visualLabel": "Blue Pants"
+        "fullSentenceAudioId": "pexp_m1_lm_black_pants",
+        "visualType": "exp_outfit_black_pants",
+        "visualLabel": "Black pants"
       },
       {
-        "id": "pexp_m1_fb_3",
-        "questionEn": "Complete the question:",
-        "questionEs": "Completa la pregunta:",
-        "questionAudioId": "pexp_m1_fb_3_q",
-        "sentenceBefore": "What are you",
-        "sentenceAfter": "?",
-        "acceptedAnswers": [
-          "wearing"
-        ],
-        "wordBank": [
-          "wearing",
-          "jacket",
-          "shoes"
-        ],
-        "exampleAnswer": "wearing",
-        "fullSentenceAudioId": "pexp_m1_fb_3_full",
-        "visualType": "outfit_detective",
-        "visualLabel": "Ask about clothes"
-      },
-      {
-        "id": "pexp_m1_fb_4",
-        "questionEn": "Add your favorite item:",
-        "questionEs": "Agrega una prenda que te guste:",
-        "questionAudioId": "pexp_m1_fb_4_q",
-        "sentenceBefore": "I like this",
-        "sentenceAfter": "!",
-        "acceptedAnswers": [
-          "jacket",
-          "hat",
-          "dress",
-          "t-shirt"
-        ],
-        "wordBank": [
-          "jacket",
-          "hat",
-          "dress",
-          "t-shirt"
-        ],
-        "allowAnyWord": true,
-        "exampleAnswer": "jacket",
-        "fullSentenceAudioId": "pexp_m1_fb_4_full",
-        "visualType": "jacket",
-        "visualLabel": "My Favorite"
+        "id": "fb_shoes",
+        "questionEn": "What are you wearing?",
+        "questionEs": "Completa con el calzado blanco.",
+        "questionAudioId": "pexp_m1_q_what_wearing",
+        "sentenceBefore": "I'm wearing white",
+        "sentenceAfter": ".",
+        "acceptedAnswers": ["shoes"],
+        "wordBank": ["shoes", "shorts", "jacket"],
+        "exampleAnswer": "shoes",
+        "fullSentenceAudioId": "pexp_m1_lm_white_shoes",
+        "visualType": "exp_outfit_white_shoes",
+        "visualLabel": "White shoes"
       }
     ]
   },
@@ -180,60 +257,24 @@
     {
       "id": "pexp_m1_q1",
       "order": 1,
-      "visualType": "tshirt",
-      "promptText": "Hi! What are you wearing today? Include a color!",
+      "visualType": "exp_outfit_blue_tshirt",
+      "promptText": "Look at the Explorer! What are you wearing?",
       "promptAudioId": "pexp_m1_q1_prompt",
-      "exampleText": "I'm wearing a blue t-shirt.",
+      "exampleText": "I'm wearing a blue T-shirt!",
       "exampleAudioId": "pexp_m1_q1_example",
-      "parentTipEs": "Motiva a decir prenda + color en una oración completa con I'm wearing.",
+      "parentTipEs": "Anímalo a decir la frase completa con color y prenda: \"I'm wearing a blue T-shirt!\"",
       "quickChoices": [
-        {
-          "label": "I'm wearing a blue t-shirt",
-          "spokenValue": "I'm wearing a blue t-shirt",
-          "icon": "👕"
-        },
-        {
-          "label": "I'm wearing a pink dress",
-          "spokenValue": "I'm wearing a pink dress",
-          "icon": "👗"
-        },
-        {
-          "label": "I'm wearing a green jacket",
-          "spokenValue": "I'm wearing a green jacket",
-          "icon": "🧥"
-        }
+        { "label": "I'm wearing a blue T-shirt", "spokenValue": "I'm wearing a blue T-shirt", "icon": "👕" },
+        { "label": "I'm wearing black pants", "spokenValue": "I'm wearing black pants", "icon": "👖" },
+        { "label": "I'm wearing white shoes", "spokenValue": "I'm wearing white shoes", "icon": "👟" }
       ],
       "rules": [
         {
-          "id": "pexp_m1_q1_r",
-          "keywords": [
-            "wearing",
-            "tshirt",
-            "t-shirt",
-            "shirt",
-            "dress",
-            "jacket",
-            "pants",
-            "shorts",
-            "shoes",
-            "hat",
-            "socks",
-            "red",
-            "blue",
-            "yellow",
-            "green",
-            "pink",
-            "black",
-            "white",
-            "purple"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bi\\s*(am|m)\\s+wearing\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bwearing\\b"
-          ],
-          "feedbackText": "Awesome outfit! Thanks for sharing!",
+          "id": "exp_wearing_tshirt",
+          "keywords": ["t shirt", "shirt", "pants", "shoes", "jacket", "hat", "dress", "shorts"],
+          "autonomousChunkPatterns": ["\\bi am wearing\\s+(a\\s+)?(blue|red|black|white|green|yellow|pink|purple|orange)?\\s*(t shirt|shirt|pants|shoes|jacket|hat|dress|shorts)\\b"],
+          "guidedChunkPatterns": ["\\bwearing\\s+(a\\s+)?(blue|red|black|white|green|yellow|pink|purple|orange)?\\s*(t shirt|shirt|pants|shoes|jacket|hat|dress|shorts)\\b", "\\b(blue|red|black|white|green|yellow|pink)\\s+(t shirt|shirt|pants|shoes|jacket|hat|dress|shorts)\\b"],
+          "feedbackText": "Awesome! I'm wearing a blue T-shirt!",
           "feedbackAudioId": "pexp_m1_q1_fb"
         }
       ]
@@ -241,52 +282,23 @@
     {
       "id": "pexp_m1_q2",
       "order": 2,
-      "visualType": "outfit_detective",
-      "promptText": "Describe two things you are wearing right now!",
+      "visualType": "exp_outfit_red_jacket",
+      "promptText": "Look at this red jacket! Imagine it is yours. What are you wearing?",
       "promptAudioId": "pexp_m1_q2_prompt",
-      "exampleText": "I'm wearing pants and shoes.",
+      "exampleText": "I'm wearing a red jacket!",
       "exampleAudioId": "pexp_m1_q2_example",
-      "parentTipEs": "Combina dos prendas con and: I'm wearing pants and shoes.",
+      "parentTipEs": "Pídele describir la chamarra roja con el chunk: \"I'm wearing a red jacket!\"",
       "quickChoices": [
-        {
-          "label": "I'm wearing pants and shoes",
-          "spokenValue": "I'm wearing pants and shoes",
-          "icon": "👟"
-        },
-        {
-          "label": "I'm wearing a t-shirt and shorts",
-          "spokenValue": "I'm wearing a t-shirt and shorts",
-          "icon": "🩳"
-        },
-        {
-          "label": "I'm wearing socks and shoes",
-          "spokenValue": "I'm wearing socks and shoes",
-          "icon": "🧦"
-        }
+        { "label": "I'm wearing a red jacket", "spokenValue": "I'm wearing a red jacket", "icon": "🧥" },
+        { "label": "Red jacket", "spokenValue": "red jacket", "icon": "🔴" }
       ],
       "rules": [
         {
-          "id": "pexp_m1_q2_r",
-          "keywords": [
-            "wearing",
-            "pants",
-            "shorts",
-            "shoes",
-            "socks",
-            "tshirt",
-            "t-shirt",
-            "shirt",
-            "jacket",
-            "dress",
-            "hat"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bi\\s*(am|m)\\s+wearing\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bwearing\\b"
-          ],
-          "feedbackText": "Super clear description!",
+          "id": "exp_wearing_red_jacket",
+          "keywords": ["red jacket", "jacket"],
+          "autonomousChunkPatterns": ["\\bi am wearing\\s+(a\\s+)?(red\\s+)?jacket\\b"],
+          "guidedChunkPatterns": ["\\bwearing\\s+(a\\s+)?(red\\s+)?jacket\\b", "\\bred\\s+jacket\\b"],
+          "feedbackText": "Cool style! I'm wearing a red jacket!",
           "feedbackAudioId": "pexp_m1_q2_fb"
         }
       ]
@@ -294,40 +306,25 @@
     {
       "id": "pexp_m1_q3",
       "order": 3,
-      "visualType": "jacket",
-      "promptText": "Look at the green jacket! Imagine you are wearing it. What are you wearing?",
+      "visualType": "exp_outfit_lineup",
+      "promptText": "Now tell Benny about YOU! What are you wearing today?",
       "promptAudioId": "pexp_m1_q3_prompt",
-      "exampleText": "I'm wearing a green jacket.",
+      "exampleText": "I'm wearing a blue T-shirt and black pants!",
       "exampleAudioId": "pexp_m1_q3_example",
-      "parentTipEs": "Usa color + prenda: I'm wearing a green jacket.",
+      "parentTipEs": "Puede nombrar una o dos prendas que trae puestas hoy con su color.",
       "quickChoices": [
-        {
-          "label": "I'm wearing a green jacket",
-          "spokenValue": "I'm wearing a green jacket",
-          "icon": "🧥"
-        },
-        {
-          "label": "I'm wearing a jacket",
-          "spokenValue": "I'm wearing a jacket",
-          "icon": "🧥"
-        }
+        { "label": "I'm wearing a T-shirt and pants", "spokenValue": "I'm wearing a T-shirt and pants", "icon": "👕" },
+        { "label": "I'm wearing shorts and shoes", "spokenValue": "I'm wearing shorts and shoes", "icon": "👟" },
+        { "label": "I'm wearing a dress", "spokenValue": "I'm wearing a dress", "icon": "👗" },
+        { "label": "I'm wearing a jacket and hat", "spokenValue": "I'm wearing a jacket and hat", "icon": "🧢" }
       ],
       "rules": [
         {
-          "id": "pexp_m1_q3_r",
-          "keywords": [
-            "jacket",
-            "green",
-            "wearing"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bi\\s*(am|m)\\s+wearing\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bwearing\\b",
-            "\\bgreen\\s+jacket\\b"
-          ],
-          "feedbackText": "Cool green jacket!",
+          "id": "exp_wearing_own",
+          "keywords": ["t shirt", "shirt", "pants", "jeans", "shoes", "sneakers", "jacket", "hat", "dress", "shorts", "sweater", "hoodie"],
+          "autonomousChunkPatterns": ["\\bi am wearing\\s+(a\\s+)?\\w+"],
+          "guidedChunkPatterns": ["\\bwearing\\s+(a\\s+)?\\w+"],
+          "feedbackText": "Super outfit! Great job describing what you are wearing!",
           "feedbackAudioId": "pexp_m1_q3_fb"
         }
       ]
@@ -335,121 +332,65 @@
     {
       "id": "pexp_m1_q4",
       "order": 4,
-      "visualType": "hat",
-      "promptText": "What clothes do you like to wear on weekends?",
+      "visualType": "exp_outfit_shorts_hat",
+      "promptText": "What clothes do you like to wear on sunny days?",
       "promptAudioId": "pexp_m1_q4_prompt",
-      "exampleText": "I like wearing shorts and a hat.",
+      "exampleText": "I like shorts and a hat!",
       "exampleAudioId": "pexp_m1_q4_example",
-      "parentTipEs": "Reciclamos I like... con sus prendas favoritas.",
+      "parentTipEs": "Recicla el chunk conocido \"I like...\" con cualquier prenda de ropa.",
       "quickChoices": [
-        {
-          "label": "I like shorts and a t-shirt",
-          "spokenValue": "I like shorts and a t-shirt",
-          "icon": "👕"
-        },
-        {
-          "label": "I like a hat and shoes",
-          "spokenValue": "I like a hat and shoes",
-          "icon": "🧢"
-        },
-        {
-          "label": "I like my pink dress",
-          "spokenValue": "I like my pink dress",
-          "icon": "👗"
-        }
+        { "label": "I like shorts and a hat", "spokenValue": "I like shorts and a hat", "icon": "🧢" },
+        { "label": "I like a T-shirt and shoes", "spokenValue": "I like a T-shirt and shoes", "icon": "👕" },
+        { "label": "I like a dress", "spokenValue": "I like a dress", "icon": "👗" }
       ],
       "rules": [
         {
-          "id": "pexp_m1_q4_r",
-          "keywords": [
-            "like",
-            "wearing",
-            "shorts",
-            "tshirt",
-            "t-shirt",
-            "shirt",
-            "hat",
-            "shoes",
-            "dress",
-            "pants",
-            "jacket"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bi\\s+like\\b",
-            "\\bi\\s*(am|m)\\s+wearing\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\blike\\b"
-          ],
-          "feedbackText": "Great weekend style!",
+          "id": "exp_like_clothes",
+          "keywords": ["shorts", "hat", "t shirt", "shirt", "dress", "shoes", "pants", "jacket", "sneakers"],
+          "autonomousChunkPatterns": ["\\bi (like|love|wear)\\s+(to wear\\s+)?(a\\s+)?\\w+", "\\bi am wearing\\s+(a\\s+)?\\w+"],
+          "guidedChunkPatterns": ["\\blike\\s+(a\\s+)?(shorts|hat|t shirt|dress|shoes|pants|jacket)\\b"],
+          "feedbackText": "Awesome choice! That sounds super comfortable!",
           "feedbackAudioId": "pexp_m1_q4_fb"
         }
       ]
     }
   ],
   "askBenny": {
-    "title": "Ask Benny!",
-    "subtitleEs": "Pregúntale a Benny qué outfit lleva puesto hoy.",
-    "promptAudioId": "pexp_m1_ab_prompt",
-    "promptText": "Ask Benny: What are you wearing?",
+    "title": "Ask Benny: Outfit Check!",
+    "subtitleEs": "¡Ahora pregúntale a Benny qué ropa trae puesta hoy!",
+    "promptAudioId": "pexp_m1_ask_prompt",
+    "promptText": "Now it's your turn! Ask Benny what he is wearing!",
     "targetQuestionText": "What are you wearing?",
-    "targetQuestionAudioId": "pexp_m1_ab_target",
-    "parentTipEs": "Di la pregunta completa con entonación: What are you wearing?",
-    "visualType": "outfit_detective",
+    "targetQuestionAudioId": "pexp_m1_q_what_wearing",
+    "parentTipEs": "Anímalo a decir la pregunta completa: \"What are you wearing?\"",
+    "visualType": "exp_outfit_lineup",
     "rules": [
       {
-        "id": "pexp_m1_ab_r1",
-        "keywords": [
-          "what",
-          "wearing",
-          "you"
-        ],
-        "autonomousChunkPatterns": [
-          "\\bwhat\\s+(are|r)\\s+you\\s+wearing\\b"
-        ],
-        "guidedChunkPatterns": [
-          "\\bwhat\\b.*\\bwearing\\b"
-        ],
-        "feedbackText": "Great question!",
-        "feedbackAudioId": "pexp_m1_ab_ok"
+        "id": "ask_what_wearing",
+        "keywords": ["wearing"],
+        "autonomousChunkPatterns": ["\\bwhat are you wearing\\b"],
+        "guidedChunkPatterns": ["\\bare you wearing\\b", "\\bwhat wearing\\b"],
+        "feedbackText": "I'm wearing a blue T-shirt and white shoes!",
+        "feedbackAudioId": "pexp_m1_ask_r1"
       }
     ],
     "bennyReplies": [
       {
-        "id": "pexp_m1_ab_rep1",
-        "replyText": "I'm wearing a blue t-shirt, shorts, and red shoes!",
-        "replyAudioId": "pexp_m1_ab_rep1",
-        "visualType": "tshirt",
-        "visualLabel": "Blue T-shirt & Red Shoes"
+        "id": "r1",
+        "replyText": "I'm wearing a blue T-shirt and white shoes!",
+        "replyAudioId": "pexp_m1_ask_r1",
+        "visualType": "exp_outfit_blue_tshirt",
+        "visualLabel": "Blue T-shirt & white shoes"
       },
       {
-        "id": "pexp_m1_ab_rep2",
-        "replyText": "I'm wearing a yellow hat and a green jacket!",
-        "replyAudioId": "pexp_m1_ab_rep2",
-        "visualType": "hat",
-        "visualLabel": "Yellow Hat & Green Jacket"
+        "id": "r2",
+        "replyText": "I'm wearing a red jacket and black pants!",
+        "replyAudioId": "pexp_m1_ask_r2",
+        "visualType": "exp_outfit_red_jacket",
+        "visualLabel": "Red jacket & black pants"
       }
     ],
-    "doneAudioId": "pexp_m1_ab_done",
-    "doneText": "Awesome Outfit Challenge! See you in Mission 2!"
-  },
-  "vocabulary": [
-    "t-shirt",
-    "pants",
-    "shoes",
-    "hat",
-    "jacket",
-    "dress",
-    "shorts",
-    "colors"
-  ],
-  "pedagogicalFlow": [
-    "RECOVER",
-    "LISTEN",
-    "PLAY",
-    "SPEAK",
-    "USE"
-  ],
-  "validationNoteEs": "Semana 1 pendiente de validación final contra hojas presenciales oficiales.",
-  "cardVisualType": "outfit_detective"
+    "doneAudioId": "pexp_m1_complete",
+    "doneText": "Awesome question! You mastered I'm wearing!"
+  }
 }

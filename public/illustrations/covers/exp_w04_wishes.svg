@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+    <defs><linearGradient id="bg4" x1="0" y1="0" x2="640" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#311052"/><stop offset="1" stop-color="#065F46"/></linearGradient></defs>
+    <rect width="640" height="280" fill="url(#bg4)"/>
+    <!-- Festive garland lights -->
+    <path d="M0 36 Q160 76 320 36 Q480 76 640 36" stroke="#FFD600" stroke-width="4" stroke-opacity="0.7"/>
+    <circle cx="120" cy="56" r="8" fill="#FFD600"/><circle cx="240" cy="52" r="8" fill="#FF5D8F"/><circle cx="400" cy="52" r="8" fill="#38BDF8"/><circle cx="520" cy="56" r="8" fill="#FFD600"/>
+    <!-- Decorated Christmas Tree center -->
+    <rect x="302" y="214" width="36" height="36" rx="6" fill="#92400E" stroke="#2A1442" stroke-width="4"/>
+    <path d="M320 64 L388 134 H252 Z" fill="#10B981" stroke="#2A1442" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M320 108 L408 178 H232 Z" fill="#059669" stroke="#2A1442" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M320 150 L426 220 H214 Z" fill="#047857" stroke="#2A1442" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="320,38 327,54 344,56 331,67 335,84 320,75 305,84 309,67 296,56 313,54" fill="#FFD600" stroke="#2A1442" stroke-width="3"/>
+    <circle cx="300" cy="148" r="9" fill="#FFD600"/><circle cx="346" cy="166" r="9" fill="#FF5D8F"/><circle cx="290" cy="196" r="9" fill="#A855F7"/><circle cx="356" cy="200" r="9" fill="#FFD600"/>
+    <!-- Gift box + Book left -->
+    <rect x="86" y="156" width="82" height="78" rx="12" fill="#663399" stroke="#2A1442" stroke-width="4"/>
+    <rect x="120" y="156" width="14" height="78" fill="#FFD600"/><rect x="86" y="188" width="82" height="14" fill="#FFD600"/>
+    <!-- Cookies & cocoa right -->
+    <rect x="466" y="160" width="96" height="66" rx="14" fill="#EF4444" stroke="#2A1442" stroke-width="4"/>
+    <ellipse cx="514" cy="164" rx="40" ry="11" fill="#78350F" stroke="#2A1442" stroke-width="3"/>
+    <rect x="494" y="154" width="16" height="12" rx="4" fill="#FFFFFF"/><rect x="518" y="154" width="16" height="12" rx="4" fill="#FFFFFF"/>
+  </svg>

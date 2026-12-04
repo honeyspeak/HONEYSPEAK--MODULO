@@ -8,8 +8,14 @@ interface RoyalsGroupChatCardProps {
   pendingReplyText?: string | null;
 }
 
+type AvatarSenderKey = keyof typeof ROYALS_CHAT_AVATARS;
+
+function isAvatarSender(sender: RoyalsChatMessage['sender']): sender is AvatarSenderKey {
+  return sender !== 'you' && sender in ROYALS_CHAT_AVATARS;
+}
+
 export function RoyalsGroupChatCard({
-  title = 'Holiday Squad Chat',
+  title = 'Christmas Group Chat',
   messages,
   pendingReplyText,
 }: RoyalsGroupChatCardProps) {
@@ -25,30 +31,38 @@ export function RoyalsGroupChatCard({
       ]
     : messages;
 
+  const participantKeys: AvatarSenderKey[] = [];
+  for (const m of messages) {
+    if (isAvatarSender(m.sender) && !participantKeys.includes(m.sender)) {
+      participantKeys.push(m.sender);
+    }
+  }
+  if (participantKeys.length === 0) {
+    participantKeys.push('emma', 'leo', 'sofia', 'mateo');
+  }
+
+  const participantNames = participantKeys
+    .map((k) => ROYALS_CHAT_AVATARS[k].name)
+    .join(', ');
+
   return (
     <div className="w-full max-w-md rounded-3xl bg-white border-2 border-[#663399]/20 shadow-sm overflow-hidden text-left">
       {/* Chat header */}
       <div className="bg-[#2A1442] text-white px-4 py-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex -space-x-2 shrink-0">
-            <img
-              src={ROYALS_CHAT_AVATARS.mia.src}
-              alt="Mia"
-              referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded-full object-cover border-2 border-[#2A1442]"
-            />
-            <img
-              src={ROYALS_CHAT_AVATARS.leo.src}
-              alt="Leo"
-              referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded-full object-cover border-2 border-[#2A1442]"
-            />
-            <img
-              src={ROYALS_CHAT_AVATARS.benny.src}
-              alt="Royal Benny"
-              referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded-full object-cover border-2 border-[#2A1442]"
-            />
+            {participantKeys.slice(0, 4).map((key) => {
+              const info = ROYALS_CHAT_AVATARS[key];
+              return (
+                <img
+                  key={key}
+                  src={info.src}
+                  alt={info.name}
+                  referrerPolicy="no-referrer"
+                  className="w-8 h-8 rounded-full object-cover border-2 border-[#2A1442] bg-white"
+                />
+              );
+            })}
           </div>
           <div className="min-w-0">
             <p className="font-display text-sm font-extrabold truncate flex items-center gap-1.5">
@@ -56,7 +70,7 @@ export function RoyalsGroupChatCard({
               <span>{title}</span>
             </p>
             <p className="text-[11px] font-semibold text-white/75 truncate">
-              Mia, Leo, Royal Benny &amp; You
+              {participantNames} &amp; You
             </p>
           </div>
         </div>
@@ -69,14 +83,9 @@ export function RoyalsGroupChatCard({
       <div className="p-3.5 bg-[#FAF7FF] space-y-2.5">
         {allMessages.map((msg) => {
           const isYou = msg.sender === 'you';
-          const avatarInfo =
-            msg.sender === 'mia'
-              ? ROYALS_CHAT_AVATARS.mia
-              : msg.sender === 'leo'
-                ? ROYALS_CHAT_AVATARS.leo
-                : msg.sender === 'benny'
-                  ? ROYALS_CHAT_AVATARS.benny
-                  : null;
+          const avatarInfo = isAvatarSender(msg.sender)
+            ? ROYALS_CHAT_AVATARS[msg.sender]
+            : null;
 
           return (
             <div
@@ -88,7 +97,7 @@ export function RoyalsGroupChatCard({
                   src={avatarInfo.src}
                   alt={avatarInfo.name}
                   referrerPolicy="no-referrer"
-                  className={`w-9 h-9 rounded-full object-cover ring-2 ${avatarInfo.accentClass} shrink-0`}
+                  className={`w-9 h-9 rounded-full object-cover ring-2 ${avatarInfo.accentClass} bg-white shrink-0`}
                 />
               )}
 

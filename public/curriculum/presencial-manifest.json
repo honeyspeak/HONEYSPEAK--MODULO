@@ -192,20 +192,19 @@
             "I'm wearing...",
             "What are you wearing?"
           ],
-          "communicativeObjectiveEs": "Identificar prendas y colores en descripciones auditivas, construir oraciones con I'm wearing y preguntar What are you wearing?",
-          "validationNoteEs": "Semana 1 pendiente de validación final contra hojas presenciales oficiales.",
-          "cardVisualType": "outfit_detective",
+          "communicativeObjectiveEs": "Comprender y describir prendas y conjuntos de ropa con colores usando I'm wearing... y What are you wearing?",
+          "validationNoteEs": "Contenido provisional alineado a la metodología presencial Explorers; pendiente de validación final contra el PDF presencial de Semana 1.",
+          "cardVisualType": "exp_outfit_lineup",
           "vocabulary": [
-            "t-shirt",
+            "T-shirt",
             "pants",
             "shoes",
-            "hat",
             "jacket",
+            "hat",
             "dress",
-            "shorts",
-            "colors"
+            "shorts"
           ],
-          "canDoEs": "Identificar prendas y colores en descripciones auditivas, construir oraciones con I'm wearing y preguntar What are you wearing?"
+          "canDoEs": "Comprender y describir prendas y conjuntos de ropa con colores usando I'm wearing... y What are you wearing?"
         },
         {
           "id": "presencial-explorers-m2-w02",
@@ -221,8 +220,8 @@
             "I want to be a...",
             "What do you want to be?"
           ],
-          "communicativeObjectiveEs": "Identificar 5 profesiones base (doctor, teacher, chef, firefighter, pilot), expresar aspiraciones con I want to be a... y preguntar What do you want to be?",
-          "validationNoteEs": "El vocabulario definitivo debe validarse con las hojas presenciales antes de aprobar.",
+          "communicativeObjectiveEs": "Identificar profesiones y expresar qué quieres ser de grande usando I want to be a... y What do you want to be?",
+          "validationNoteEs": "Contenido provisional alineado a la metodología presencial Explorers; pendiente de validación final contra el PDF presencial de Semana 2.",
           "cardVisualType": "job_pilot",
           "vocabulary": [
             "doctor",
@@ -231,7 +230,7 @@
             "firefighter",
             "pilot"
           ],
-          "canDoEs": "Identificar 5 profesiones base (doctor, teacher, chef, firefighter, pilot), expresar aspiraciones con I want to be a... y preguntar What do you want to be?"
+          "canDoEs": "Identificar profesiones y expresar qué quieres ser de grande usando I want to be a... y What do you want to be?"
         },
         {
           "id": "presencial-explorers-m2-w03",
@@ -242,17 +241,18 @@
           "questionCount": 4,
           "file": "curriculum/lessons/presencial/presencial-explorers-m2-w03.json",
           "reviewStatus": "draft_pending_review",
-          "targetStructure": "Do you help at home? · Yes, I do. · I make my bed. · I water the plants. · I put away my toys. · I feed my pet.",
+          "targetStructure": "Do you help at home? · Yes, I do. · No, I don't. · I make my bed. · I water the plants. · I put away my toys. · I feed my pet.",
           "mainChunks": [
             "Do you help at home?",
             "Yes, I do.",
+            "No, I don't.",
             "I make my bed.",
             "I water the plants.",
             "I put away my toys.",
             "I feed my pet."
           ],
-          "communicativeObjectiveEs": "Escuchar y relacionar responsabilidades en casa, responder Do you help at home? con Yes, I do y decir I make my bed, I water the plants, I put away my toys y I feed my pet.",
-          "validationNoteEs": "Chunks confirmados con material presencial. Pendiente de aprobación docente.",
+          "communicativeObjectiveEs": "Comprender y expresar cómo ayudas en casa usando Do you help at home?, Yes, I do., No, I don't., y acciones cotidianas reales.",
+          "validationNoteEs": "Basado en materiales presenciales confirmados de Semana 3 Explorers (I Help at Home).",
           "cardVisualType": "chore_water_plants",
           "vocabulary": [
             "make my bed",
@@ -260,7 +260,7 @@
             "put away my toys",
             "feed my pet"
           ],
-          "canDoEs": "Escuchar y relacionar responsabilidades en casa, responder Do you help at home? con Yes, I do y decir I make my bed, I water the plants, I put away my toys y I feed my pet."
+          "canDoEs": "Comprender y expresar cómo ayudas en casa usando Do you help at home?, Yes, I do., No, I don't., y acciones cotidianas reales."
         },
         {
           "id": "presencial-explorers-m2-w04",
@@ -278,18 +278,20 @@
             "What do you want?",
             "What do you want to do?"
           ],
-          "communicativeObjectiveEs": "Diferenciar deseos de objetos (I want a...) y deseos de actividades (I want to...), y formular What do you want? y What do you want to do?",
-          "validationNoteEs": "Semana 4 pendiente de validación final contra hojas presenciales oficiales.",
-          "cardVisualType": "gift_book",
+          "communicativeObjectiveEs": "Expresar deseos navideños diferenciando objetos (I want a...) y actividades (I want to...) de forma natural y visual.",
+          "validationNoteEs": "Contenido provisional alineado a la metodología presencial Explorers; pendiente de validación final contra el PDF presencial de Semana 4.",
+          "cardVisualType": "christmas_wishlist",
           "vocabulary": [
             "book",
             "robot",
-            "train",
+            "ball",
+            "toy car",
             "make cookies",
             "decorate the tree",
-            "watch a movie"
+            "watch a movie",
+            "play games"
           ],
-          "canDoEs": "Diferenciar deseos de objetos (I want a...) y deseos de actividades (I want to...), y formular What do you want? y What do you want to do?"
+          "canDoEs": "Expresar deseos navideños diferenciando objetos (I want a...) y actividades (I want to...) de forma natural y visual."
         },
         {
           "id": "presencial-explorers-m2-w05",
@@ -306,9 +308,9 @@
             "Yes, I do!",
             "No, I don't."
           ],
-          "communicativeObjectiveEs": "Identificar 6 actividades navideñas, formular Do you want to...?, responder con libertad Yes, I do! o No, I don't (sin penalizar respuestas negativas) y organizar una fiesta con Let's...",
-          "validationNoteEs": "Tema confirmado con hojas presenciales. Respuestas afirmativas y negativas personales válidas. Pendiente de aprobación docente.",
-          "cardVisualType": "xmas_cookies",
+          "communicativeObjectiveEs": "Proponer, aceptar y rechazar actividades navideñas con Do you want to...?, Yes, I do! y No, I don't., acordando 3 actividades compartidas con Benny para Our Christmas Party.",
+          "validationNoteEs": "Basado en materiales presenciales confirmados de Semana 5 Explorers (Christmas Together & Our Christmas Party).",
+          "cardVisualType": "xmas_tree",
           "vocabulary": [
             "make Christmas cookies",
             "decorate the tree",
@@ -317,7 +319,7 @@
             "drink hot chocolate",
             "watch a Christmas movie"
           ],
-          "canDoEs": "Identificar 6 actividades navideñas, formular Do you want to...?, responder con libertad Yes, I do! o No, I don't (sin penalizar respuestas negativas) y organizar una fiesta con Let's..."
+          "canDoEs": "Proponer, aceptar y rechazar actividades navideñas con Do you want to...?, Yes, I do! y No, I don't., acordando 3 actividades compartidas con Benny para Our Christmas Party."
         }
       ]
     },
@@ -338,7 +340,7 @@
           "title": "Semana 1: I'm Wearing",
           "shortTitle": "Outfit Challenge",
           "level": "Royals Presencial · 10–13 años",
-          "questionCount": 3,
+          "questionCount": 4,
           "file": "curriculum/lessons/presencial/presencial-royals-m2-w01.json",
           "reviewStatus": "draft_pending_review",
           "targetStructure": "I'm wearing... · What are you wearing?",
@@ -346,19 +348,20 @@
             "I'm wearing...",
             "What are you wearing?"
           ],
-          "communicativeObjectiveEs": "Escuchar descripciones detalladas para identificar personajes en Outfit Detective y comunicar conjuntos completos con I'm wearing y What are you wearing?",
-          "validationNoteEs": "Semana 1 pendiente de validación final contra hojas presenciales oficiales.",
-          "cardVisualType": "outfit_detective",
+          "communicativeObjectiveEs": "Comprender descripciones de conjuntos preadolescentes para identificar personajes en el Outfit Challenge y expresar outfits completos con I'm wearing... y What are you wearing?",
+          "validationNoteEs": "Semana 1 Royals pendiente de validación final contra hojas presenciales oficiales (PDF).",
+          "cardVisualType": "roy_outfit_lineup",
           "vocabulary": [
-            "jacket",
+            "black hoodie",
+            "blue jeans",
+            "white t-shirt",
+            "sneakers",
+            "red jacket",
             "pants",
             "shoes",
-            "t-shirt",
-            "hat",
-            "hoodie",
-            "sneakers"
+            "hat"
           ],
-          "canDoEs": "Escuchar descripciones detalladas para identificar personajes en Outfit Detective y comunicar conjuntos completos con I'm wearing y What are you wearing?"
+          "canDoEs": "Comprender descripciones de conjuntos preadolescentes para identificar personajes en el Outfit Challenge y expresar outfits completos con I'm wearing... y What are you wearing?"
         },
         {
           "id": "presencial-royals-m2-w02",
@@ -376,8 +379,8 @@
             "I wash the dishes.",
             "I take out the trash."
           ],
-          "communicativeObjectiveEs": "Comunicar responsabilidades cotidianas usando frases claras con make my bed, clean my room, wash the dishes y take out the trash.",
-          "validationNoteEs": "Estructuras como I usually / I have to quedan fuera hasta comprobar que se enseñaron en esta semana.",
+          "communicativeObjectiveEs": "Comprender y comunicar responsabilidades cotidianas en casa usando los 4 chunks base: I make my bed, I clean my room, I wash the dishes y I take out the trash.",
+          "validationNoteEs": "Semana 2 Royals pendiente de validación final contra hojas presenciales oficiales (PDF). Sin estructuras I usually / I have to obligatorias.",
           "cardVisualType": "chore_clean_room",
           "vocabulary": [
             "make my bed",
@@ -385,7 +388,7 @@
             "wash the dishes",
             "take out the trash"
           ],
-          "canDoEs": "Comunicar responsabilidades cotidianas usando frases claras con make my bed, clean my room, wash the dishes y take out the trash."
+          "canDoEs": "Comprender y comunicar responsabilidades cotidianas en casa usando los 4 chunks base: I make my bed, I clean my room, I wash the dishes y I take out the trash."
         },
         {
           "id": "presencial-royals-m2-w03",
@@ -405,17 +408,20 @@
             "Let's watch a movie!",
             "That sounds great!"
           ],
-          "communicativeObjectiveEs": "Consultar disponibilidad en calendarios ficticios con Are you free on Saturday?, negociar otro día con How about Sunday?, y acordar un plan con Let's watch a movie! y That sounds great!",
-          "validationNoteEs": "Chunks confirmados con material presencial (sin sustituir por going to). Pendiente de aprobación docente.",
-          "cardVisualType": "calendar_sat_busy_sun_free",
+          "communicativeObjectiveEs": "Comparar dos calendarios de fin de semana para encontrar un día libre común, preguntar disponibilidad con Are you free on Saturday?, negociar con How about Sunday?, y acordar un plan con Let's watch a movie! y That sounds great!",
+          "validationNoteEs": "Semana 3 Royals basada en materiales presenciales confirmados (Find a Free Day, sin sustituir por going to). Pendiente de aprobación docente.",
+          "cardVisualType": "calendar_dual_compare",
           "vocabulary": [
             "free",
             "busy",
+            "Friday",
             "Saturday",
             "Sunday",
-            "watch a movie"
+            "watch a movie",
+            "play video games",
+            "eat pizza"
           ],
-          "canDoEs": "Consultar disponibilidad en calendarios ficticios con Are you free on Saturday?, negociar otro día con How about Sunday?, y acordar un plan con Let's watch a movie! y That sounds great!"
+          "canDoEs": "Comparar dos calendarios de fin de semana para encontrar un día libre común, preguntar disponibilidad con Are you free on Saturday?, negociar con How about Sunday?, y acordar un plan con Let's watch a movie! y That sounds great!"
         },
         {
           "id": "presencial-royals-m2-w04",
@@ -433,18 +439,19 @@
             "What do you want?",
             "What do you want to do?"
           ],
-          "communicativeObjectiveEs": "Comprender deseos navideños, contrastar I want a... vs. I want to..., reciclar I like, I can y I can't, y formular What do you want? / What do you want to do?",
-          "validationNoteEs": "Semana 4 sin comparativos ni Would you rather hasta validación curricular oficial.",
-          "cardVisualType": "christmas_wishlist",
+          "communicativeObjectiveEs": "Contrastar deseos de objetos (I want a...) y actividades (I want to...), reciclar I like, I can y I can't, y formular preguntas con What do you want? y What do you want to do?",
+          "validationNoteEs": "Semana 4 Royals pendiente de validación final contra hojas presenciales oficiales (PDF). Sin comparativos ni Would you rather.",
+          "cardVisualType": "gift_guitar",
           "vocabulary": [
+            "guitar",
             "book",
-            "movie",
-            "cookies",
-            "hot chocolate",
-            "video games",
-            "music"
+            "play video games",
+            "watch a Christmas movie",
+            "make cookies",
+            "listen to music",
+            "drink hot chocolate"
           ],
-          "canDoEs": "Comprender deseos navideños, contrastar I want a... vs. I want to..., reciclar I like, I can y I can't, y formular What do you want? / What do you want to do?"
+          "canDoEs": "Contrastar deseos de objetos (I want a...) y actividades (I want to...), reciclar I like, I can y I can't, y formular preguntas con What do you want? y What do you want to do?"
         },
         {
           "id": "presencial-royals-m2-w05",
@@ -462,8 +469,8 @@
             "Sure!",
             "Sorry, I can't."
           ],
-          "communicativeObjectiveEs": "Comprender conversaciones y mensajes de un grupo de chat entre amigos, formular invitaciones con Would you like to...?, aceptar o rechazar cortésmente y negociar día + actividad incluso cuando Benny está ocupado.",
-          "validationNoteEs": "Tema confirmado mediante hojas presenciales. Conversación contextual de varios turnos. Pendiente de aprobación docente.",
+          "communicativeObjectiveEs": "Comprender conversaciones del Christmas Group Chat (Emma, Leo, Sofia y Mateo), invitar con Would you like to...?, aceptar o rechazar cortésmente sin penalizar respuestas negativas, sostener una conversación coherente de varios turnos y crear My Christmas Invitation.",
+          "validationNoteEs": "Semana 5 Royals basada en materiales presenciales confirmados (Christmas Group Chat con Emma, Leo, Sofia y Mateo + The Christmas Friendship Mission). Pendiente de aprobación docente.",
           "cardVisualType": "chat_friends_plans",
           "vocabulary": [
             "watch a movie",
@@ -474,7 +481,7 @@
             "eat pizza",
             "drink hot chocolate"
           ],
-          "canDoEs": "Comprender conversaciones y mensajes de un grupo de chat entre amigos, formular invitaciones con Would you like to...?, aceptar o rechazar cortésmente y negociar día + actividad incluso cuando Benny está ocupado."
+          "canDoEs": "Comprender conversaciones del Christmas Group Chat (Emma, Leo, Sofia y Mateo), invitar con Would you like to...?, aceptar o rechazar cortésmente sin penalizar respuestas negativas, sostener una conversación coherente de varios turnos y crear My Christmas Invitation."
         }
       ]
     }

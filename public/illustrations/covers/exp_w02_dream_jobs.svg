@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+    <defs><linearGradient id="bg2" x1="0" y1="0" x2="640" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#1E3A8A"/><stop offset="1" stop-color="#663399"/></linearGradient></defs>
+    <rect width="640" height="280" fill="url(#bg2)"/>
+    <!-- Dream cloud backdrop -->
+    <circle cx="140" cy="140" r="88" fill="#FFFFFF" fill-opacity="0.1"/>
+    <circle cx="320" cy="120" r="108" fill="#FFD600" fill-opacity="0.14"/>
+    <circle cx="500" cy="140" r="88" fill="#FFFFFF" fill-opacity="0.1"/>
+    <!-- Doctor left -->
+    <circle cx="130" cy="108" r="24" fill="#FFE0A3" stroke="#2A1442" stroke-width="3.5"/>
+    <path d="M106 102 C108 78 152 78 154 102 Z" fill="#4B2273"/>
+    <path d="M92 238 V152 C92 138 106 134 130 134 C154 134 168 138 168 152 V238 Z" fill="#FFFFFF" stroke="#2A1442" stroke-width="4"/>
+    <rect x="122" y="168" width="16" height="40" rx="3" fill="#EF4444"/><rect x="110" y="180" width="40" height="16" rx="3" fill="#EF4444"/>
+    <!-- Pilot center -->
+    <circle cx="320" cy="96" r="28" fill="#F1C27D" stroke="#2A1442" stroke-width="4"/>
+    <path d="M288 80 C292 52 348 52 352 80 Z" fill="#1E3A8A" stroke="#2A1442" stroke-width="3.5"/>
+    <rect x="284" y="78" width="72" height="10" rx="5" fill="#0F172A"/>
+    <line x1="306" y1="68" x2="334" y2="68" stroke="#FFD600" stroke-width="5" stroke-linecap="round"/>
+    <path d="M276 238 V146 C276 132 294 128 320 128 C346 128 364 132 364 146 V238 Z" fill="#1E3A8A" stroke="#2A1442" stroke-width="4"/>
+    <line x1="320" y1="130" x2="320" y2="188" stroke="#FFD600" stroke-width="7" stroke-linecap="round"/>
+    <!-- Chef right -->
+    <path d="M482 78 V70 C468 68 468 48 484 44 C494 30 526 30 536 44 C552 48 552 68 538 70 V78 Z" fill="#FFFFFF" stroke="#2A1442" stroke-width="3.5"/>
+    <rect x="480" y="76" width="60" height="14" rx="4" fill="#FFD600" stroke="#2A1442" stroke-width="3"/>
+    <circle cx="510" cy="112" r="24" fill="#FFE0A3" stroke="#2A1442" stroke-width="3.5"/>
+    <path d="M472 238 V154 C472 140 488 136 510 136 C532 136 548 140 548 154 V238 Z" fill="#FFFFFF" stroke="#2A1442" stroke-width="4"/>
+    <circle cx="502" cy="168" r="4" fill="#663399"/><circle cx="518" cy="168" r="4" fill="#663399"/>
+    <polygon points="222,56 226,66 237,68 229,75 231,86 222,80 213,86 215,75 207,68 218,66" fill="#FFD600"/>
+    <polygon points="418,52 422,62 433,64 425,71 427,82 418,76 409,82 411,71 403,64 414,62" fill="#FFD600"/>
+  </svg>

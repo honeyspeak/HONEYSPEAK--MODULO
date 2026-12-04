@@ -5,7 +5,7 @@
   "title": "Semana 5: Christmas with Friends",
   "subtitle": "The Christmas Friendship Mission · Módulo 2 Presencial (My Environment)",
   "reviewStatus": "draft_pending_review",
-  "communicativeObjectiveEs": "Comprender conversaciones y mensajes de un grupo de chat entre amigos, formular invitaciones con Would you like to...?, aceptar o rechazar cortésmente y negociar día + actividad incluso cuando Benny está ocupado.",
+  "communicativeObjectiveEs": "Comprender conversaciones del Christmas Group Chat (Emma, Leo, Sofia y Mateo), invitar con Would you like to...?, aceptar o rechazar cortésmente sin penalizar respuestas negativas, sostener una conversación coherente de varios turnos y crear My Christmas Invitation.",
   "mainChunks": [
     "Would you like to...?",
     "Yes, I'd love to!",
@@ -19,29 +19,47 @@
     "I can / I can't",
     "Let's..."
   ],
-  "presencialSequenceHintEs": "Refuerzo Semana 5 presencial Royals: 7 actividades navideñas entre amigos + grupo de chat ficticio + negociación con escenario donde Benny está ocupado. Enfoque navideño escolar y familiar.",
+  "vocabulary": [
+    "watch a movie",
+    "make Christmas cookies",
+    "decorate the tree",
+    "play video games",
+    "listen to music",
+    "eat pizza",
+    "drink hot chocolate"
+  ],
+  "pedagogicalFlow": [
+    "Listen & Match: 7 invitaciones navideñas con voces de Emma, Leo, Sofia y Mateo",
+    "Activity 1 — Christmas Group Chat: Lee y comprende el chat de Emma, Leo, Sofia y Mateo",
+    "Activity 2 — Polite Invitations: Completa invitaciones y respuestas corteses",
+    "Activities 3 & 4 — Accept/Decline + The Christmas Friendship Mission: Diálogo coherente manteniendo el día acordado",
+    "Activity 5 — My Christmas Invitation: Elige día + actividad y envía tu invitación oral a Benny"
+  ],
+  "validationNoteEs": "Semana 5 Royals basada en materiales presenciales confirmados (Christmas Group Chat con Emma, Leo, Sofia y Mateo + The Christmas Friendship Mission). Pendiente de aprobación docente.",
+  "cardVisualType": "chat_friends_plans",
+  "presencialSequenceHintEs": "Secuencia presencial Royals (10–13 años): Semana 5 confirmada con chat grupal real, calendario interactivo y creador final de invitación.",
   "estimatedMinutes": 13,
   "welcomeAudioId": "proy_m5_welcome",
-  "welcomeText": "Welcome to The Christmas Friendship Mission! Read the group chat, send invitations, and plan an awesome hangout!",
+  "welcomeText": "Welcome to The Christmas Friendship Mission! Check the Christmas Group Chat with Emma, Leo, Sofia, and Mateo, and plan an awesome hangout!",
   "completionAudioId": "proy_m5_complete",
-  "completionText": "Mission accomplished! See you at the Christmas hangout!",
+  "completionText": "Mission accomplished! Your Christmas hangout plan is ready — see you there!",
   "retryAudioId": "proy_m5_retry",
-  "retryText": "Good try! Use Would you like to...?, Yes, I'd love to!, Sure!, or Sorry, I can't.",
+  "retryText": "Nice try! Use Would you like to...?, Yes, I'd love to!, Sure!, or Sorry, I can't.",
   "listenMatch": {
-    "title": "Activity 1: Friend Invitations",
-    "subtitleEs": "Escucha las conversaciones entre amigos e identifica cada actividad navideña.",
+    "title": "Friend Invitations: Listen & Match",
+    "subtitleEs": "Escucha las invitaciones de Emma, Leo, Sofia y Mateo e identifica cada actividad navideña.",
     "promptAudioId": "proy_m5_lm_prompt",
-    "promptText": "Listen to the friends' invitations and tap the matching activity!",
+    "promptText": "Listen to Emma, Leo, Sofia, and Mateo's invitations and tap the matching activity!",
     "retryAudioId": "proy_m5_lm_retry",
-    "retryText": "Listen again to the activity they invite you to!",
+    "retryText": "Listen closely to the activity they invite you to! Try again!",
     "doneAudioId": "proy_m5_lm_done",
-    "doneText": "Awesome! You understood every friend invitation!",
+    "doneText": "Awesome! You understood all seven Christmas hangout invitations!",
     "items": [
       {
         "id": "proy_m5_lm_1",
         "label": "Watch a movie",
-        "spokenSentence": "Would you like to watch a movie on Saturday night?",
-        "audioId": "proy_m5_lm_1",
+        "spokenSentence": "Hey! Would you like to watch a movie on Sunday?",
+        "audioId": "proy_m5_emma_movie",
         "successAudioId": "proy_m5_lm_1_ok",
         "successText": "Yes, I'd love to watch a movie!",
         "visualType": "xmas_movie"
@@ -50,16 +68,16 @@
         "id": "proy_m5_lm_2",
         "label": "Make Christmas cookies",
         "spokenSentence": "Would you like to make Christmas cookies at my house?",
-        "audioId": "proy_m5_lm_2",
+        "audioId": "proy_m5_sofia_cookies",
         "successAudioId": "proy_m5_lm_2_ok",
-        "successText": "Sure! Let's make Christmas cookies!",
+        "successText": "Sure! Make Christmas cookies!",
         "visualType": "xmas_cookies"
       },
       {
         "id": "proy_m5_lm_3",
         "label": "Decorate the tree",
-        "spokenSentence": "Would you like to decorate the tree and listen to music?",
-        "audioId": "proy_m5_lm_3",
+        "spokenSentence": "Would you like to decorate the tree together?",
+        "audioId": "proy_m5_emma_tree",
         "successAudioId": "proy_m5_lm_3_ok",
         "successText": "Yes, I'd love to decorate the tree!",
         "visualType": "xmas_tree"
@@ -67,17 +85,17 @@
       {
         "id": "proy_m5_lm_4",
         "label": "Drink hot chocolate",
-        "spokenSentence": "Would you like to drink hot chocolate after we play video games?",
-        "audioId": "proy_m5_lm_4",
+        "spokenSentence": "Would you like to drink hot chocolate after the movie?",
+        "audioId": "proy_m5_leo_cocoa",
         "successAudioId": "proy_m5_lm_4_ok",
-        "successText": "Sure! Hot chocolate and video games!",
+        "successText": "Sure! Drink hot chocolate!",
         "visualType": "xmas_hot_chocolate"
       },
       {
         "id": "proy_m5_lm_5",
         "label": "Eat pizza",
         "spokenSentence": "Would you like to eat pizza with our friends?",
-        "audioId": "proy_m5_lm_5",
+        "audioId": "proy_m5_leo_pizza",
         "successAudioId": "proy_m5_lm_5_ok",
         "successText": "Yes, I'd love to eat pizza!",
         "visualType": "royals_pizza"
@@ -85,17 +103,17 @@
       {
         "id": "proy_m5_lm_6",
         "label": "Play video games",
-        "spokenSentence": "Would you like to play video games on Sunday?",
-        "audioId": "proy_m5_lm_6",
+        "spokenSentence": "Would you like to play video games this weekend?",
+        "audioId": "proy_m5_mateo_games",
         "successAudioId": "proy_m5_lm_6_ok",
-        "successText": "Sure! Let's play video games!",
+        "successText": "Sure! Play video games!",
         "visualType": "royals_games"
       },
       {
         "id": "proy_m5_lm_7",
         "label": "Listen to music",
-        "spokenSentence": "Would you like to listen to music together?",
-        "audioId": "proy_m5_lm_7",
+        "spokenSentence": "Would you like to listen to music while we hang out?",
+        "audioId": "proy_m5_sofia_music",
         "successAudioId": "proy_m5_lm_7_ok",
         "successText": "Yes, I'd love to listen to music!",
         "visualType": "royals_music"
@@ -103,38 +121,98 @@
     ]
   },
   "helpBennyGame": {
-    "title": "Activity 2: Group Chat Decoder",
-    "subtitleEs": "Lee los mensajes ficticios del grupo de chat y elige la mejor decisión para acordar el plan.",
+    "title": "Activity 1: Christmas Group Chat",
+    "subtitleEs": "Lee el chat de Emma, Leo, Sofia y Mateo y responde cada pregunta de comprensión.",
     "theme": "general",
     "promptAudioId": "proy_m5_hb_prompt",
-    "promptText": "Check the Holiday Squad group chat and pick the smartest reply!",
+    "promptText": "Read the Christmas Group Chat with Emma, Leo, Sofia, and Mateo, and answer each question!",
     "doneAudioId": "proy_m5_hb_done",
-    "doneText": "Group chat mastered! Everyone agreed on the plan!",
+    "doneText": "Group chat mastered! You understood every message!",
     "rounds": [
       {
         "id": "proy_m5_hb_r1",
         "sceneVisualType": "chat_friends_plans",
-        "sceneBadgeEs": "Holiday Squad Chat",
-        "bennyPromptText": "In the group chat, Mia says: Saturday I'm busy! How about Sunday? Leo says: Sure! Would you like to watch a movie? When is the hangout?",
+        "sceneBadgeEs": "Christmas Group Chat · P1",
+        "bennyPromptText": "Read the group chat! Who invites everyone to watch a movie and eat pizza?",
         "bennyPromptAudioId": "proy_m5_hb_r1_p",
-        "helperTipEs": "Mia está ocupada el sábado y propuso domingo: elige Sunday!",
+        "helperTipEs": "Mira el primer mensaje del chat: ¿quién envía la invitación?",
         "chatMessages": [
           {
-            "id": "r1_m1",
-            "sender": "mia",
-            "text": "Hey team! Saturday I'm busy with family. How about Sunday?",
+            "id": "gc_m1",
+            "sender": "emma",
+            "text": "Hey everyone! Would you like to watch a movie and eat pizza on Saturday?",
             "time": "4:10 PM"
           },
           {
-            "id": "r1_m2",
+            "id": "gc_m2",
             "sender": "leo",
-            "text": "Sure! Sunday works for me. Would you like to watch a movie?",
+            "text": "Sorry, I can't on Saturday. I'm busy! How about Sunday? I'm free on Sunday!",
             "time": "4:11 PM"
           },
           {
-            "id": "r1_m3",
-            "sender": "benny",
-            "text": "I'm free on Sunday too! When should we meet?",
+            "id": "gc_m3",
+            "sender": "sofia",
+            "text": "Yes, I'd love to! Sunday works for me!",
+            "time": "4:12 PM"
+          },
+          {
+            "id": "gc_m4",
+            "sender": "mateo",
+            "text": "Sorry, I can't this weekend. I'm busy with family!",
+            "time": "4:13 PM"
+          }
+        ],
+        "choices": [
+          {
+            "id": "proy_m5_hb_r1_c1",
+            "label": "Emma",
+            "visualType": "xmas_movie",
+            "isCorrect": true,
+            "spokenOnTap": "Emma invites everyone!",
+            "audioId": "proy_m5_hb_r1_c1"
+          },
+          {
+            "id": "proy_m5_hb_r1_c2",
+            "label": "Mateo",
+            "visualType": "royals_games",
+            "isCorrect": false
+          },
+          {
+            "id": "proy_m5_hb_r1_c3",
+            "label": "Leo",
+            "visualType": "royals_pizza",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Right! Emma sends the invitation!",
+        "successAudioId": "proy_m5_hb_r1_ok",
+        "retryText": "Check the first message in the chat! Who starts the invitation?",
+        "retryAudioId": "proy_m5_hb_r1_no"
+      },
+      {
+        "id": "proy_m5_hb_r2",
+        "sceneVisualType": "chat_friends_plans",
+        "sceneBadgeEs": "Christmas Group Chat · P2",
+        "bennyPromptText": "Look at the chat again! Who is busy on Saturday and proposes Sunday?",
+        "bennyPromptAudioId": "proy_m5_hb_r2_p",
+        "helperTipEs": "Busca quién dice: 'Sorry, I can't on Saturday. How about Sunday?'",
+        "chatMessages": [
+          {
+            "id": "gc2_m1",
+            "sender": "emma",
+            "text": "Hey everyone! Would you like to watch a movie and eat pizza on Saturday?",
+            "time": "4:10 PM"
+          },
+          {
+            "id": "gc2_m2",
+            "sender": "leo",
+            "text": "Sorry, I can't on Saturday. I'm busy! How about Sunday? I'm free on Sunday!",
+            "time": "4:11 PM"
+          },
+          {
+            "id": "gc2_m3",
+            "sender": "sofia",
+            "text": "Yes, I'd love to! Sunday works for me!",
             "time": "4:12 PM"
           }
         ],
@@ -143,139 +221,144 @@
           "sat": "busy",
           "sun": "free",
           "highlightDay": "sun",
-          "planLabel": "Check Availability"
+          "planLabel": "Sunday Works!"
         },
         "choices": [
           {
-            "id": "proy_m5_hb_r1_c1",
-            "label": "Sunday (Sat is busy)",
+            "id": "proy_m5_hb_r2_c1",
+            "label": "Leo",
             "visualType": "calendar_sat_busy_sun_free",
             "isCorrect": true,
-            "spokenOnTap": "Sunday! How about Sunday?",
-            "audioId": "proy_m5_hb_r1_c1"
-          },
-          {
-            "id": "proy_m5_hb_r1_c2",
-            "label": "Saturday",
-            "visualType": "calendar_sat_free",
-            "isCorrect": false
-          }
-        ],
-        "successText": "Right! Everyone is free on Sunday!",
-        "successAudioId": "proy_m5_hb_r1_ok",
-        "retryText": "Re-read Mia's message: Saturday is busy, Sunday works!",
-        "retryAudioId": "proy_m5_hb_r1_no"
-      },
-      {
-        "id": "proy_m5_hb_r2",
-        "sceneVisualType": "chat_friends_plans",
-        "sceneBadgeEs": "Aceptar invitación",
-        "bennyPromptText": "Leo texts: Would you like to watch a movie and eat pizza on Sunday? Pick a polite positive reply!",
-        "bennyPromptAudioId": "proy_m5_hb_r2_p",
-        "helperTipEs": "Acepta con Yes, I'd love to!",
-        "chatMessages": [
-          {
-            "id": "r2_m1",
-            "sender": "leo",
-            "text": "Would you like to watch a movie and eat pizza on Sunday?",
-            "time": "4:15 PM"
-          },
-          {
-            "id": "r2_m2",
-            "sender": "mia",
-            "text": "Count me in! What about you?",
-            "time": "4:16 PM"
-          }
-        ],
-        "choices": [
-          {
-            "id": "proy_m5_hb_r2_c1",
-            "label": "Yes, I'd love to!",
-            "visualType": "royals_pizza",
-            "isCorrect": true,
-            "spokenOnTap": "Yes, I'd love to!",
+            "spokenOnTap": "Leo proposes Sunday!",
             "audioId": "proy_m5_hb_r2_c1"
           },
           {
             "id": "proy_m5_hb_r2_c2",
-            "label": "Sorry, I can't.",
-            "visualType": "calendar_sat_busy_sun_free",
+            "label": "Emma",
+            "visualType": "xmas_movie",
+            "isCorrect": false
+          },
+          {
+            "id": "proy_m5_hb_r2_c3",
+            "label": "Mateo",
+            "visualType": "royals_music",
             "isCorrect": false
           }
         ],
-        "successText": "Yes, I'd love to! Movie and pizza on Sunday!",
+        "successText": "Spot on! Leo is free on Sunday and proposes Sunday!",
         "successAudioId": "proy_m5_hb_r2_ok",
-        "retryText": "You want to go! Choose the positive reply: Yes, I'd love to!",
+        "retryText": "Read Leo's message carefully — he says How about Sunday?",
         "retryAudioId": "proy_m5_hb_r2_no"
       },
       {
         "id": "proy_m5_hb_r3",
-        "sceneVisualType": "calendar_sat_busy_sun_free",
-        "sceneBadgeEs": "Rechazar cortésmente",
-        "bennyPromptText": "Benny texts: Would you like to play video games on Saturday morning? Your Saturday is BUSY! What do you reply?",
+        "sceneVisualType": "chat_friends_plans",
+        "sceneBadgeEs": "Christmas Group Chat · P3",
+        "bennyPromptText": "Check Mateo's message! Can Mateo go this weekend?",
         "bennyPromptAudioId": "proy_m5_hb_r3_p",
-        "helperTipEs": "Rechaza con educación y propón otro día: Sorry, I can't. How about Sunday?",
+        "helperTipEs": "Mateo dijo 'Sorry, I can't this weekend.' Elige: No, he can't.",
         "chatMessages": [
           {
-            "id": "r3_m1",
-            "sender": "benny",
-            "text": "Hey! Would you like to play video games on Saturday morning?",
-            "time": "4:20 PM"
+            "id": "gc3_m1",
+            "sender": "sofia",
+            "text": "Yes, I'd love to! Sunday works for me!",
+            "time": "4:12 PM"
+          },
+          {
+            "id": "gc3_m2",
+            "sender": "mateo",
+            "text": "Sorry, I can't this weekend. I'm busy with family!",
+            "time": "4:13 PM"
           }
         ],
-        "calendarState": {
-          "fri": "busy",
-          "sat": "busy",
-          "sun": "free",
-          "highlightDay": "sat",
-          "planLabel": "Sat Busy · Sun Free"
-        },
         "choices": [
           {
             "id": "proy_m5_hb_r3_c1",
-            "label": "Sorry, I can't. How about Sunday?",
-            "visualType": "royals_games",
+            "label": "No, he can't.",
+            "visualType": "calendar_sat_busy_sun_free",
             "isCorrect": true,
-            "spokenOnTap": "Sorry, I can't. How about Sunday?",
+            "spokenOnTap": "No, he can't.",
             "audioId": "proy_m5_hb_r3_c1"
           },
           {
             "id": "proy_m5_hb_r3_c2",
-            "label": "Yes, I'm free on Saturday!",
+            "label": "Yes, he can!",
             "visualType": "calendar_sat_free",
             "isCorrect": false
           }
         ],
-        "successText": "Polite and clear! Sorry, I can't. How about Sunday?",
+        "successText": "Correct! No, he can't — Mateo is busy with family.",
         "successAudioId": "proy_m5_hb_r3_ok",
-        "retryText": "Remember your Saturday is busy! Reply politely with Sorry, I can't.",
+        "retryText": "Re-read Mateo's message: he says Sorry, I can't!",
         "retryAudioId": "proy_m5_hb_r3_no"
+      },
+      {
+        "id": "proy_m5_hb_r4",
+        "sceneVisualType": "chat_friends_plans",
+        "sceneBadgeEs": "Christmas Group Chat · P4",
+        "bennyPromptText": "Finally, who replies 'Yes, I'd love to!' and confirms Sunday?",
+        "bennyPromptAudioId": "proy_m5_hb_r4_p",
+        "helperTipEs": "Mira quién responde con entusiasmo 'Yes, I'd love to!'",
+        "chatMessages": [
+          {
+            "id": "gc4_m1",
+            "sender": "leo",
+            "text": "How about Sunday? I'm free on Sunday!",
+            "time": "4:11 PM"
+          },
+          {
+            "id": "gc4_m2",
+            "sender": "sofia",
+            "text": "Yes, I'd love to! Sunday works for me!",
+            "time": "4:12 PM"
+          },
+          {
+            "id": "gc4_m3",
+            "sender": "emma",
+            "text": "Great! See you on Sunday!",
+            "time": "4:14 PM"
+          }
+        ],
+        "choices": [
+          {
+            "id": "proy_m5_hb_r4_c1",
+            "label": "Sofia",
+            "visualType": "royals_pizza",
+            "isCorrect": true,
+            "spokenOnTap": "Sofia says Yes, I'd love to!",
+            "audioId": "proy_m5_hb_r4_c1"
+          },
+          {
+            "id": "proy_m5_hb_r4_c2",
+            "label": "Mateo",
+            "visualType": "calendar_sat_busy_sun_free",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Awesome! Sofia says Yes, I'd love to! And they agree on Sunday!",
+        "successAudioId": "proy_m5_hb_r4_ok",
+        "retryText": "Check who wrote 'Yes, I'd love to!' — it's Sofia!",
+        "retryAudioId": "proy_m5_hb_r4_no"
       }
     ]
   },
   "fillBlankGame": {
-    "title": "Activity 3: Polite Invitations",
-    "subtitleEs": "Construye invitaciones y respuestas naturales para el chat.",
+    "title": "Activity 2: Polite Invitations & Replies",
+    "subtitleEs": "Construye invitaciones y respuestas naturales para el chat de amigos.",
     "promptAudioId": "proy_m5_fb_prompt",
-    "promptText": "Complete the polite invitations and replies!",
+    "promptText": "Complete each polite invitation and reply!",
     "doneAudioId": "proy_m5_fb_done",
-    "doneText": "Awesome! Now let's have the full conversation with Benny!",
+    "doneText": "Great! Now you're ready for The Christmas Friendship Mission!",
     "items": [
       {
         "id": "proy_m5_fb_1",
-        "questionEn": "Make a polite invitation:",
-        "questionEs": "Formula una invitación:",
+        "questionEn": "Send a polite invitation:",
+        "questionEs": "Envía una invitación:",
         "questionAudioId": "proy_m5_fb_1_q",
         "sentenceBefore": "Would you",
         "sentenceAfter": "to watch a movie?",
-        "acceptedAnswers": [
-          "like"
-        ],
-        "wordBank": [
-          "like",
-          "free",
-          "busy"
-        ],
+        "acceptedAnswers": ["like"],
+        "wordBank": ["like", "free", "busy"],
         "exampleAnswer": "like",
         "fullSentenceAudioId": "proy_m5_fb_1_full",
         "visualType": "xmas_movie",
@@ -283,19 +366,13 @@
       },
       {
         "id": "proy_m5_fb_2",
-        "questionEn": "Accept enthusiastically:",
+        "questionEn": "Accept with enthusiasm:",
         "questionEs": "Acepta con entusiasmo:",
         "questionAudioId": "proy_m5_fb_2_q",
         "sentenceBefore": "Yes, I'd",
         "sentenceAfter": "to!",
-        "acceptedAnswers": [
-          "love"
-        ],
-        "wordBank": [
-          "love",
-          "sorry",
-          "busy"
-        ],
+        "acceptedAnswers": ["love"],
+        "wordBank": ["love", "sorry", "busy"],
         "exampleAnswer": "love",
         "fullSentenceAudioId": "proy_m5_fb_2_full",
         "visualType": "xmas_cookies",
@@ -308,15 +385,8 @@
         "questionAudioId": "proy_m5_fb_3_q",
         "sentenceBefore": "Sorry, I",
         "sentenceAfter": ".",
-        "acceptedAnswers": [
-          "can't",
-          "cant"
-        ],
-        "wordBank": [
-          "can't",
-          "love",
-          "free"
-        ],
+        "acceptedAnswers": ["can't", "cant"],
+        "wordBank": ["can't", "love", "free"],
         "exampleAnswer": "can't",
         "fullSentenceAudioId": "proy_m5_fb_3_full",
         "visualType": "calendar_sat_busy_sun_free",
@@ -324,27 +394,17 @@
       },
       {
         "id": "proy_m5_fb_4",
-        "questionEn": "Invite a friend to an activity:",
+        "questionEn": "Invite to a hangout activity:",
         "questionEs": "Invita a tu actividad favorita:",
         "questionAudioId": "proy_m5_fb_4_q",
         "sentenceBefore": "Would you like to",
         "sentenceAfter": "?",
-        "acceptedAnswers": [
-          "eat pizza",
-          "play video games",
-          "listen to music",
-          "drink hot chocolate"
-        ],
-        "wordBank": [
-          "eat pizza",
-          "play video games",
-          "listen to music",
-          "drink hot chocolate"
-        ],
+        "acceptedAnswers": ["eat pizza", "play video games", "listen to music", "drink hot chocolate"],
+        "wordBank": ["eat pizza", "play video games", "listen to music", "drink hot chocolate"],
         "allowAnyWord": true,
         "exampleAnswer": "eat pizza",
         "fullSentenceAudioId": "proy_m5_fb_4_full",
-        "visualType": "chat_friends_plans",
+        "visualType": "royals_pizza",
         "visualLabel": "Your Invitation"
       }
     ]
@@ -353,42 +413,24 @@
     {
       "id": "proy_m5_q1",
       "order": 1,
-      "visualType": "calendar_sat_busy_sun_free",
-      "promptText": "Start the conversation! Ask Benny if he is free on Saturday.",
+      "visualType": "chat_friends_plans",
+      "promptText": "Quick chat check! Can Mateo go to the Christmas hangout this weekend?",
       "promptAudioId": "proy_m5_q1_prompt",
-      "exampleText": "Are you free on Saturday?",
+      "exampleText": "No, he can't.",
       "exampleAudioId": "proy_m5_q1_example",
-      "parentTipEs": "Paso 1 del diálogo: pregunta Are you free on Saturday?",
+      "parentTipEs": "Respuestas breves correctas son válidas: 'No, he can't.' o 'No.'",
       "quickChoices": [
-        {
-          "label": "Are you free on Saturday?",
-          "spokenValue": "Are you free on Saturday?",
-          "icon": "📅"
-        },
-        {
-          "label": "Are you free this weekend?",
-          "spokenValue": "Are you free this weekend?",
-          "icon": "🗓️"
-        }
+        { "label": "No, he can't.", "spokenValue": "No, he can't.", "icon": "📅" },
+        { "label": "No, Mateo is busy.", "spokenValue": "No, Mateo is busy.", "icon": "💬" }
       ],
       "rules": [
         {
-          "id": "proy_m5_q1_r",
-          "keywords": [
-            "are",
-            "you",
-            "free",
-            "saturday",
-            "weekend"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bare\\s+you\\s+free\\s+(on\\s+saturday|this\\s+weekend)\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bfree\\s+on\\s+saturday\\b",
-            "\\bare\\s+you\\s+free\\b"
-          ],
-          "feedbackText": "Sorry, I'm busy on Saturday! Let's find another day!",
+          "id": "proy_m5_q1_no",
+          "keywords": ["no", "cannot", "cant", "busy"],
+          "autonomousChunkPatterns": ["\\bno\\s+(he|mateo)\\s+(cannot|cant)\\b", "\\bno\\s+(he|mateo)\\s+is\\s+busy\\b"],
+          "guidedChunkPatterns": ["\\bhe\\s+(cannot|cant)\\b", "\\bno\\b"],
+          "rejectPatterns": ["\\byes\\b"],
+          "feedbackText": "Correct! No, he can't — Mateo is busy with family!",
           "feedbackAudioId": "proy_m5_q1_fb"
         }
       ]
@@ -396,101 +438,58 @@
     {
       "id": "proy_m5_q2",
       "order": 2,
-      "visualType": "calendar_sat_busy_sun_free",
-      "promptText": "Benny is busy on Saturday! Propose Sunday instead.",
+      "visualType": "royals_pizza",
+      "promptText": "Activity 3 — Accept or Decline! Emma asks: Would you like to eat pizza and watch a movie? Answer honestly!",
       "promptAudioId": "proy_m5_q2_prompt",
-      "exampleText": "How about Sunday?",
+      "exampleText": "Yes, I'd love to! / Sure! / Sorry, I can't.",
       "exampleAudioId": "proy_m5_q2_example",
-      "parentTipEs": "Paso 2 del diálogo (escenario ocupado): propón otro día con How about Sunday?",
+      "parentTipEs": "Cualquier respuesta cortés es 100% válida (aceptar o rechazar con educación).",
       "quickChoices": [
-        {
-          "label": "How about Sunday?",
-          "spokenValue": "How about Sunday?",
-          "icon": "📆"
-        },
-        {
-          "label": "Are you free on Sunday?",
-          "spokenValue": "Are you free on Sunday?",
-          "icon": "✅"
-        }
+        { "label": "Yes, I'd love to!", "spokenValue": "Yes, I'd love to!", "icon": "🍕" },
+        { "label": "Sure!", "spokenValue": "Sure!", "icon": "👍" },
+        { "label": "Sorry, I can't.", "spokenValue": "Sorry, I can't.", "icon": "📅" }
       ],
       "rules": [
         {
-          "id": "proy_m5_q2_r",
-          "keywords": [
-            "how",
-            "about",
-            "sunday",
-            "free",
-            "friday"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bhow\\s+about\\s+sunday\\b",
-            "\\bare\\s+you\\s+free\\s+on\\s+sunday\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bhow\\s+about\\b",
-            "\\bsunday\\b"
-          ],
-          "feedbackText": "Yes, I'm free on Sunday! What would you like to do?",
-          "feedbackAudioId": "proy_m5_q2_fb"
+          "id": "proy_m5_q2_yes",
+          "keywords": ["yes", "love", "sure", "great"],
+          "autonomousChunkPatterns": ["\\byes\\s+i\\s+would\\s+love\\s+to\\b", "\\bi\\s+would\\s+love\\s+to\\b", "\\bsure\\b", "\\bthat\\s+sounds\\s+great\\b"],
+          "guidedChunkPatterns": ["\\blove\\s+to\\b", "\\byes\\b"],
+          "rejectPatterns": ["\\bsorry\\b", "\\bcannot\\b", "\\bcant\\b", "\\bno\\b"],
+          "feedbackText": "Awesome! Yes, I'd love to! Pizza and a movie!",
+          "feedbackAudioId": "proy_m5_q2_fb_yes"
+        },
+        {
+          "id": "proy_m5_q2_no",
+          "keywords": ["sorry", "cannot", "cant", "busy", "no"],
+          "autonomousChunkPatterns": ["\\bsorry\\s+i\\s+(cannot|cant)\\b", "\\bsorry\\s+i\\s*(am|m)\\s+busy\\b"],
+          "guidedChunkPatterns": ["\\bsorry\\b", "\\bcannot\\b", "\\bcant\\b"],
+          "rejectPatterns": ["^yes\\b", "\\blove\\s+to\\b", "\\bsure\\b"],
+          "feedbackText": "No worries at all! Very polite answer: Sorry, I can't.",
+          "feedbackAudioId": "proy_m5_q2_fb_no"
         }
       ]
     },
     {
       "id": "proy_m5_q3",
       "order": 3,
-      "visualType": "xmas_movie",
-      "promptText": "Great! Sunday works! Invite Benny using Would you like to...?",
+      "visualType": "calendar_sat_busy_sun_free",
+      "promptText": "Activity 4 — Friendship Mission Turn 1! Ask Benny if he is free on Saturday.",
       "promptAudioId": "proy_m5_q3_prompt",
-      "exampleText": "Would you like to watch a movie?",
+      "exampleText": "Are you free on Saturday?",
       "exampleAudioId": "proy_m5_q3_example",
-      "parentTipEs": "Paso 3 del diálogo: invita a cualquiera de las 7 actividades (watch a movie, make Christmas cookies, decorate the tree, play video games, listen to music, eat pizza, drink hot chocolate).",
+      "parentTipEs": "Turno 1 de la conversación: pregunta Are you free on Saturday?",
       "quickChoices": [
-        {
-          "label": "Would you like to watch a movie?",
-          "spokenValue": "Would you like to watch a movie?",
-          "icon": "🎬"
-        },
-        {
-          "label": "Would you like to eat pizza?",
-          "spokenValue": "Would you like to eat pizza?",
-          "icon": "🍕"
-        },
-        {
-          "label": "Would you like to play video games?",
-          "spokenValue": "Would you like to play video games?",
-          "icon": "🎮"
-        }
+        { "label": "Are you free on Saturday?", "spokenValue": "Are you free on Saturday?", "icon": "📅" },
+        { "label": "Are you free this weekend?", "spokenValue": "Are you free this weekend?", "icon": "🗓️" }
       ],
       "rules": [
         {
           "id": "proy_m5_q3_r",
-          "keywords": [
-            "would",
-            "like",
-            "watch",
-            "movie",
-            "cookies",
-            "decorate",
-            "tree",
-            "play",
-            "games",
-            "listen",
-            "music",
-            "eat",
-            "pizza",
-            "drink",
-            "chocolate"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bwould\\s+you\\s+like\\s+to\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\byou\\s+like\\s+to\\b",
-            "\\blike\\s+to\\b"
-          ],
-          "feedbackText": "Yes, I'd love to! That sounds great!",
+          "keywords": ["free", "saturday", "weekend"],
+          "autonomousChunkPatterns": ["\\bare\\s+you\\s+free\\s+(on\\s+saturday|this\\s+weekend)\\b"],
+          "guidedChunkPatterns": ["\\bfree\\s+on\\s+saturday\\b", "\\bare\\s+you\\s+free\\b"],
+          "feedbackText": "Sorry, I can't on Saturday — I'm busy! Let's try another day!",
           "feedbackAudioId": "proy_m5_q3_fb"
         }
       ]
@@ -498,72 +497,26 @@
     {
       "id": "proy_m5_q4",
       "order": 4,
-      "visualType": "xmas_hot_chocolate",
-      "promptText": "Now Benny invites YOU: Would you like to drink hot chocolate and listen to music? Answer honestly!",
+      "visualType": "xmas_movie",
+      "promptText": "Turn 2! Benny is busy on Saturday. Propose Sunday and invite Benny with Would you like to...?",
       "promptAudioId": "proy_m5_q4_prompt",
-      "exampleText": "Yes, I'd love to! / Sure! / Sorry, I can't.",
+      "exampleText": "How about Sunday? Would you like to watch a movie?",
       "exampleAudioId": "proy_m5_q4_example",
-      "parentTipEs": "Cualquier respuesta cortés real es 100% válida: Yes, I'd love to!, Sure!, o Sorry, I can't.",
+      "parentTipEs": "Turno 2: propón Sunday e invita con Would you like to... (o cualquiera de las 7 actividades).",
       "quickChoices": [
-        {
-          "label": "Yes, I'd love to!",
-          "spokenValue": "Yes, I'd love to!",
-          "icon": "☕"
-        },
-        {
-          "label": "Sure!",
-          "spokenValue": "Sure!",
-          "icon": "👍"
-        },
-        {
-          "label": "Sorry, I can't.",
-          "spokenValue": "Sorry, I can't.",
-          "icon": "📅"
-        }
+        { "label": "How about Sunday? Would you like to watch a movie?", "spokenValue": "How about Sunday? Would you like to watch a movie?", "icon": "🎬" },
+        { "label": "How about Sunday? Would you like to eat pizza?", "spokenValue": "How about Sunday? Would you like to eat pizza?", "icon": "🍕" },
+        { "label": "How about Sunday? Would you like to play video games?", "spokenValue": "How about Sunday? Would you like to play video games?", "icon": "🎮" }
       ],
       "rules": [
         {
-          "id": "proy_m5_q4_yes",
-          "keywords": [
-            "yes",
-            "love",
-            "sure",
-            "great",
-            "awesome"
-          ],
-          "autonomousChunkPatterns": [
-            "\\byes\\s+i\\s+would\\s+love\\s+to\\b",
-            "\\bi\\s+would\\s+love\\s+to\\b",
-            "\\bsure\\b",
-            "\\bthat\\s+sounds\\s+great\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\blove\\s+to\\b",
-            "\\byes\\b"
-          ],
-          "feedbackText": "Awesome! Hot chocolate and music it is!",
-          "feedbackAudioId": "proy_m5_q4_fb_yes"
-        },
-        {
-          "id": "proy_m5_q4_no",
-          "keywords": [
-            "sorry",
-            "cant",
-            "cannot",
-            "busy",
-            "no"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bsorry\\s+i\\s+(cannot|cant)\\b",
-            "\\bsorry\\s+i\\s*(am|m)\\s+busy\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bsorry\\b",
-            "\\bcannot\\b",
-            "\\bcant\\b"
-          ],
-          "feedbackText": "No worries at all! Super polite answer!",
-          "feedbackAudioId": "proy_m5_q4_fb_no"
+          "id": "proy_m5_q4_r",
+          "keywords": ["sunday", "movie", "cookies", "tree", "games", "music", "pizza", "chocolate"],
+          "autonomousChunkPatterns": ["\\bhow\\s+about\\s+sunday\\b", "\\bwould\\s+you\\s+like\\s+to\\b"],
+          "guidedChunkPatterns": ["\\bon\\s+sunday\\b", "\\blike\\s+to\\b"],
+          "rejectPatterns": ["\\bsaturday\\b"],
+          "feedbackText": "Yes, I'd love to! Sunday works great for me!",
+          "feedbackAudioId": "proy_m5_q4_fb"
         }
       ]
     },
@@ -571,43 +524,22 @@
       "id": "proy_m5_q5",
       "order": 5,
       "visualType": "chat_friends_plans",
-      "promptText": "Close the conversation and confirm the day! Say: Great! See you on Sunday!",
+      "promptText": "Turn 3! Benny accepted Sunday! Close the conversation and confirm the agreed day.",
       "promptAudioId": "proy_m5_q5_prompt",
       "exampleText": "Great! See you on Sunday!",
       "exampleAudioId": "proy_m5_q5_example",
-      "parentTipEs": "Cierra el acuerdo con Great! See you on Sunday! (o Saturday).",
+      "parentTipEs": "Confirma manteniendo el día acordado (Sunday): Great! See you on Sunday!",
       "quickChoices": [
-        {
-          "label": "Great! See you on Sunday!",
-          "spokenValue": "Great! See you on Sunday!",
-          "icon": "✨"
-        },
-        {
-          "label": "Great! See you on Saturday!",
-          "spokenValue": "Great! See you on Saturday!",
-          "icon": "🎉"
-        }
+        { "label": "Great! See you on Sunday!", "spokenValue": "Great! See you on Sunday!", "icon": "✨" },
+        { "label": "That sounds great! See you on Sunday!", "spokenValue": "That sounds great! See you on Sunday!", "icon": "🎉" }
       ],
       "rules": [
         {
           "id": "proy_m5_q5_r",
-          "keywords": [
-            "see",
-            "you",
-            "sunday",
-            "saturday",
-            "great",
-            "sounds"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bsee\\s+you\\s+on\\s+(sunday|saturday)\\b",
-            "\\bthat\\s+sounds\\s+great\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bsee\\s+you\\b",
-            "\\bsunday\\b",
-            "\\bsaturday\\b"
-          ],
+          "keywords": ["sunday", "great", "sounds"],
+          "autonomousChunkPatterns": ["\\bsee\\s+you\\s+on\\s+sunday\\b", "\\bthat\\s+sounds\\s+great\\b"],
+          "guidedChunkPatterns": ["\\bon\\s+sunday\\b", "\\bsounds\\s+great\\b"],
+          "rejectPatterns": ["\\bsaturday\\b", "\\bfriday\\b"],
           "feedbackText": "See you on Sunday! Can't wait!",
           "feedbackAudioId": "proy_m5_q5_fb"
         }
@@ -615,41 +547,112 @@
     }
   ],
   "askBenny": {
-    "title": "Ask Benny: Final Invitation!",
-    "subtitleEs": "Invita a Benny a tu actividad navideña favorita con Would you like to...?",
+    "title": "Activity 5: My Christmas Invitation",
+    "subtitleEs": "Elige un día y una actividad navideña, y envía tu invitación oral a Benny para cerrar el plan final.",
     "promptAudioId": "proy_m5_ab_prompt",
-    "promptText": "Send Benny one last invitation: Would you like to...?",
-    "targetQuestionText": "Would you like to watch a movie?",
+    "promptText": "Create your Christmas invitation! Pick a day and an activity, then ask Benny: Would you like to...?",
+    "targetQuestionText": "Would you like to watch a movie on Sunday?",
     "targetQuestionAudioId": "proy_m5_ab_target",
-    "parentTipEs": "Usa Would you like to... con cualquier actividad (watch a movie, eat pizza, play video games, listen to music, make Christmas cookies, decorate the tree, drink hot chocolate).",
+    "parentTipEs": "Elige día (Fri/Sat/Sun) y actividad arriba, y dilo en inglés. Benny responderá según su calendario real (libre el domingo).",
     "visualType": "chat_friends_plans",
     "reactionStyle": "hangout_invite",
+    "contextualMode": "royals_invitation",
+    "bennyAvailability": {
+      "fri": "busy",
+      "sat": "busy",
+      "sun": "free"
+    },
+    "dayActivityPicker": {
+      "days": [
+        { "id": "fri", "label": "Friday", "free": false },
+        { "id": "sat", "label": "Saturday", "free": false },
+        { "id": "sun", "label": "Sunday", "free": true }
+      ],
+      "activities": [
+        { "id": "act_movie", "label": "Watch a movie", "spokenChunk": "watch a movie", "visualType": "xmas_movie" },
+        { "id": "act_pizza", "label": "Eat pizza", "spokenChunk": "eat pizza", "visualType": "royals_pizza" },
+        { "id": "act_games", "label": "Play video games", "spokenChunk": "play video games", "visualType": "royals_games" },
+        { "id": "act_cookies", "label": "Make Christmas cookies", "spokenChunk": "make Christmas cookies", "visualType": "xmas_cookies" },
+        { "id": "act_tree", "label": "Decorate the tree", "spokenChunk": "decorate the tree", "visualType": "xmas_tree" },
+        { "id": "act_cocoa", "label": "Drink hot chocolate", "spokenChunk": "drink hot chocolate", "visualType": "xmas_hot_chocolate" },
+        { "id": "act_music", "label": "Listen to music", "spokenChunk": "listen to music", "visualType": "royals_music" }
+      ]
+    },
+    "bennyPreferences": [
+      {
+        "id": "pref_movie",
+        "matchTerms": ["movie", "film", "watch"],
+        "label": "Watch a movie",
+        "accepts": true,
+        "replyText": "Yes, I'd love to watch a movie on Sunday! See you then!",
+        "replyAudioId": "proy_m5_pref_movie_yes",
+        "visualType": "xmas_movie"
+      },
+      {
+        "id": "pref_pizza",
+        "matchTerms": ["pizza", "eat"],
+        "label": "Eat pizza",
+        "accepts": true,
+        "replyText": "Yes, I'd love to eat pizza on Sunday! That sounds great!",
+        "replyAudioId": "proy_m5_pref_pizza_yes",
+        "visualType": "royals_pizza"
+      },
+      {
+        "id": "pref_games",
+        "matchTerms": ["games", "video games", "play"],
+        "label": "Play video games",
+        "accepts": true,
+        "replyText": "Sure! Let's play video games on Sunday! See you on Sunday!",
+        "replyAudioId": "proy_m5_pref_games_yes",
+        "visualType": "royals_games"
+      },
+      {
+        "id": "pref_cookies",
+        "matchTerms": ["cookies", "cookie", "bake"],
+        "label": "Make Christmas cookies",
+        "accepts": true,
+        "replyText": "Yes, I'd love to make Christmas cookies on Sunday!",
+        "replyAudioId": "proy_m5_pref_cookies_yes",
+        "visualType": "xmas_cookies"
+      },
+      {
+        "id": "pref_tree",
+        "matchTerms": ["tree", "decorate"],
+        "label": "Decorate the tree",
+        "accepts": true,
+        "replyText": "Sure! Let's decorate the tree together on Sunday!",
+        "replyAudioId": "proy_m5_pref_tree_yes",
+        "visualType": "xmas_tree"
+      },
+      {
+        "id": "pref_cocoa",
+        "matchTerms": ["chocolate", "cocoa", "drink"],
+        "label": "Drink hot chocolate",
+        "accepts": true,
+        "replyText": "Yes, I'd love to drink hot chocolate on Sunday!",
+        "replyAudioId": "proy_m5_pref_cocoa_yes",
+        "visualType": "xmas_hot_chocolate"
+      },
+      {
+        "id": "pref_music",
+        "matchTerms": ["music", "listen"],
+        "label": "Listen to music",
+        "accepts": true,
+        "replyText": "Sure! Let's listen to music on Sunday! That sounds great!",
+        "replyAudioId": "proy_m5_pref_music_yes",
+        "visualType": "royals_music"
+      }
+    ],
     "rules": [
       {
         "id": "proy_m5_ab_r1",
-        "keywords": [
-          "would",
-          "you",
-          "like",
-          "movie",
-          "cookies",
-          "tree",
-          "games",
-          "music",
-          "pizza",
-          "chocolate",
-          "free",
-          "saturday",
-          "sunday"
-        ],
+        "keywords": ["movie", "cookies", "tree", "games", "music", "pizza", "chocolate", "free", "saturday", "sunday", "friday"],
         "autonomousChunkPatterns": [
           "\\bwould\\s+you\\s+like\\s+to\\b",
-          "\\bare\\s+you\\s+free\\s+on\\b"
+          "\\bare\\s+you\\s+free\\s+on\\b",
+          "\\bhow\\s+about\\s+(friday|saturday|sunday)\\b"
         ],
-        "guidedChunkPatterns": [
-          "\\blike\\s+to\\b",
-          "\\bfree\\s+on\\b"
-        ],
+        "guidedChunkPatterns": ["\\blike\\s+to\\b", "\\bfree\\s+on\\b", "\\bon\\s+(sunday|saturday|friday)\\b"],
         "feedbackText": "Awesome invitation!",
         "feedbackAudioId": "proy_m5_ab_ok"
       }
@@ -657,7 +660,7 @@
     "bennyReplies": [
       {
         "id": "proy_m5_ab_rep1",
-        "replyText": "Yes, I'd love to! Let's eat pizza and watch a movie on Saturday!",
+        "replyText": "Yes, I'd love to! See you on Sunday!",
         "replyAudioId": "proy_m5_ab_rep1",
         "visualType": "royals_pizza",
         "visualLabel": "Yes, I'd love to!",
@@ -670,35 +673,9 @@
         "visualType": "calendar_sat_busy_sun_free",
         "visualLabel": "How about Sunday?",
         "responseTone": "alternative"
-      },
-      {
-        "id": "proy_m5_ab_rep3",
-        "replyText": "Sorry, I can't this weekend! Let's hang out next Friday!",
-        "replyAudioId": "proy_m5_ab_rep3",
-        "visualType": "royals_music",
-        "visualLabel": "Sorry, I can't this weekend!",
-        "responseTone": "decline"
       }
     ],
     "doneAudioId": "proy_m5_ab_done",
-    "doneText": "You completed The Christmas Friendship Mission! Amazing English!"
-  },
-  "vocabulary": [
-    "watch a movie",
-    "make Christmas cookies",
-    "decorate the tree",
-    "play video games",
-    "listen to music",
-    "eat pizza",
-    "drink hot chocolate"
-  ],
-  "pedagogicalFlow": [
-    "RECOVER",
-    "LISTEN",
-    "PLAY",
-    "SPEAK",
-    "USE"
-  ],
-  "validationNoteEs": "Tema confirmado mediante hojas presenciales. Conversación contextual de varios turnos. Pendiente de aprobación docente.",
-  "cardVisualType": "chat_friends_plans"
+    "doneText": "You completed The Christmas Friendship Mission! See you on Sunday!"
+  }
 }

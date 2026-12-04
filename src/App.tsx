@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { ArrowLeft, GraduationCap, Loader2, MapPin, ShieldUser } from 'lucide-react';
-import { AskBennyStage } from './components/AskBennyStage';
+import { AskBennyStage, type AgreedMissionPlan } from './components/AskBennyStage';
 import { CompletionScreen } from './components/CompletionScreen';
 import { FillBlankStage } from './components/FillBlankStage';
 import { GamesCompleteStage } from './components/GamesCompleteStage';
@@ -31,7 +31,7 @@ import {
   type BennyAccessoryId,
   type EquippedAccessoryValue,
 } from './data/lessonRewards';
-import { evaluateAnswer } from './engine/conversationEngine';
+import { evaluateAnswer, extractWeekendDay } from './engine/conversationEngine';
 import { auth, isPrimaryTeacherUser, signInWithGoogle } from './firebase';
 import { audioPlayer } from './services/audioPlayer';
 import { LocalAudioRecorder } from './services/audioRecorder';
@@ -238,6 +238,7 @@ export default function App() {
   const [sessionCaptures, setSessionCaptures] = useState<
     Record<string, SessionAnswerCapture>
   >({});
+  const [agreedMissionPlan, setAgreedMissionPlan] = useState<AgreedMissionPlan | null>(null);
 
   const [whisperStatus, setWhisperStatus] = useState<WhisperStatus>(() =>
     whisperClient.getStatus(),
@@ -790,6 +791,7 @@ export default function App() {
         setMatchFeedbackTone(null);
         setMatchWrongId(null);
         setOrderedRoutineCards([]);
+        setAgreedMissionPlan(null);
         setQuestionIndex(0);
         setCompletedIds(new Set());
         setSessionCaptures({});
@@ -1761,11 +1763,20 @@ export default function App() {
 
     try {
       const { text } = await transcriptionPromise;
+      const priorAgreedDay = (() => {
+        for (const cap of Object.values(sessionCaptures)) {
+          if (!cap.matched || !cap.transcript) continue;
+          const day = extractWeekendDay(cap.transcript);
+          if (day === 'sunday') return 'sunday' as const;
+        }
+        return null;
+      })();
       const evaluation = evaluateAnswer(
         currentQuestion,
         text,
         lesson.retryText,
         lesson.retryAudioId,
+        priorAgreedDay,
       );
       setIsProcessing(false);
       await applyEvaluationResult(evaluation, 'voice', compactWavUrl, compactDuration);
@@ -1784,7 +1795,7 @@ export default function App() {
         compactDuration,
       );
     }
-  }, [applyEvaluationResult, currentQuestion, lesson]);
+  }, [applyEvaluationResult, currentQuestion, lesson, sessionCaptures]);
 
   const handleToggleRecord = async () => {
     if (!currentQuestion || !lesson) return;
@@ -1938,11 +1949,20 @@ export default function App() {
   const handleManualChoice = (spokenValue: string) => {
     if (!currentQuestion || !lesson) return;
     audioPlayer.unlock();
+    const priorAgreedDay = (() => {
+      for (const cap of Object.values(sessionCaptures)) {
+        if (!cap.matched || !cap.transcript) continue;
+        const day = extractWeekendDay(cap.transcript);
+        if (day === 'sunday') return 'sunday' as const;
+      }
+      return null;
+    })();
     const evaluation = evaluateAnswer(
       currentQuestion,
       spokenValue,
       lesson.retryText,
       lesson.retryAudioId,
+      priorAgreedDay,
     );
     void applyEvaluationResult(evaluation, 'parent_assisted');
   };
@@ -2597,6 +2617,7 @@ export default function App() {
                     };
                   });
                 }}
+                onAgreedPlanChange={setAgreedMissionPlan}
                 onComplete={() => finalizeLessonCompletion(lesson)}
               />
             )}
@@ -2632,6 +2653,7 @@ export default function App() {
                 onClaimChest={handleClaimSessionChest}
                 onEquipAccessory={handleEquipAccessory}
                 orderedRoutineCards={orderedRoutineCards}
+                agreedPlan={agreedMissionPlan}
                 sessionCaptures={sessionCaptures}
                 user={user}
                 defaultStudentName={studentProfile?.studentName || ''}
@@ -2642,6 +2664,7 @@ export default function App() {
                   setCompletedIds(new Set());
                   setSessionCaptures({});
                   setOrderedRoutineCards([]);
+                  setAgreedMissionPlan(null);
                   startActivitiesAfterMedia(lesson);
                 }}
                 onPlayCelebration={() => {

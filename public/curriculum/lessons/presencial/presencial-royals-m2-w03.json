@@ -5,7 +5,7 @@
   "title": "Semana 3: Let's Make Plans",
   "subtitle": "Find a Free Day · Módulo 2 Presencial (My Environment)",
   "reviewStatus": "draft_pending_review",
-  "communicativeObjectiveEs": "Consultar disponibilidad en calendarios ficticios con Are you free on Saturday?, negociar otro día con How about Sunday?, y acordar un plan con Let's watch a movie! y That sounds great!",
+  "communicativeObjectiveEs": "Comparar dos calendarios de fin de semana para encontrar un día libre común, preguntar disponibilidad con Are you free on Saturday?, negociar con How about Sunday?, y acordar un plan con Let's watch a movie! y That sounds great!",
   "mainChunks": [
     "Are you free on Saturday?",
     "Yes, I'm free.",
@@ -15,140 +15,236 @@
     "That sounds great!"
   ],
   "priorKnowledgeRecycled": [
-    "Daily Chores (razones para estar ocupado)",
+    "Daily Chores",
     "I like...",
     "Thank you"
   ],
-  "presencialSequenceHintEs": "Refuerzo Semana 3 presencial Royals: lectura de calendarios ficticios + negociación de día libre coherente con la agenda de Benny.",
+  "vocabulary": [
+    "free",
+    "busy",
+    "Friday",
+    "Saturday",
+    "Sunday",
+    "watch a movie",
+    "play video games",
+    "eat pizza"
+  ],
+  "pedagogicalFlow": [
+    "Activity 1 — Find a Free Day: Compara dos calendarios lado a lado",
+    "Fill in the Blank: Completa frases reales de negociación",
+    "Activity 2 — Ask & Answer: Responde con coherencia según el calendario",
+    "Activity 3 — Make a Plan: Propón día y actividad con Let's... y confirma",
+    "Ask Benny: Negocia un plan real consultando el calendario vivo de Benny"
+  ],
+  "validationNoteEs": "Semana 3 Royals basada en materiales presenciales confirmados (Find a Free Day, sin sustituir por going to). Pendiente de aprobación docente.",
+  "cardVisualType": "calendar_dual_compare",
+  "presencialSequenceHintEs": "Secuencia presencial Royals (10–13 años): Semana 3 confirmada con comparación dual de calendarios y conversación coherente.",
   "estimatedMinutes": 12,
   "welcomeAudioId": "proy_m3_welcome",
-  "welcomeText": "Welcome to Find a Free Day! Check the weekend calendar and let's make plans together.",
+  "welcomeText": "Welcome to Find a Free Day! Compare the weekend calendars, find a free day, and make plans together!",
   "completionAudioId": "proy_m3_complete",
-  "completionText": "That sounds great! We found a free day and made awesome plans!",
+  "completionText": "That sounds great! You found a free day and locked in an awesome plan!",
   "retryAudioId": "proy_m3_retry",
-  "retryText": "Try again! Ask: Are you free on Saturday? or How about Sunday?",
+  "retryText": "Try again! Use: Are you free on Saturday?, Sorry, I'm busy, How about Sunday?, or That sounds great!",
   "helpBennyGame": {
-    "title": "Find a Free Day: Check the Calendar!",
-    "subtitleEs": "Mira el calendario ficticio de Benny y elige la respuesta o propuesta coherente.",
+    "title": "Activity 1: Find a Free Day!",
+    "subtitleEs": "Compara los dos calendarios lado a lado para encontrar el único día libre para ambos amigos.",
     "theme": "general",
     "promptAudioId": "proy_m3_hb_prompt",
-    "promptText": "Check Benny's weekend calendar and pick the best reply!",
+    "promptText": "Compare both weekend calendars and find the day when both friends are free!",
     "doneAudioId": "proy_m3_hb_done",
-    "doneText": "Awesome scheduling! You found the free day every time!",
+    "doneText": "Awesome scheduling! You found the free day every single time!",
     "rounds": [
       {
         "id": "proy_m3_hb_r1",
-        "sceneVisualType": "calendar_sat_free",
-        "sceneBadgeEs": "Calendario A: SAT FREE",
-        "bennyPromptText": "Look at my calendar! Saturday is FREE. Are you free on Saturday?",
+        "sceneVisualType": "calendar_dual_compare",
+        "sceneBadgeEs": "Calendarios: Emma vs. Leo",
+        "bennyPromptText": "Compare Emma and Leo's calendars! Emma is busy on Friday. Leo is busy on Saturday. Which day are BOTH friends free?",
         "bennyPromptAudioId": "proy_m3_hb_r1_p",
-        "helperTipEs": "El sábado está libre (SAT FREE): elige Yes, I'm free!",
+        "helperTipEs": "Emma tiene sábado y domingo libres; Leo tiene viernes y domingo libres. El único día en común es Sunday.",
+        "dualCalendars": {
+          "leftLabel": "Emma's Calendar",
+          "leftState": {
+            "fri": "busy",
+            "sat": "free",
+            "sun": "free",
+            "highlightDay": "sun",
+            "planLabel": "Sat & Sun Free"
+          },
+          "rightLabel": "Leo's Calendar",
+          "rightState": {
+            "fri": "free",
+            "sat": "busy",
+            "sun": "free",
+            "highlightDay": "sun",
+            "planLabel": "Fri & Sun Free"
+          }
+        },
         "choices": [
           {
             "id": "proy_m3_hb_r1_c1",
-            "label": "Yes, I'm free!",
-            "visualType": "calendar_sat_free",
+            "label": "Sunday (Both are free!)",
+            "visualType": "calendar_sat_busy_sun_free",
             "isCorrect": true,
-            "spokenOnTap": "Yes, I'm free!",
+            "spokenOnTap": "How about Sunday? Both friends are free!",
             "audioId": "proy_m3_hb_r1_c1"
           },
           {
             "id": "proy_m3_hb_r1_c2",
-            "label": "Sorry, I'm busy.",
-            "visualType": "calendar_sat_busy_sun_free",
+            "label": "Saturday",
+            "visualType": "calendar_sat_free",
+            "isCorrect": false
+          },
+          {
+            "id": "proy_m3_hb_r1_c3",
+            "label": "Friday",
+            "visualType": "calendar_dual_compare",
             "isCorrect": false
           }
         ],
-        "successText": "Yes, I'm free on Saturday! Let's watch a movie!",
+        "successText": "Spot on! Both Emma and Leo are free on Sunday!",
         "successAudioId": "proy_m3_hb_r1_ok",
-        "retryText": "Check the green SAT box! Saturday is free!",
+        "retryText": "Check both calendars! Look for the day that is green on BOTH sides!",
         "retryAudioId": "proy_m3_hb_r1_no"
       },
       {
         "id": "proy_m3_hb_r2",
-        "sceneVisualType": "calendar_sat_busy_sun_free",
-        "sceneBadgeEs": "Calendario B: SAT BUSY · SUN FREE",
-        "bennyPromptText": "Look at Saturday — it's BUSY! Only Sunday is FREE. What should you ask next?",
+        "sceneVisualType": "calendar_dual_compare",
+        "sceneBadgeEs": "Calendarios: Sofia vs. Mateo",
+        "bennyPromptText": "Now compare Sofia and Mateo! Sofia is free on Friday only. Mateo is free on Friday and Saturday. Which day works for both?",
         "bennyPromptAudioId": "proy_m3_hb_r2_p",
-        "helperTipEs": "Como el sábado está ocupado, propón el domingo: How about Sunday?",
+        "helperTipEs": "Compara los cuadros verdes en ambos calendarios: ambos están libres el viernes (Friday).",
+        "dualCalendars": {
+          "leftLabel": "Sofia's Calendar",
+          "leftState": {
+            "fri": "free",
+            "sat": "busy",
+            "sun": "busy",
+            "highlightDay": "fri",
+            "planLabel": "Only Fri Free"
+          },
+          "rightLabel": "Mateo's Calendar",
+          "rightState": {
+            "fri": "free",
+            "sat": "free",
+            "sun": "busy",
+            "highlightDay": "fri",
+            "planLabel": "Fri & Sat Free"
+          }
+        },
         "choices": [
           {
             "id": "proy_m3_hb_r2_c1",
-            "label": "How about Sunday?",
-            "visualType": "calendar_sat_busy_sun_free",
+            "label": "Friday (Both are free!)",
+            "visualType": "calendar_dual_compare",
             "isCorrect": true,
-            "spokenOnTap": "How about Sunday?",
+            "spokenOnTap": "How about Friday? Both are free!",
             "audioId": "proy_m3_hb_r2_c1"
           },
           {
             "id": "proy_m3_hb_r2_c2",
+            "label": "Saturday",
+            "visualType": "calendar_sat_free",
+            "isCorrect": false
+          },
+          {
+            "id": "proy_m3_hb_r2_c3",
+            "label": "Sunday",
+            "visualType": "calendar_sat_busy_sun_free",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Nice! Friday works for both Sofia and Mateo!",
+        "successAudioId": "proy_m3_hb_r2_ok",
+        "retryText": "Look closely at Sofia's calendar: only Friday is green on both!",
+        "retryAudioId": "proy_m3_hb_r2_no"
+      },
+      {
+        "id": "proy_m3_hb_r3",
+        "sceneVisualType": "calendar_sat_busy_sun_free",
+        "sceneBadgeEs": "Negociar otro día",
+        "bennyPromptText": "Look at Benny's calendar! Saturday is BUSY, Sunday is FREE. What should you ask next?",
+        "bennyPromptAudioId": "proy_m3_hb_r3_p",
+        "helperTipEs": "El sábado está ocupado, así que propón el domingo: How about Sunday?",
+        "calendarState": {
+          "fri": "busy",
+          "sat": "busy",
+          "sun": "free",
+          "highlightDay": "sun",
+          "planLabel": "Sat Busy · Sun Free"
+        },
+        "choices": [
+          {
+            "id": "proy_m3_hb_r3_c1",
+            "label": "How about Sunday?",
+            "visualType": "calendar_sat_busy_sun_free",
+            "isCorrect": true,
+            "spokenOnTap": "How about Sunday?",
+            "audioId": "proy_m3_hb_r3_c1"
+          },
+          {
+            "id": "proy_m3_hb_r3_c2",
             "label": "Yes, I'm free on Saturday!",
             "visualType": "calendar_sat_free",
             "isCorrect": false
           }
         ],
-        "successText": "Smart! Sunday is free! Let's hang out on Sunday!",
-        "successAudioId": "proy_m3_hb_r2_ok",
-        "retryText": "Saturday is busy on this calendar! Try proposing Sunday!",
-        "retryAudioId": "proy_m3_hb_r2_no"
+        "successText": "Smart! How about Sunday? Sunday is free!",
+        "successAudioId": "proy_m3_hb_r3_ok",
+        "retryText": "Saturday is busy on Benny's calendar! Suggest Sunday!",
+        "retryAudioId": "proy_m3_hb_r3_no"
       },
       {
-        "id": "proy_m3_hb_r3",
+        "id": "proy_m3_hb_r4",
         "sceneVisualType": "xmas_movie",
         "sceneBadgeEs": "Acordar el plan",
-        "bennyPromptText": "Sunday works! Let's watch a movie! How do you agree enthusiastically?",
-        "bennyPromptAudioId": "proy_m3_hb_r3_p",
-        "helperTipEs": "Para aceptar con entusiasmo: That sounds great!",
+        "bennyPromptText": "Sunday works! Let's watch a movie! How do you accept the plan?",
+        "bennyPromptAudioId": "proy_m3_hb_r4_p",
+        "helperTipEs": "Acepta con entusiasmo: That sounds great!",
         "choices": [
           {
-            "id": "proy_m3_hb_r3_c1",
+            "id": "proy_m3_hb_r4_c1",
             "label": "That sounds great!",
             "visualType": "xmas_movie",
             "isCorrect": true,
             "spokenOnTap": "That sounds great!",
-            "audioId": "proy_m3_hb_r3_c1"
+            "audioId": "proy_m3_hb_r4_c1"
           },
           {
-            "id": "proy_m3_hb_r3_c2",
+            "id": "proy_m3_hb_r4_c2",
             "label": "Sorry, I'm busy.",
             "visualType": "calendar_sat_busy_sun_free",
             "isCorrect": false
           }
         ],
-        "successText": "That sounds great! See you on Sunday!",
-        "successAudioId": "proy_m3_hb_r3_ok",
-        "retryText": "You both want to watch a movie! Pick: That sounds great!",
-        "retryAudioId": "proy_m3_hb_r3_no"
+        "successText": "That sounds great! Movie night on Sunday!",
+        "successAudioId": "proy_m3_hb_r4_ok",
+        "retryText": "You're both free on Sunday! Pick: That sounds great!",
+        "retryAudioId": "proy_m3_hb_r4_no"
       }
     ]
   },
   "fillBlankGame": {
-    "title": "Complete the Weekend Dialogue",
-    "subtitleEs": "Arma las frases clave para hacer planes con amigos.",
+    "title": "Build the Planning Dialogue",
+    "subtitleEs": "Completa las cuatro expresiones clave para hacer planes con amigos.",
     "promptAudioId": "proy_m3_fb_prompt",
-    "promptText": "Complete each planning expression!",
+    "promptText": "Tap the right word to complete each planning expression!",
     "doneAudioId": "proy_m3_fb_done",
-    "doneText": "Awesome! Now you are ready to negotiate plans by voice!",
+    "doneText": "Awesome! Now let's negotiate plans by voice!",
     "items": [
       {
         "id": "proy_m3_fb_1",
         "questionEn": "Ask about Saturday:",
-        "questionEs": "Pregunta por el sábado:",
+        "questionEs": "Pregunta disponibilidad:",
         "questionAudioId": "proy_m3_fb_1_q",
         "sentenceBefore": "Are you",
         "sentenceAfter": "on Saturday?",
-        "acceptedAnswers": [
-          "free"
-        ],
-        "wordBank": [
-          "free",
-          "movie",
-          "great"
-        ],
+        "acceptedAnswers": ["free"],
+        "wordBank": ["free", "movie", "great"],
         "exampleAnswer": "free",
         "fullSentenceAudioId": "proy_m3_fb_1_full",
         "visualType": "calendar_sat_free",
-        "visualLabel": "Are you free?"
+        "visualLabel": "Are you free on Saturday?"
       },
       {
         "id": "proy_m3_fb_2",
@@ -157,34 +253,22 @@
         "questionAudioId": "proy_m3_fb_2_q",
         "sentenceBefore": "Sorry, I'm",
         "sentenceAfter": ".",
-        "acceptedAnswers": [
-          "busy"
-        ],
-        "wordBank": [
-          "busy",
-          "free",
-          "Sunday"
-        ],
+        "acceptedAnswers": ["busy"],
+        "wordBank": ["busy", "free", "Sunday"],
         "exampleAnswer": "busy",
         "fullSentenceAudioId": "proy_m3_fb_2_full",
         "visualType": "calendar_sat_busy_sun_free",
-        "visualLabel": "Sorry, I'm busy"
+        "visualLabel": "Sorry, I'm busy."
       },
       {
         "id": "proy_m3_fb_3",
         "questionEn": "Suggest another day:",
-        "questionEs": "Propón otro día:",
+        "questionEs": "Propón el domingo:",
         "questionAudioId": "proy_m3_fb_3_q",
         "sentenceBefore": "How",
         "sentenceAfter": "Sunday?",
-        "acceptedAnswers": [
-          "about"
-        ],
-        "wordBank": [
-          "about",
-          "free",
-          "watch"
-        ],
+        "acceptedAnswers": ["about"],
+        "wordBank": ["about", "free", "watch"],
         "exampleAnswer": "about",
         "fullSentenceAudioId": "proy_m3_fb_3_full",
         "visualType": "calendar_sat_busy_sun_free",
@@ -192,19 +276,13 @@
       },
       {
         "id": "proy_m3_fb_4",
-        "questionEn": "Accept the plan:",
+        "questionEn": "Confirm enthusiastically:",
         "questionEs": "Acepta el plan:",
         "questionAudioId": "proy_m3_fb_4_q",
         "sentenceBefore": "That",
         "sentenceAfter": "great!",
-        "acceptedAnswers": [
-          "sounds"
-        ],
-        "wordBank": [
-          "sounds",
-          "busy",
-          "free"
-        ],
+        "acceptedAnswers": ["sounds"],
+        "wordBank": ["sounds", "busy", "free"],
         "exampleAnswer": "sounds",
         "fullSentenceAudioId": "proy_m3_fb_4_full",
         "visualType": "xmas_movie",
@@ -216,56 +294,24 @@
     {
       "id": "proy_m3_q1",
       "order": 1,
-      "visualType": "calendar_sat_free",
-      "promptText": "Hey! Are you free on Saturday? Look at your green calendar — answer Benny!",
+      "visualType": "calendar_sat_busy_sun_free",
+      "promptText": "Activity 2 — Check your calendar! Saturday is BUSY. Benny asks: Are you free on Saturday?",
       "promptAudioId": "proy_m3_q1_prompt",
-      "exampleText": "Yes, I'm free!",
+      "exampleText": "Sorry, I'm busy.",
       "exampleAudioId": "proy_m3_q1_example",
-      "parentTipEs": "Practica: Yes, I'm free! (o también puedes decir Sorry, I'm busy si quieres responder de forma personal).",
+      "parentTipEs": "Según el calendario mostrado, el sábado está ocupado (BUSY). Responde: Sorry, I'm busy.",
       "quickChoices": [
-        {
-          "label": "Yes, I'm free!",
-          "spokenValue": "Yes, I'm free!",
-          "icon": "✅"
-        },
-        {
-          "label": "Sorry, I'm busy.",
-          "spokenValue": "Sorry, I'm busy.",
-          "icon": "📅"
-        }
+        { "label": "Sorry, I'm busy.", "spokenValue": "Sorry, I'm busy.", "icon": "📅" },
+        { "label": "Sorry, I'm busy on Saturday.", "spokenValue": "Sorry, I'm busy on Saturday.", "icon": "🗓️" }
       ],
       "rules": [
         {
-          "id": "proy_m3_q1_free",
-          "keywords": [
-            "yes",
-            "free"
-          ],
-          "autonomousChunkPatterns": [
-            "\\byes\\s+i\\s*(am|m)\\s+free\\b",
-            "\\bi\\s*(am|m)\\s+free\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bfree\\b"
-          ],
-          "feedbackText": "Awesome! Yes, I'm free!",
-          "feedbackAudioId": "proy_m3_q1_fb_free"
-        },
-        {
           "id": "proy_m3_q1_busy",
-          "keywords": [
-            "sorry",
-            "busy",
-            "no"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bsorry\\s+i\\s*(am|m)\\s+busy\\b",
-            "\\bi\\s*(am|m)\\s+busy\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bbusy\\b"
-          ],
-          "feedbackText": "No problem! Thanks for letting me know!",
+          "keywords": ["sorry", "busy"],
+          "autonomousChunkPatterns": ["\\bsorry\\s+i\\s*(am|m)\\s+busy\\b", "\\bi\\s*(am|m)\\s+busy\\b"],
+          "guidedChunkPatterns": ["\\bsorry\\b", "\\bbusy\\b"],
+          "rejectPatterns": ["\\byes\\s+i\\s*(am|m)\\s+free\\b", "\\bi\\s*(am|m)\\s+free\\s+on\\s+saturday\\b"],
+          "feedbackText": "No problem! Thanks for checking your calendar!",
           "feedbackAudioId": "proy_m3_q1_fb_busy"
         }
       ]
@@ -274,42 +320,23 @@
       "id": "proy_m3_q2",
       "order": 2,
       "visualType": "calendar_sat_busy_sun_free",
-      "promptText": "Sorry, I'm busy on Saturday! Can you suggest another day?",
+      "promptText": "Saturday is busy for both of us! Look at the green day and suggest it to Benny.",
       "promptAudioId": "proy_m3_q2_prompt",
       "exampleText": "How about Sunday?",
       "exampleAudioId": "proy_m3_q2_example",
-      "parentTipEs": "Benny está ocupado el sábado: propón otro día con How about Sunday?",
+      "parentTipEs": "Propón el domingo: How about Sunday? o Are you free on Sunday?",
       "quickChoices": [
-        {
-          "label": "How about Sunday?",
-          "spokenValue": "How about Sunday?",
-          "icon": "📆"
-        },
-        {
-          "label": "Are you free on Sunday?",
-          "spokenValue": "Are you free on Sunday?",
-          "icon": "🗓️"
-        }
+        { "label": "How about Sunday?", "spokenValue": "How about Sunday?", "icon": "📆" },
+        { "label": "Are you free on Sunday?", "spokenValue": "Are you free on Sunday?", "icon": "✅" }
       ],
       "rules": [
         {
           "id": "proy_m3_q2_r",
-          "keywords": [
-            "how",
-            "about",
-            "sunday",
-            "friday",
-            "free"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bhow\\s+about\\s+(sunday|friday|monday|tomorrow)\\b",
-            "\\bare\\s+you\\s+free\\s+on\\s+sunday\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bhow\\s+about\\b",
-            "\\bsunday\\b"
-          ],
-          "feedbackText": "Yes! I'm free on Sunday!",
+          "keywords": ["sunday"],
+          "autonomousChunkPatterns": ["\\bhow\\s+about\\s+sunday\\b", "\\bare\\s+you\\s+free\\s+on\\s+sunday\\b"],
+          "guidedChunkPatterns": ["\\babout\\s+sunday\\b", "\\bon\\s+sunday\\b"],
+          "rejectPatterns": ["\\bsaturday\\b"],
+          "feedbackText": "Yes, I'm free on Sunday!",
           "feedbackAudioId": "proy_m3_q2_fb"
         }
       ]
@@ -318,50 +345,23 @@
       "id": "proy_m3_q3",
       "order": 3,
       "visualType": "xmas_movie",
-      "promptText": "Awesome! Sunday is free. Suggest an activity with Let's...!",
+      "promptText": "Activity 3 — Make a Plan! Sunday is free! Suggest an activity using Let's...!",
       "promptAudioId": "proy_m3_q3_prompt",
       "exampleText": "Let's watch a movie!",
       "exampleAudioId": "proy_m3_q3_example",
-      "parentTipEs": "Propón un plan: Let's watch a movie! (o play games, eat pizza, listen to music).",
+      "parentTipEs": "Propón un plan para el domingo: Let's watch a movie! (o play video games, eat pizza, listen to music).",
       "quickChoices": [
-        {
-          "label": "Let's watch a movie!",
-          "spokenValue": "Let's watch a movie!",
-          "icon": "🎬"
-        },
-        {
-          "label": "Let's play video games!",
-          "spokenValue": "Let's play video games!",
-          "icon": "🎮"
-        },
-        {
-          "label": "Let's eat pizza!",
-          "spokenValue": "Let's eat pizza!",
-          "icon": "🍕"
-        }
+        { "label": "Let's watch a movie!", "spokenValue": "Let's watch a movie!", "icon": "🎬" },
+        { "label": "Let's play video games!", "spokenValue": "Let's play video games!", "icon": "🎮" },
+        { "label": "Let's eat pizza!", "spokenValue": "Let's eat pizza!", "icon": "🍕" }
       ],
       "rules": [
         {
           "id": "proy_m3_q3_r",
-          "keywords": [
-            "lets",
-            "let",
-            "watch",
-            "movie",
-            "play",
-            "games",
-            "pizza",
-            "music",
-            "park"
-          ],
-          "autonomousChunkPatterns": [
-            "\\blet\\s+us\\s+(watch|play|eat|listen|go|make)\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bwatch\\s+a\\s+movie\\b",
-            "\\bmovie\\b"
-          ],
-          "feedbackText": "That sounds great! I'll bring popcorn!",
+          "keywords": ["watch", "movie", "play", "games", "pizza", "music", "park", "cookies"],
+          "autonomousChunkPatterns": ["\\blet\\s+us\\s+(watch|play|eat|listen|go|make)\\b"],
+          "guidedChunkPatterns": ["\\bwatch\\s+a\\s+movie\\b", "\\bplay\\s+video\\s+games\\b", "\\beat\\s+pizza\\b"],
+          "feedbackText": "That sounds great! I'll bring popcorn on Sunday!",
           "feedbackAudioId": "proy_m3_q3_fb"
         }
       ]
@@ -369,43 +369,23 @@
     {
       "id": "proy_m3_q4",
       "order": 4,
-      "visualType": "calendar_sat_free",
-      "promptText": "Let's watch a movie on Sunday at 4 o'clock! What do you say?",
+      "visualType": "calendar_sat_busy_sun_free",
+      "promptText": "Let's watch a movie on Sunday! Confirm the plan and keep the agreed day!",
       "promptAudioId": "proy_m3_q4_prompt",
-      "exampleText": "That sounds great!",
+      "exampleText": "That sounds great! See you on Sunday!",
       "exampleAudioId": "proy_m3_q4_example",
-      "parentTipEs": "Responde con entusiasmo: That sounds great!",
+      "parentTipEs": "Confirma con entusiasmo manteniendo el domingo acordado: That sounds great! See you on Sunday!",
       "quickChoices": [
-        {
-          "label": "That sounds great!",
-          "spokenValue": "That sounds great!",
-          "icon": "🙌"
-        },
-        {
-          "label": "Sure! See you on Sunday!",
-          "spokenValue": "Sure! See you on Sunday!",
-          "icon": "✨"
-        }
+        { "label": "That sounds great! See you on Sunday!", "spokenValue": "That sounds great! See you on Sunday!", "icon": "🙌" },
+        { "label": "That sounds great!", "spokenValue": "That sounds great!", "icon": "✨" }
       ],
       "rules": [
         {
           "id": "proy_m3_q4_r",
-          "keywords": [
-            "sounds",
-            "great",
-            "sure",
-            "awesome",
-            "yes",
-            "sunday"
-          ],
-          "autonomousChunkPatterns": [
-            "\\bthat\\s+sounds\\s+great\\b",
-            "\\bsee\\s+you\\s+on\\b"
-          ],
-          "guidedChunkPatterns": [
-            "\\bsounds\\s+great\\b",
-            "\\bsure\\b"
-          ],
+          "keywords": ["sounds", "great", "sure", "awesome", "sunday"],
+          "autonomousChunkPatterns": ["\\bthat\\s+sounds\\s+great\\b", "\\bsee\\s+you\\s+on\\s+sunday\\b"],
+          "guidedChunkPatterns": ["\\bsounds\\s+great\\b", "\\bon\\s+sunday\\b"],
+          "rejectPatterns": ["\\bsaturday\\b", "\\bfriday\\b"],
           "feedbackText": "Awesome! See you on Sunday!",
           "feedbackAudioId": "proy_m3_q4_fb"
         }
@@ -413,34 +393,31 @@
     }
   ],
   "askBenny": {
-    "title": "Ask Benny: Find a Free Day!",
-    "subtitleEs": "Pregunta a Benny si está libre el sábado o propón el domingo. Benny responderá según su calendario.",
+    "title": "Ask Benny: Lock In the Weekend Plan!",
+    "subtitleEs": "Consulta el calendario real de Benny: prueba preguntar por sábado y luego negocia el domingo.",
     "promptAudioId": "proy_m3_ab_prompt",
-    "promptText": "Check Benny's schedule! Ask: Are you free on Saturday? or How about Sunday?",
+    "promptText": "Check Benny's weekend calendar! Ask: Are you free on Saturday? or How about Sunday?",
     "targetQuestionText": "Are you free on Saturday?",
     "targetQuestionAudioId": "proy_m3_ab_target",
-    "parentTipEs": "Puedes preguntar Are you free on Saturday? o How about Sunday?",
+    "parentTipEs": "Benny está ocupado viernes y sábado, pero libre el domingo. ¡Pregunta y acuerda el plan!",
     "visualType": "calendar_sat_busy_sun_free",
+    "reactionStyle": "hangout_invite",
+    "contextualMode": "royals_plans",
+    "bennyAvailability": {
+      "fri": "busy",
+      "sat": "busy",
+      "sun": "free"
+    },
     "rules": [
       {
         "id": "proy_m3_ab_r1",
-        "keywords": [
-          "are",
-          "you",
-          "free",
-          "saturday",
-          "sunday",
-          "how",
-          "about"
-        ],
+        "keywords": ["free", "saturday", "sunday", "friday", "movie", "pizza", "games", "music"],
         "autonomousChunkPatterns": [
-          "\\bare\\s+you\\s+free\\s+on\\b",
-          "\\bhow\\s+about\\s+(sunday|saturday)\\b"
+          "\\bare\\s+you\\s+free\\s+on\\s+(friday|saturday|sunday)\\b",
+          "\\bhow\\s+about\\s+(friday|saturday|sunday)\\b",
+          "\\blet\\s+us\\s+(watch|play|eat|listen)\\b"
         ],
-        "guidedChunkPatterns": [
-          "\\bfree\\s+on\\b",
-          "\\bhow\\s+about\\b"
-        ],
+        "guidedChunkPatterns": ["\\bfree\\s+on\\b", "\\bhow\\s+about\\b", "\\b(sunday|saturday|friday)\\b"],
         "feedbackText": "Let me check my calendar!",
         "feedbackAudioId": "proy_m3_ab_ok"
       }
@@ -451,33 +428,19 @@
         "replyText": "Sorry, I'm busy on Saturday! How about Sunday? I'm free then!",
         "replyAudioId": "proy_m3_ab_rep1",
         "visualType": "calendar_sat_busy_sun_free",
-        "visualLabel": "Busy Saturday · Free Sunday"
+        "visualLabel": "Busy Saturday · Free Sunday",
+        "responseTone": "alternative"
       },
       {
         "id": "proy_m3_ab_rep2",
-        "replyText": "Yes, I'm free! Let's watch a movie! That sounds great!",
+        "replyText": "Yes, I'm free on Sunday! Let's watch a movie! That sounds great!",
         "replyAudioId": "proy_m3_ab_rep2",
-        "visualType": "calendar_sat_free",
-        "visualLabel": "Free! Let's watch a movie!"
+        "visualType": "xmas_movie",
+        "visualLabel": "Sunday Plan Locked In!",
+        "responseTone": "accept"
       }
     ],
     "doneAudioId": "proy_m3_ab_done",
-    "doneText": "Plans locked in! Great weekend negotiation!"
-  },
-  "vocabulary": [
-    "free",
-    "busy",
-    "Saturday",
-    "Sunday",
-    "watch a movie"
-  ],
-  "pedagogicalFlow": [
-    "RECOVER",
-    "LISTEN",
-    "PLAY",
-    "SPEAK",
-    "USE"
-  ],
-  "validationNoteEs": "Chunks confirmados con material presencial (sin sustituir por going to). Pendiente de aprobación docente.",
-  "cardVisualType": "calendar_sat_busy_sun_free"
+    "doneText": "Plans locked in for Sunday! Awesome negotiation!"
+  }
 }

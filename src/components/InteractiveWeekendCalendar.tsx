@@ -4,6 +4,8 @@ import type { WeekendCalendarState } from '../types/curriculum';
 
 interface InteractiveWeekendCalendarProps {
   state: WeekendCalendarState;
+  title?: string;
+  compact?: boolean;
   interactive?: boolean;
   onSelectDay?: (day: 'fri' | 'sat' | 'sun') => void;
 }
@@ -21,6 +23,8 @@ const DAY_META: Array<{
 
 export function InteractiveWeekendCalendar({
   state,
+  title,
+  compact = false,
   interactive = true,
   onSelectDay,
 }: InteractiveWeekendCalendarProps) {
@@ -38,26 +42,27 @@ export function InteractiveWeekendCalendar({
 
   const activeStatus = getStatus(activeDay);
   const activeDayLabel = DAY_META.find((d) => d.key === activeDay)?.full || 'Weekend';
+  const headerTitle = title || state.ownerLabel || 'December Weekend Planner';
 
   return (
-    <div className="w-full max-w-md rounded-3xl bg-white border-2 border-[#663399]/20 shadow-sm overflow-hidden">
+    <div className={`w-full ${compact ? 'max-w-[260px]' : 'max-w-md'} rounded-3xl bg-white border-2 border-[#663399]/20 shadow-sm overflow-hidden`}>
       {/* Header bar */}
-      <div className="bg-[#663399] text-white px-4 py-2.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <CalendarDays className="w-4 h-4 text-[#FFD600]" aria-hidden="true" />
-          <span className="font-display text-sm font-extrabold tracking-tight">
-            December Weekend Planner
+      <div className="bg-[#663399] text-white px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <CalendarDays className="w-4 h-4 text-[#FFD600] shrink-0" aria-hidden="true" />
+          <span className="font-display text-xs sm:text-sm font-extrabold tracking-tight truncate">
+            {headerTitle}
           </span>
         </div>
         {state.planLabel && (
-          <span className="text-[11px] font-extrabold bg-[#FFD600] text-[#2A1442] px-2.5 py-0.5 rounded-lg">
+          <span className="text-[10px] font-extrabold bg-[#FFD600] text-[#2A1442] px-2 py-0.5 rounded-lg shrink-0">
             {state.planLabel}
           </span>
         )}
       </div>
 
       {/* 3 interactive day tiles */}
-      <div className="p-3.5 grid grid-cols-3 gap-2.5 bg-[#FAF7FF]">
+      <div className={`${compact ? 'p-2.5 gap-1.5' : 'p-3.5 gap-2.5'} grid grid-cols-3 bg-[#FAF7FF]`}>
         {DAY_META.map((day) => {
           const status = getStatus(day.key);
           const isSelected = activeDay === day.key;

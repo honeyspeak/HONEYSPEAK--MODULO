@@ -61,6 +61,41 @@ function selectVoice(clipId: string, clip: ManifestClip): VoiceSpec {
   }
 
   const lower = clipId.toLowerCase();
+
+  // Character-differentiated preteen/youth voices for multi-speaker dialogues & group chats
+  if (lower.includes('_emma_')) {
+    return {
+      voice: 'en-US-AvaNeural',
+      rate: '-2%',
+      pitch: '+2Hz',
+      subdir: 'en',
+    };
+  }
+  if (lower.includes('_leo_')) {
+    return {
+      voice: 'en-US-AndrewNeural',
+      rate: '-2%',
+      pitch: '+2Hz',
+      subdir: 'en',
+    };
+  }
+  if (lower.includes('_sofia_')) {
+    return {
+      voice: 'en-US-EmmaNeural',
+      rate: '-2%',
+      pitch: '+1Hz',
+      subdir: 'en',
+    };
+  }
+  if (lower.includes('_mateo_')) {
+    return {
+      voice: 'en-US-BrianNeural',
+      rate: '-3%',
+      pitch: '+1Hz',
+      subdir: 'en',
+    };
+  }
+
   // Royals (10–13 years): natural, articulate modern American English, zero baby-talk
   if (/^(proy_|roy_|royals_)/.test(lower)) {
     return {
@@ -272,7 +307,7 @@ async function main(): Promise<void> {
     }
   }
 
-  manifest.version = `2026.12.04-mp3-v2`;
+  manifest.version = `2026.12.04-mp3-v3`;
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 
   console.log(
