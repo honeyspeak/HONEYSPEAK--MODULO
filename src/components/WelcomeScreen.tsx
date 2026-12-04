@@ -18,6 +18,7 @@ import {
 } from '../types/groups';
 import type { StudentSubmissionDoc } from '../types/submissions';
 import type { EquippedAccessoryValue, StudentRewardsSummary } from '../data/lessonRewards';
+import { getMissionCoverArt } from '../data/week5VisualAssets';
 import { getLessonMediaItems } from '../services/lessonSettingsService';
 import { ActionIllustration, type ActionIllustrationKind } from './ActionIllustration';
 import { HoneyBotMascot } from './HoneyBotMascot';
@@ -449,7 +450,28 @@ export function WelcomeScreen({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center bg-white rounded-3xl border border-[#663399]/14 p-5 sm:p-9 shadow-sm">
+        <div className="bg-white rounded-3xl border border-[#663399]/14 shadow-sm overflow-hidden">
+          {(() => {
+            const missionCover = getMissionCoverArt(lesson.id);
+            if (!missionCover) return null;
+            return (
+              <div className="relative w-full aspect-[16/7] sm:aspect-[16/6] bg-[#2A1442] overflow-hidden border-b border-[#663399]/12">
+                <img
+                  src={missionCover.src}
+                  alt={missionCover.alt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2A1442]/88 via-[#2A1442]/35 to-transparent px-5 sm:px-8 py-3 flex items-end justify-between gap-2">
+                  <p className="font-display text-xs sm:text-sm font-extrabold text-white drop-shadow-xs">
+                    {missionCover.taglineEs}
+                  </p>
+                </div>
+              </div>
+            );
+          })()}
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center p-5 sm:p-9">
           {/* Left: Volume Reminder ABOVE HoneyBot + Signature Yellow Speaker Button */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center text-center gap-3">
             <VolumeInlineNotice isSpeaking={isSpeaking} onTestSound={onTestSound} />
@@ -599,6 +621,7 @@ export function WelcomeScreen({
                   </button>
                 ))}
             </div>
+          </div>
           </div>
         </div>
       )}

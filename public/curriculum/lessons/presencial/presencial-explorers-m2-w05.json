@@ -541,6 +541,7 @@
     "targetQuestionAudioId": "pexp_m5_ab_target",
     "parentTipEs": "Puede preguntar por cualquier actividad: Do you want to decorate the tree / drink hot chocolate / watch a Christmas movie / exchange gifts / wrap presents?",
     "visualType": "xmas_cookies",
+    "reactionStyle": "party_negotiation",
     "rules": [
       {
         "id": "pexp_m5_ab_r1",
@@ -577,14 +578,24 @@
         "replyText": "Yes, I do! Let's make Christmas cookies and drink hot chocolate!",
         "replyAudioId": "pexp_m5_ab_rep1",
         "visualType": "xmas_cookies",
-        "visualLabel": "Yes, I do!"
+        "visualLabel": "Yes, I do!",
+        "responseTone": "accept"
       },
       {
         "id": "pexp_m5_ab_rep2",
         "replyText": "No, I don't want to wrap presents yet, let's watch a Christmas movie first!",
         "replyAudioId": "pexp_m5_ab_rep2",
         "visualType": "xmas_movie",
-        "visualLabel": "No, I don't — Movie first!"
+        "visualLabel": "Let's watch a movie instead!",
+        "responseTone": "alternative"
+      },
+      {
+        "id": "pexp_m5_ab_rep3",
+        "replyText": "No, I don't, sorry! Let's try a cozy party game later!",
+        "replyAudioId": "pexp_m5_ab_rep3",
+        "visualType": "xmas_hot_chocolate",
+        "visualLabel": "No, I don't, sorry!",
+        "responseTone": "decline"
       }
     ],
     "doneAudioId": "pexp_m5_ab_done",

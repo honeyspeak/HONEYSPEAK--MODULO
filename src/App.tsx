@@ -755,6 +755,14 @@ export default function App() {
     selectedSessionNumber,
   ]);
 
+  // Keep Studio TTS voice profile aligned with the student's age level and warm up lesson clips
+  useEffect(() => {
+    audioPlayer.setVoiceProfile(activeProgram);
+    if (lesson) {
+      audioPlayer.preloadLesson(lesson, activeProgram);
+    }
+  }, [activeProgram, lesson]);
+
   // Load the JSON for the currently selected session slot
   useEffect(() => {
     if (!manifest) return;
@@ -2623,6 +2631,7 @@ export default function App() {
                 equippedAccessory={activeEquippedAccessory}
                 onClaimChest={handleClaimSessionChest}
                 onEquipAccessory={handleEquipAccessory}
+                orderedRoutineCards={orderedRoutineCards}
                 sessionCaptures={sessionCaptures}
                 user={user}
                 defaultStudentName={studentProfile?.studentName || ''}

@@ -21,12 +21,13 @@ import type {
 } from '../data/lessonRewards';
 import { signInWithGoogle } from '../firebase';
 import { submitSessionToTeacher } from '../services/submissionsService';
-import type { Lesson } from '../types/curriculum';
+import type { Lesson, RoutineCard } from '../types/curriculum';
 import { DEFAULT_TEACHER_NAME, type AcademyProgram } from '../types/groups';
 import type { SessionAnswerCapture } from '../types/submissions';
 import { ActionIllustration } from './ActionIllustration';
 import { HoneyBotMascot } from './HoneyBotMascot';
 import { LessonRewardChestCard } from './LessonRewardChestCard';
+import { MissionFinaleShowcase } from './MissionFinaleShowcase';
 import { RoyalsTrialCelebration } from './RoyalsTrialCelebration';
 import { TrialWhatsNextCard } from './TrialWhatsNextCard';
 
@@ -45,6 +46,7 @@ interface CompletionScreenProps {
   equippedAccessory?: EquippedAccessoryValue;
   onClaimChest?: () => void;
   onEquipAccessory?: (accessoryId: BennyAccessoryId) => void;
+  orderedRoutineCards?: RoutineCard[];
   sessionCaptures: Record<string, SessionAnswerCapture>;
   user: User | null;
   defaultStudentName?: string;
@@ -72,6 +74,7 @@ export function CompletionScreen({
   equippedAccessory = '',
   onClaimChest,
   onEquipAccessory,
+  orderedRoutineCards = [],
   sessionCaptures,
   user,
   defaultStudentName = '',
@@ -232,6 +235,13 @@ export function CompletionScreen({
             {completedCount} / {lesson.questions.length} completed · completadas ({scorePercent}%)
           </p>
         </div>
+
+        {/* Dynamic Week 5 Mission Finale (Custom Party / Agreed Hangout Plan / Discovered Workshop Toys) */}
+        <MissionFinaleShowcase
+          lesson={lesson}
+          orderedRoutineCards={orderedRoutineCards}
+          sessionCaptures={sessionCaptures}
+        />
 
         {/* Intuitive Primary CTA: For Trial -> Jump straight to Mi Progreso; For Regular -> Play Again */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto pt-1">

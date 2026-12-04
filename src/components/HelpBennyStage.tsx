@@ -8,7 +8,9 @@ import type {
 } from '../types/curriculum';
 import { ActionIllustration } from './ActionIllustration';
 import { HoneyBotMascot } from './HoneyBotMascot';
+import { InteractiveWeekendCalendar } from './InteractiveWeekendCalendar';
 import { QuestionVisualCard } from './QuestionVisualCard';
+import { RoyalsGroupChatCard } from './RoyalsGroupChatCard';
 import { VolumeInlineNotice } from './VolumeCheckButton';
 
 interface HelpBennyStageProps {
@@ -264,14 +266,44 @@ export function HelpBennyStage({
                   : 'bg-[#FFFDF4] border-[#FFD600]/80'
               }`}
             >
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-                <div className="shrink-0 relative">
-                  <QuestionVisualCard
-                    visualType={currentRound.sceneVisualType}
-                    label={currentRound.sceneBadgeEs}
-                    size="lg"
-                  />
-                  {solvedChoiceId && (
+              <div className="flex flex-col lg:flex-row items-center justify-center gap-4 sm:gap-6">
+                <div className="shrink-0 relative w-full lg:w-auto flex flex-col items-center gap-3">
+                  {currentRound.chatMessages && currentRound.chatMessages.length > 0 ? (
+                    <RoyalsGroupChatCard
+                      title={currentRound.sceneBadgeEs}
+                      messages={currentRound.chatMessages}
+                      pendingReplyText={
+                        solvedChoiceId
+                          ? currentRound.choices.find((c) => c.id === solvedChoiceId)?.label || null
+                          : null
+                      }
+                    />
+                  ) : currentRound.calendarState ? (
+                    <InteractiveWeekendCalendar
+                      state={{
+                        ...currentRound.calendarState,
+                        sun: solvedChoiceId
+                          ? 'agreed'
+                          : currentRound.calendarState.sun,
+                        planLabel: solvedChoiceId ? 'Plan Confirmed!' : currentRound.calendarState.planLabel,
+                      }}
+                    />
+                  ) : (
+                    <QuestionVisualCard
+                      visualType={currentRound.sceneVisualType}
+                      label={currentRound.sceneBadgeEs}
+                      size="lg"
+                    />
+                  )}
+                  {currentRound.chatMessages && currentRound.calendarState && (
+                    <InteractiveWeekendCalendar
+                      state={{
+                        ...currentRound.calendarState,
+                        sun: solvedChoiceId ? 'agreed' : currentRound.calendarState.sun,
+                      }}
+                    />
+                  )}
+                  {solvedChoiceId && !currentRound.chatMessages && !currentRound.calendarState && (
                     <span
                       aria-hidden="true"
                       className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-emerald-600 text-white border-3 border-white shadow-md flex items-center justify-center"

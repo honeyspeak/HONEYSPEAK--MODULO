@@ -21,6 +21,7 @@ import type {
   MatchResult,
   WhisperStatus,
 } from '../types/curriculum';
+import { HONEYBEES_MYSTERY_BOX_IMG } from '../data/week5VisualAssets';
 import { ActionIllustration } from './ActionIllustration';
 import { HoneyBotMascot } from './HoneyBotMascot';
 import { ModelLoaderBanner } from './ModelLoaderBanner';
@@ -410,95 +411,131 @@ export function MagicBoxStage({
                   {currentBox.boxLabelEs} · {currentBox.clueText}
                 </p>
 
-                {/* Animated Custom Illustrated Magic Mystery Box + Visual Peeking Clue for Pre-Readers */}
-                <div className="flex items-center justify-center gap-4 sm:gap-6 py-1">
-                  <svg
-                    viewBox="0 0 180 156"
-                    className={`w-36 h-32 sm:w-44 sm:h-36 transition-transform duration-200 shrink-0 ${
-                      isRecording ? 'scale-105' : ''
-                    }`}
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    {/* Soft glow behind box */}
-                    <ellipse cx="90" cy="136" rx="64" ry="12" fill="#663399" fillOpacity="0.12" />
-                    {/* Box base */}
-                    <rect
-                      x="34"
-                      y="62"
-                      width="112"
-                      height="70"
-                      rx="16"
-                      fill="#663399"
-                      stroke="#2A1442"
-                      strokeWidth="4"
-                    />
-                    {/* Gold vertical ribbon */}
-                    <rect x="78" y="62" width="24" height="70" fill="#FFD600" />
-                    <line x1="78" y1="62" x2="78" y2="132" stroke="#2A1442" strokeWidth="3" />
-                    <line x1="102" y1="62" x2="102" y2="132" stroke="#2A1442" strokeWidth="3" />
-                    {/* Box lid */}
-                    <rect
-                      x="24"
-                      y="42"
-                      width="132"
-                      height="26"
-                      rx="10"
-                      fill="#FFD600"
-                      stroke="#2A1442"
-                      strokeWidth="4"
-                    />
-                    {/* Cute bow loops */}
-                    <path
-                      d="M90 42 C72 16 46 22 58 42 Z"
-                      fill="#FF8AA8"
-                      stroke="#2A1442"
-                      strokeWidth="3.5"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M90 42 C108 16 134 22 122 42 Z"
-                      fill="#FF8AA8"
-                      stroke="#2A1442"
-                      strokeWidth="3.5"
-                      strokeLinejoin="round"
-                    />
-                    <circle cx="90" cy="40" r="8" fill="#FFD600" stroke="#2A1442" strokeWidth="3.5" />
-                    {/* Magic question mark medallion */}
-                    <circle cx="90" cy="98" r="18" fill="#FFFFFF" stroke="#2A1442" strokeWidth="3.5" />
-                    <text
-                      x="90"
-                      y="106"
-                      textAnchor="middle"
-                      fill="#663399"
-                      fontSize="24"
-                      fontWeight="900"
-                      fontFamily="sans-serif"
-                    >
-                      ?
-                    </text>
-                    {/* Tiny sparkles */}
-                    <path
-                      d="M26 24 L29 31 L36 34 L29 37 L26 44 L23 37 L16 34 L23 31 Z"
-                      fill="#FFD600"
-                    />
-                    <path
-                      d="M154 20 L156.5 26 L162 28.5 L156.5 31 L154 37 L151.5 31 L146 28.5 L151.5 26 Z"
-                      fill="#663399"
-                    />
-                  </svg>
-
-                  {!currentBox.isMysteryGuess && (
-                    <div className="flex flex-col items-center gap-1.5">
-                      <span className="text-[11px] font-bold text-[#663399]">Pista visual</span>
-                      <div className="rounded-2xl p-1.5 bg-white/90 border-2 border-dashed border-[#663399]/30 opacity-85">
-                        <QuestionVisualCard
-                          visualType={currentBox.revealVisualType}
-                          label={currentBox.clueText}
-                          size="sm"
+                {/* Animated Custom Illustrated Magic Mystery Box + Layered States */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 py-1">
+                  {currentBox.isMysteryGuess ? (
+                    <div className="relative flex flex-col items-center gap-2">
+                      <div
+                        className={`relative w-44 h-44 sm:w-52 sm:h-52 rounded-3xl overflow-hidden border-3 shadow-md transition-all duration-300 bg-[#FFFDF2] ${
+                          mascotMood === 'retry'
+                            ? 'border-rose-400 scale-[0.98] -rotate-2'
+                            : isRecording
+                              ? 'border-[#FFD600] scale-105 ring-4 ring-[#FFD600]/45'
+                              : 'border-[#663399]/25'
+                        }`}
+                      >
+                        <img
+                          src={HONEYBEES_MYSTERY_BOX_IMG}
+                          alt="Mystery Box cerrada"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center"
                         />
+                        {/* Layered floating mystery ? medallion (never leaks the toy!) */}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute top-2.5 right-2.5 w-11 h-11 rounded-full bg-[#663399] text-[#FFD600] border-3 border-white shadow-md font-display text-2xl font-extrabold flex items-center justify-center ${
+                            isRecording ? 'animate-bounce' : ''
+                          }`}
+                        >
+                          ?
+                        </span>
+                        {/* State overlay when Benny responds negatively ("No, it isn't!") */}
+                        {lastResult && !lastResult.matched && (
+                          <div className="absolute inset-x-2 bottom-2 rounded-xl bg-rose-600/95 text-white px-2.5 py-1.5 text-xs font-display font-extrabold shadow-sm">
+                            No, it isn&apos;t! Try again!
+                          </div>
+                        )}
                       </div>
+                      <span className="text-[11px] font-extrabold text-[#663399]">
+                        {isRecording
+                          ? 'Benny está escuchando tu pregunta…'
+                          : mascotMood === 'retry'
+                            ? '¡Benny dice que no! Pregunta por otro juguete'
+                            : '¿Qué juguete está escondido adentro?'}
+                      </span>
                     </div>
+                  ) : (
+                    <>
+                      <svg
+                        viewBox="0 0 180 156"
+                        className={`w-36 h-32 sm:w-44 sm:h-36 transition-transform duration-200 shrink-0 ${
+                          isRecording ? 'scale-105' : ''
+                        }`}
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <ellipse cx="90" cy="136" rx="64" ry="12" fill="#663399" fillOpacity="0.12" />
+                        <rect
+                          x="34"
+                          y="62"
+                          width="112"
+                          height="70"
+                          rx="16"
+                          fill="#663399"
+                          stroke="#2A1442"
+                          strokeWidth="4"
+                        />
+                        <rect x="78" y="62" width="24" height="70" fill="#FFD600" />
+                        <line x1="78" y1="62" x2="78" y2="132" stroke="#2A1442" strokeWidth="3" />
+                        <line x1="102" y1="62" x2="102" y2="132" stroke="#2A1442" strokeWidth="3" />
+                        <rect
+                          x="24"
+                          y="42"
+                          width="132"
+                          height="26"
+                          rx="10"
+                          fill="#FFD600"
+                          stroke="#2A1442"
+                          strokeWidth="4"
+                        />
+                        <path
+                          d="M90 42 C72 16 46 22 58 42 Z"
+                          fill="#FF8AA8"
+                          stroke="#2A1442"
+                          strokeWidth="3.5"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M90 42 C108 16 134 22 122 42 Z"
+                          fill="#FF8AA8"
+                          stroke="#2A1442"
+                          strokeWidth="3.5"
+                          strokeLinejoin="round"
+                        />
+                        <circle cx="90" cy="40" r="8" fill="#FFD600" stroke="#2A1442" strokeWidth="3.5" />
+                        <circle cx="90" cy="98" r="18" fill="#FFFFFF" stroke="#2A1442" strokeWidth="3.5" />
+                        <text
+                          x="90"
+                          y="106"
+                          textAnchor="middle"
+                          fill="#663399"
+                          fontSize="24"
+                          fontWeight="900"
+                          fontFamily="sans-serif"
+                        >
+                          ?
+                        </text>
+                        <path
+                          d="M26 24 L29 31 L36 34 L29 37 L26 44 L23 37 L16 34 L23 31 Z"
+                          fill="#FFD600"
+                        />
+                        <path
+                          d="M154 20 L156.5 26 L162 28.5 L156.5 31 L154 37 L151.5 31 L146 28.5 L151.5 26 Z"
+                          fill="#663399"
+                        />
+                      </svg>
+
+                      <div className="flex flex-col items-center gap-1.5">
+                        <span className="text-[11px] font-bold text-[#663399]">Pista visual</span>
+                        <div className="rounded-2xl p-1.5 bg-white/90 border-2 border-dashed border-[#663399]/30 opacity-85">
+                          <QuestionVisualCard
+                            visualType={currentBox.revealVisualType}
+                            label={currentBox.clueText}
+                            size="sm"
+                          />
+                        </div>
+                      </div>
+                    </>
                   )}
                 </div>
 
@@ -524,9 +561,13 @@ export function MagicBoxStage({
             ) : (
               /* OPENED SURPRISE REVEAL! */
               <div className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#FFF7CC] to-white border-2 border-[#FFD600] p-6 flex flex-col items-center gap-3.5 shadow-sm">
-                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#663399]">
+                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl">
                   <Sparkles className="w-4 h-4 text-[#D9A700]" aria-hidden="true" />
-                  <span>¡Sorpresa abierta! · {lastResult?.tierLabelEs || '¡Excelente!'}</span>
+                  <span>
+                    {currentBox.isMysteryGuess
+                      ? `Yes, it is! · ¡Lo descubriste! (${lastResult?.tierLabelEs || '¡Genial!'})`
+                      : `¡Sorpresa abierta! · ${lastResult?.tierLabelEs || '¡Excelente!'}`}
+                  </span>
                 </div>
 
                 <div className="relative">

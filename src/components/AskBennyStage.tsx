@@ -22,6 +22,11 @@ import type {
   WhisperStatus,
 } from '../types/curriculum';
 import type { AnswerCaptureMode } from '../types/submissions';
+import {
+  detectHolidayActivityVisual,
+  detectToyVisual,
+  HONEYBEES_MYSTERY_BOX_IMG,
+} from '../data/week5VisualAssets';
 import { ActionIllustration } from './ActionIllustration';
 import { HoneyBotMascot } from './HoneyBotMascot';
 import { ModelLoaderBanner } from './ModelLoaderBanner';
@@ -362,22 +367,74 @@ export function AskBennyStage({
 
             {currentReply ? (
               <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-2.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
-                  <Sparkles className="w-4 h-4 text-[#D9A700]" aria-hidden="true" />
-                  <span>
-                    Benny responde · {lastResult?.tierLabelEs || '¡Excelente pregunta!'}
+                <div className="flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
+                  <span className="inline-flex items-center gap-1.5 text-emerald-700">
+                    <Sparkles className="w-4 h-4 text-[#D9A700]" aria-hidden="true" />
+                    <span>
+                      Benny responde · {lastResult?.tierLabelEs || '¡Excelente pregunta!'}
+                    </span>
                   </span>
+                  {currentReply.responseTone === 'accept' && (
+                    <span className="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px]">
+                      Accepts · ¡Acepta!
+                    </span>
+                  )}
+                  {currentReply.responseTone === 'decline' && (
+                    <span className="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 text-[11px]">
+                      Declines politely · Declina amablemente
+                    </span>
+                  )}
+                  {currentReply.responseTone === 'alternative' && (
+                    <span className="px-2 py-0.5 rounded-lg bg-[#FFF7CC] text-[#2A1442] border border-[#FFD600] text-[11px]">
+                      Alternative · Propone alternativa
+                    </span>
+                  )}
                 </div>
-                <div className="flex items-center gap-3.5 bg-white rounded-2xl border-2 border-[#FFD600] p-3 shadow-xs">
-                  <QuestionVisualCard
-                    visualType={currentReply.visualType}
-                    label={getReplyLabel(currentReply)}
-                    size="sm"
-                  />
-                  <p className="font-display text-xl sm:text-2xl font-extrabold text-[#2A1442] text-left leading-snug">
-                    “{getReplyText(currentReply)}”
-                  </p>
-                </div>
+                {(() => {
+                  const spokenQ = lastResult?.rawText || '';
+                  let replyVisual = currentReply.visualType;
+                  let replyLabel = getReplyLabel(currentReply);
+                  if (currentReply.responseTone === 'accept' && spokenQ) {
+                    const detectedAct = detectHolidayActivityVisual(spokenQ, currentReply.visualType);
+                    replyVisual = detectedAct.visualType;
+                    replyLabel = detectedAct.label;
+                  } else if (config.reactionStyle === 'mystery_box' && spokenQ && /no,/i.test(getReplyText(currentReply))) {
+                    const guessedToy = detectToyVisual(spokenQ);
+                    if (guessedToy) {
+                      replyVisual = guessedToy.visualType;
+                      replyLabel = guessedToy.label;
+                    }
+                  }
+                  return (
+                    <div className="flex items-center gap-3.5 bg-white rounded-2xl border-2 border-[#FFD600] p-3 shadow-xs">
+                      <QuestionVisualCard
+                        visualType={replyVisual}
+                        label={replyLabel}
+                        size="sm"
+                      />
+                      <p className="font-display text-xl sm:text-2xl font-extrabold text-[#2A1442] text-left leading-snug">
+                        “{getReplyText(currentReply)}”
+                      </p>
+                    </div>
+                  );
+                })()}
+              </div>
+            ) : config.hideVisualUntilReply ? (
+              <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-2 border-[#663399]/25 bg-[#FFFDF2] shadow-sm">
+                <img
+                  src={HONEYBEES_MYSTERY_BOX_IMG}
+                  alt="Caja misteriosa de Benny"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center"
+                />
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-2 right-2 w-9 h-9 rounded-full bg-[#663399] text-[#FFD600] border-2 border-white shadow font-display text-xl font-extrabold flex items-center justify-center ${
+                    isRecording ? 'animate-bounce' : ''
+                  }`}
+                >
+                  ?
+                </span>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-2">

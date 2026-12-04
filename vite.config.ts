@@ -61,6 +61,7 @@ export default defineConfig(() => {
           clientsClaim: true,
           skipWaiting: true,
           navigateFallback: 'index.html',
+          navigateFallbackDenylist: [/^\/api\//],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
             {
@@ -94,13 +95,12 @@ export default defineConfig(() => {
             },
             {
               urlPattern: /\/audio\/.*\.mp3(\?.*)?$/i,
-              handler: 'NetworkFirst',
+              handler: 'CacheFirst',
               options: {
-                cacheName: 'honeyspeak-audio-v3',
-                networkTimeoutSeconds: 3,
+                cacheName: 'honeyspeak-audio-v4',
                 expiration: {
-                  maxEntries: 400,
-                  maxAgeSeconds: 60 * 60 * 24 * 90,
+                  maxEntries: 1500,
+                  maxAgeSeconds: 60 * 60 * 24 * 120,
                 },
                 cacheableResponse: {
                   statuses: [200],

@@ -310,37 +310,50 @@ export function YesNoStage({
             )}
 
             {/* 2 Giant Tactile YES / NO Buttons */}
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-5 w-full max-w-md pt-1">
-              <button
-                type="button"
-                disabled={locked}
-                onClick={() => {
-                  void handleAnswer(true);
-                }}
-                className="min-h-[86px] px-4 py-4 rounded-3xl bg-emerald-600 hover:bg-emerald-700 border-b-4 border-emerald-800 disabled:opacity-60 active:translate-y-0.5 active:border-b-2 text-white font-display font-extrabold shadow-md shadow-emerald-600/20 flex flex-col items-center justify-center gap-1 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-              >
-                <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                  <Check className="w-6 h-6 stroke-[3]" aria-hidden="true" />
-                </span>
-                <span className="text-lg sm:text-xl leading-none">YES!</span>
-                <span className="text-xs font-semibold text-white/95">Sí</span>
-              </button>
+            {(() => {
+              const isToyQuestion = /^is it\b/i.test(currentRound.spokenSentence.trim());
+              return (
+                <div className="grid grid-cols-2 gap-3.5 sm:gap-5 w-full max-w-md pt-1">
+                  <button
+                    type="button"
+                    disabled={locked}
+                    onClick={() => {
+                      void handleAnswer(true);
+                    }}
+                    className="min-h-[86px] px-4 py-4 rounded-3xl bg-emerald-600 hover:bg-emerald-700 border-b-4 border-emerald-800 disabled:opacity-60 active:translate-y-0.5 active:border-b-2 text-white font-display font-extrabold shadow-md shadow-emerald-600/20 flex flex-col items-center justify-center gap-1 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  >
+                    <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                      <Check className="w-6 h-6 stroke-[3]" aria-hidden="true" />
+                    </span>
+                    <span className="text-lg sm:text-xl leading-none">
+                      {isToyQuestion ? 'Yes, it is!' : 'YES!'}
+                    </span>
+                    <span className="text-xs font-semibold text-white/95">
+                      {isToyQuestion ? '¡Sí, sí es!' : 'Sí'}
+                    </span>
+                  </button>
 
-              <button
-                type="button"
-                disabled={locked}
-                onClick={() => {
-                  void handleAnswer(false);
-                }}
-                className="min-h-[86px] px-4 py-4 rounded-3xl bg-[#E14B4B] hover:bg-[#CC3D3D] border-b-4 border-[#B53131] disabled:opacity-60 active:translate-y-0.5 active:border-b-2 text-white font-display font-extrabold shadow-md shadow-[#E14B4B]/20 flex flex-col items-center justify-center gap-1 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E14B4B]"
-              >
-                <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                  <X className="w-6 h-6 stroke-[3]" aria-hidden="true" />
-                </span>
-                <span className="text-lg sm:text-xl leading-none">NO!</span>
-                <span className="text-xs font-semibold text-white/95">No</span>
-              </button>
-            </div>
+                  <button
+                    type="button"
+                    disabled={locked}
+                    onClick={() => {
+                      void handleAnswer(false);
+                    }}
+                    className="min-h-[86px] px-4 py-4 rounded-3xl bg-[#E14B4B] hover:bg-[#CC3D3D] border-b-4 border-[#B53131] disabled:opacity-60 active:translate-y-0.5 active:border-b-2 text-white font-display font-extrabold shadow-md shadow-[#E14B4B]/20 flex flex-col items-center justify-center gap-1 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E14B4B]"
+                  >
+                    <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                      <X className="w-6 h-6 stroke-[3]" aria-hidden="true" />
+                    </span>
+                    <span className="text-lg sm:text-xl leading-none">
+                      {isToyQuestion ? "No, it isn't!" : 'NO!'}
+                    </span>
+                    <span className="text-xs font-semibold text-white/95">
+                      {isToyQuestion ? '¡No, no es!' : 'No'}
+                    </span>
+                  </button>
+                </div>
+              );
+            })()}
           </div>
         ) : (
           /* Completed Celebration State */

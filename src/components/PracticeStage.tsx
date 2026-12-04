@@ -14,6 +14,7 @@ import {
   getHoneyBeesKidFeelingArt,
   HONEYBEES_ACTIVITY_ART,
 } from '../data/honeybeesActivityArt';
+import { detectHolidayActivityVisual } from '../data/week5VisualAssets';
 import type {
   LessonVideoSettings,
   MascotMood,
@@ -26,6 +27,7 @@ import type { SessionAnswerCapture } from '../types/submissions';
 import { ActionIllustration } from './ActionIllustration';
 import { HoneyBotMascot } from './HoneyBotMascot';
 import { HoneycombProgress } from './HoneycombProgress';
+import { InteractiveWeekendCalendar } from './InteractiveWeekendCalendar';
 import { ModelLoaderBanner } from './ModelLoaderBanner';
 import { QuestionVisualCard } from './QuestionVisualCard';
 import { VolumeInlineNotice } from './VolumeCheckButton';
@@ -268,10 +270,43 @@ export function PracticeStage({
                   );
                 }
               }
+
+              if (
+                question.visualType === 'calendar_sat_free' ||
+                question.visualType === 'calendar_sat_busy_sun_free'
+              ) {
+                const spokenText = (lastResult?.rawText || currentCapture?.transcript || '').toLowerCase();
+                const isSatFree = question.visualType === 'calendar_sat_free';
+                const agreedSun = /sunday/.test(spokenText) && Boolean(lastResult?.matched || currentCapture?.matched);
+                const agreedSat = /saturday/.test(spokenText) && isSatFree && Boolean(lastResult?.matched || currentCapture?.matched);
+                return (
+                  <InteractiveWeekendCalendar
+                    state={{
+                      fri: 'busy',
+                      sat: agreedSat ? 'agreed' : isSatFree ? 'free' : 'busy',
+                      sun: agreedSun ? 'agreed' : isSatFree ? 'busy' : 'free',
+                      highlightDay: agreedSun ? 'sun' : agreedSat ? 'sat' : isSatFree ? 'sat' : 'sun',
+                      planLabel: agreedSun ? 'Sunday Plan!' : agreedSat ? 'Saturday Plan!' : undefined,
+                    }}
+                  />
+                );
+              }
+
+              const spokenOrCaptured = lastResult?.rawText || currentCapture?.transcript || '';
+              const isHolidayPlanQuestion =
+                question.visualType.startsWith('xmas_') ||
+                question.visualType === 'royals_games' ||
+                question.visualType === 'royals_music' ||
+                question.visualType === 'royals_pizza';
+              const resolvedVisual =
+                spokenOrCaptured && isHolidayPlanQuestion
+                  ? detectHolidayActivityVisual(spokenOrCaptured, question.visualType)
+                  : { visualType: question.visualType, label: question.promptText };
+
               return (
                 <QuestionVisualCard
-                  visualType={question.visualType}
-                  label={question.promptText}
+                  visualType={resolvedVisual.visualType}
+                  label={resolvedVisual.label}
                   size="lg"
                 />
               );

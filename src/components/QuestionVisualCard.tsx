@@ -11,6 +11,7 @@ import royalsGreetingImg from '../assets/images/royals_greeting_card_17954729134
 import royalsMusicImg from '../assets/images/royals_music_card_1795472912816.jpg';
 import royalsPizzaImg from '../assets/images/royals_pizza_card_1795472914247.jpg';
 import royalsSoccerImg from '../assets/images/royals_soccer_card_1795472914238.jpg';
+import { HONEYBEES_MYSTERY_BOX_IMG } from '../data/week5VisualAssets';
 import type { QuestionVisualType } from '../types/curriculum';
 import { renderMyLittleWorldVisual } from './MyLittleWorldVisuals';
 import { renderPresencialVisual } from './PresencialVisuals';
@@ -30,6 +31,7 @@ const STORYBOOK_ILLUSTRATIONS: Partial<
   royals_pizza: { src: royalsPizzaImg, imgClassName: 'object-cover object-top' },
   royals_dog: { src: royalsDogImg, imgClassName: 'object-cover object-center' },
   royals_cat: { src: royalsCatImg, imgClassName: 'object-cover object-center' },
+  mystery_box_closed: { src: HONEYBEES_MYSTERY_BOX_IMG, imgClassName: 'object-cover object-center' },
 };
 
 interface QuestionVisualCardProps {

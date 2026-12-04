@@ -75,21 +75,30 @@
       },
       {
         "id": "proy_m5_lm_5",
-        "label": "Wrap presents & pizza",
-        "spokenSentence": "Let's eat pizza and wrap presents together!",
+        "label": "Eat pizza",
+        "spokenSentence": "Would you like to eat pizza with our friends?",
         "audioId": "proy_m5_lm_5",
         "successAudioId": "proy_m5_lm_5_ok",
-        "successText": "That sounds great! Pizza and presents!",
-        "visualType": "xmas_wrap_presents"
+        "successText": "Yes, I'd love to eat pizza!",
+        "visualType": "royals_pizza"
       },
       {
         "id": "proy_m5_lm_6",
-        "label": "Exchange gifts",
-        "spokenSentence": "Would you like to exchange gifts with our friend group on Sunday?",
+        "label": "Play video games",
+        "spokenSentence": "Would you like to play video games on Sunday?",
         "audioId": "proy_m5_lm_6",
         "successAudioId": "proy_m5_lm_6_ok",
-        "successText": "Yes, I'd love to exchange gifts!",
-        "visualType": "xmas_exchange_gifts"
+        "successText": "Sure! Let's play video games!",
+        "visualType": "royals_games"
+      },
+      {
+        "id": "proy_m5_lm_7",
+        "label": "Listen to music",
+        "spokenSentence": "Would you like to listen to music together?",
+        "audioId": "proy_m5_lm_7",
+        "successAudioId": "proy_m5_lm_7_ok",
+        "successText": "Yes, I'd love to listen to music!",
+        "visualType": "royals_music"
       }
     ]
   },
@@ -109,6 +118,33 @@
         "bennyPromptText": "In the group chat, Mia says: Saturday I'm busy! How about Sunday? Leo says: Sure! Would you like to watch a movie? When is the hangout?",
         "bennyPromptAudioId": "proy_m5_hb_r1_p",
         "helperTipEs": "Mia está ocupada el sábado y propuso domingo: elige Sunday!",
+        "chatMessages": [
+          {
+            "id": "r1_m1",
+            "sender": "mia",
+            "text": "Hey team! Saturday I'm busy with family. How about Sunday?",
+            "time": "4:10 PM"
+          },
+          {
+            "id": "r1_m2",
+            "sender": "leo",
+            "text": "Sure! Sunday works for me. Would you like to watch a movie?",
+            "time": "4:11 PM"
+          },
+          {
+            "id": "r1_m3",
+            "sender": "benny",
+            "text": "I'm free on Sunday too! When should we meet?",
+            "time": "4:12 PM"
+          }
+        ],
+        "calendarState": {
+          "fri": "busy",
+          "sat": "busy",
+          "sun": "free",
+          "highlightDay": "sun",
+          "planLabel": "Check Availability"
+        },
         "choices": [
           {
             "id": "proy_m5_hb_r1_c1",
@@ -137,11 +173,25 @@
         "bennyPromptText": "Leo texts: Would you like to watch a movie and eat pizza on Sunday? Pick a polite positive reply!",
         "bennyPromptAudioId": "proy_m5_hb_r2_p",
         "helperTipEs": "Acepta con Yes, I'd love to!",
+        "chatMessages": [
+          {
+            "id": "r2_m1",
+            "sender": "leo",
+            "text": "Would you like to watch a movie and eat pizza on Sunday?",
+            "time": "4:15 PM"
+          },
+          {
+            "id": "r2_m2",
+            "sender": "mia",
+            "text": "Count me in! What about you?",
+            "time": "4:16 PM"
+          }
+        ],
         "choices": [
           {
             "id": "proy_m5_hb_r2_c1",
             "label": "Yes, I'd love to!",
-            "visualType": "xmas_movie",
+            "visualType": "royals_pizza",
             "isCorrect": true,
             "spokenOnTap": "Yes, I'd love to!",
             "audioId": "proy_m5_hb_r2_c1"
@@ -165,11 +215,26 @@
         "bennyPromptText": "Benny texts: Would you like to play video games on Saturday morning? Your Saturday is BUSY! What do you reply?",
         "bennyPromptAudioId": "proy_m5_hb_r3_p",
         "helperTipEs": "Rechaza con educación y propón otro día: Sorry, I can't. How about Sunday?",
+        "chatMessages": [
+          {
+            "id": "r3_m1",
+            "sender": "benny",
+            "text": "Hey! Would you like to play video games on Saturday morning?",
+            "time": "4:20 PM"
+          }
+        ],
+        "calendarState": {
+          "fri": "busy",
+          "sat": "busy",
+          "sun": "free",
+          "highlightDay": "sat",
+          "planLabel": "Sat Busy · Sun Free"
+        },
         "choices": [
           {
             "id": "proy_m5_hb_r3_c1",
             "label": "Sorry, I can't. How about Sunday?",
-            "visualType": "calendar_sat_busy_sun_free",
+            "visualType": "royals_games",
             "isCorrect": true,
             "spokenOnTap": "Sorry, I can't. How about Sunday?",
             "audioId": "proy_m5_hb_r3_c1"
@@ -558,6 +623,7 @@
     "targetQuestionAudioId": "proy_m5_ab_target",
     "parentTipEs": "Usa Would you like to... con cualquier actividad (watch a movie, eat pizza, play video games, listen to music, make Christmas cookies, decorate the tree, drink hot chocolate).",
     "visualType": "chat_friends_plans",
+    "reactionStyle": "hangout_invite",
     "rules": [
       {
         "id": "proy_m5_ab_r1",
@@ -593,15 +659,25 @@
         "id": "proy_m5_ab_rep1",
         "replyText": "Yes, I'd love to! Let's eat pizza and watch a movie on Saturday!",
         "replyAudioId": "proy_m5_ab_rep1",
-        "visualType": "xmas_movie",
-        "visualLabel": "Yes, I'd love to!"
+        "visualType": "royals_pizza",
+        "visualLabel": "Yes, I'd love to!",
+        "responseTone": "accept"
       },
       {
         "id": "proy_m5_ab_rep2",
         "replyText": "Sorry, I can't on Saturday — I'm busy! How about Sunday? I'd love to then!",
         "replyAudioId": "proy_m5_ab_rep2",
         "visualType": "calendar_sat_busy_sun_free",
-        "visualLabel": "Sorry, I can't Sat · Sunday works!"
+        "visualLabel": "How about Sunday?",
+        "responseTone": "alternative"
+      },
+      {
+        "id": "proy_m5_ab_rep3",
+        "replyText": "Sorry, I can't this weekend! Let's hang out next Friday!",
+        "replyAudioId": "proy_m5_ab_rep3",
+        "visualType": "royals_music",
+        "visualLabel": "Sorry, I can't this weekend!",
+        "responseTone": "decline"
       }
     ],
     "doneAudioId": "proy_m5_ab_done",

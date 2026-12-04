@@ -102,7 +102,7 @@
     "rounds": [
       {
         "id": "phb_m5_hb_in",
-        "sceneVisualType": "christmas_wishlist",
+        "sceneVisualType": "toy_teddy_bear",
         "sceneBadgeEs": "In the box",
         "bennyPromptText": "Where is the teddy bear? It's in the box!",
         "bennyPromptAudioId": "phb_m5_hb_r1_p",
@@ -111,7 +111,7 @@
           {
             "id": "phb_m5_hb_r1_c1",
             "label": "In the box",
-            "visualType": "toy_in_box",
+            "visualType": "teddy_in_box",
             "isCorrect": true,
             "spokenOnTap": "It's in the box!",
             "audioId": "phb_m5_hb_r1_c1"
@@ -119,13 +119,13 @@
           {
             "id": "phb_m5_hb_r1_c2",
             "label": "On the box",
-            "visualType": "toy_on_box",
+            "visualType": "teddy_on_box",
             "isCorrect": false
           },
           {
             "id": "phb_m5_hb_r1_c3",
             "label": "Under the box",
-            "visualType": "toy_under_box",
+            "visualType": "teddy_under_box",
             "isCorrect": false
           }
         ],
@@ -136,7 +136,7 @@
       },
       {
         "id": "phb_m5_hb_on",
-        "sceneVisualType": "christmas_wishlist",
+        "sceneVisualType": "toy_ball",
         "sceneBadgeEs": "On the box",
         "bennyPromptText": "Where is the ball? It's on the box!",
         "bennyPromptAudioId": "phb_m5_hb_r2_p",
@@ -145,13 +145,13 @@
           {
             "id": "phb_m5_hb_r2_c1",
             "label": "In the box",
-            "visualType": "toy_in_box",
+            "visualType": "ball_in_box",
             "isCorrect": false
           },
           {
             "id": "phb_m5_hb_r2_c2",
             "label": "On the box",
-            "visualType": "toy_on_box",
+            "visualType": "ball_on_box",
             "isCorrect": true,
             "spokenOnTap": "It's on the box!",
             "audioId": "phb_m5_hb_r2_c2"
@@ -159,7 +159,7 @@
           {
             "id": "phb_m5_hb_r2_c3",
             "label": "Under the box",
-            "visualType": "toy_under_box",
+            "visualType": "ball_under_box",
             "isCorrect": false
           }
         ],
@@ -170,7 +170,7 @@
       },
       {
         "id": "phb_m5_hb_under",
-        "sceneVisualType": "christmas_wishlist",
+        "sceneVisualType": "toy_car",
         "sceneBadgeEs": "Under the box",
         "bennyPromptText": "Where is the toy car? It's under the box!",
         "bennyPromptAudioId": "phb_m5_hb_r3_p",
@@ -179,19 +179,19 @@
           {
             "id": "phb_m5_hb_r3_c1",
             "label": "In the box",
-            "visualType": "toy_in_box",
+            "visualType": "car_in_box",
             "isCorrect": false
           },
           {
             "id": "phb_m5_hb_r3_c2",
             "label": "On the box",
-            "visualType": "toy_on_box",
+            "visualType": "car_on_box",
             "isCorrect": false
           },
           {
             "id": "phb_m5_hb_r3_c3",
             "label": "Under the box",
-            "visualType": "toy_under_box",
+            "visualType": "car_under_box",
             "isCorrect": true,
             "spokenOnTap": "It's under the box!",
             "audioId": "phb_m5_hb_r3_c3"
@@ -500,7 +500,7 @@
     {
       "id": "phb_m5_q3",
       "order": 3,
-      "visualType": "toy_in_box",
+      "visualType": "teddy_in_box",
       "promptText": "Where is the teddy bear?",
       "promptAudioId": "phb_m5_q3_prompt",
       "exampleText": "It's in the box.",
@@ -541,7 +541,7 @@
     {
       "id": "phb_m5_q4",
       "order": 4,
-      "visualType": "toy_on_box",
+      "visualType": "ball_on_box",
       "promptText": "Where is the ball?",
       "promptAudioId": "phb_m5_q4_prompt",
       "exampleText": "It's on the box.",
@@ -588,7 +588,9 @@
     "targetQuestionText": "Is it a robot?",
     "targetQuestionAudioId": "phb_m5_ab_target",
     "parentTipEs": "Tu peque puede preguntar por cualquier juguete: Is it a robot / ball / train / teddy bear / doll?",
-    "visualType": "toy_robot",
+    "visualType": "mystery_box_closed",
+    "hideVisualUntilReply": true,
+    "reactionStyle": "mystery_box",
     "rules": [
       {
         "id": "phb_m5_ab_r1",
@@ -623,14 +625,16 @@
         "replyText": "Yes, it is! It's a cool robot!",
         "replyAudioId": "phb_m5_ab_rep1",
         "visualType": "toy_robot",
-        "visualLabel": "Yes, it is!"
+        "visualLabel": "Yes, it is!",
+        "responseTone": "accept"
       },
       {
         "id": "phb_m5_ab_rep2",
         "replyText": "No, it isn't! It's a toy car under the box!",
         "replyAudioId": "phb_m5_ab_rep2",
-        "visualType": "toy_under_box",
-        "visualLabel": "No, it isn't!"
+        "visualType": "car_under_box",
+        "visualLabel": "No, it isn't!",
+        "responseTone": "decline"
       }
     ],
     "doneAudioId": "phb_m5_ab_done",
@@ -656,5 +660,5 @@
     "USE"
   ],
   "validationNoteEs": "Tema y 4 retos confirmados con las 4 hojas presenciales. Pendiente de aprobación docente.",
-  "cardVisualType": "toy_in_box"
+  "cardVisualType": "mystery_box_closed"
 }

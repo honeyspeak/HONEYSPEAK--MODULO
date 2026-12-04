@@ -78,6 +78,16 @@ export type QuestionVisualType =
   | 'toy_in_box'
   | 'toy_on_box'
   | 'toy_under_box'
+  | 'teddy_in_box'
+  | 'teddy_on_box'
+  | 'teddy_under_box'
+  | 'ball_in_box'
+  | 'ball_on_box'
+  | 'ball_under_box'
+  | 'car_in_box'
+  | 'car_on_box'
+  | 'car_under_box'
+  | 'mystery_box_closed'
   | 'christmas_wishlist'
   | 'gift_book'
   | 'job_doctor'
@@ -314,6 +324,21 @@ export interface HelpBennyChoice {
   audioId?: string;
 }
 
+export interface RoyalsChatMessage {
+  id: string;
+  sender: 'mia' | 'leo' | 'benny' | 'you';
+  text: string;
+  time?: string;
+}
+
+export interface WeekendCalendarState {
+  fri?: 'free' | 'busy' | 'agreed';
+  sat: 'free' | 'busy' | 'agreed';
+  sun: 'free' | 'busy' | 'agreed';
+  highlightDay?: 'fri' | 'sat' | 'sun';
+  planLabel?: string;
+}
+
 export interface HelpBennyRound {
   id: string;
   sceneVisualType: QuestionVisualType;
@@ -321,6 +346,8 @@ export interface HelpBennyRound {
   bennyPromptText: string;
   bennyPromptAudioId: string;
   helperTipEs: string;
+  chatMessages?: RoyalsChatMessage[];
+  calendarState?: WeekendCalendarState;
   choices: HelpBennyChoice[];
   successText: string;
   successAudioId: string;
@@ -381,6 +408,7 @@ export interface AskBennyReply {
   text?: string;
   audioId?: string;
   badgeEs?: string;
+  responseTone?: 'accept' | 'decline' | 'alternative';
 }
 
 export interface AskBennyConfig {
@@ -392,6 +420,8 @@ export interface AskBennyConfig {
   targetQuestionAudioId: string;
   parentTipEs: string;
   visualType: QuestionVisualType;
+  hideVisualUntilReply?: boolean;
+  reactionStyle?: 'mystery_box' | 'party_negotiation' | 'hangout_invite';
   rules: AnswerRule[];
   bennyReplies: AskBennyReply[];
   doneAudioId: string;
@@ -534,7 +564,7 @@ export interface WhisperStatus {
   errorMessage?: string;
 }
 
-export type VoiceMode = 'mp3' | 'offline-tts' | 'visual-only';
+export type VoiceMode = 'studio-tts' | 'mp3' | 'offline-tts' | 'visual-only';
 
 export type MascotMood =
   | 'idle'
