@@ -1,0 +1,440 @@
+{
+  "id": "presencial-explorers-m2-w02",
+  "moduleId": "presencial-explorers-m2",
+  "week": 2,
+  "title": "Semana 2: Dream Jobs",
+  "subtitle": "Dream Job Challenge · Módulo 2 Presencial (My Environment)",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Identificar 5 profesiones base (doctor, teacher, chef, firefighter, pilot), expresar aspiraciones con I want to be a... y preguntar What do you want to be?",
+  "mainChunks": [
+    "I want to be a...",
+    "What do you want to be?"
+  ],
+  "priorKnowledgeRecycled": [
+    "I like...",
+    "I'm wearing... (uniformes)",
+    "How do you say...? / Thank you"
+  ],
+  "presencialSequenceHintEs": "Vocabulario base validado: doctor, teacher, chef, firefighter, pilot. Vocabulario adicional queda pendiente de revisión curricular.",
+  "estimatedMinutes": 9,
+  "welcomeAudioId": "pexp_m2_welcome",
+  "welcomeText": "Welcome to the Dream Job Challenge! What do you want to be when you grow up?",
+  "completionAudioId": "pexp_m2_complete",
+  "completionText": "Amazing dream! You finished the Dream Job Challenge!",
+  "retryAudioId": "pexp_m2_retry",
+  "retryText": "Good try! Say: I want to be a doctor, or choose your favorite job!",
+  "listenMatch": {
+    "title": "Dream Jobs: Listen & Match",
+    "subtitleEs": "Escucha la pista de cada profesión y toca la tarjeta correcta.",
+    "promptAudioId": "pexp_m2_lm_prompt",
+    "promptText": "Listen to each dream job and tap the matching picture!",
+    "retryAudioId": "pexp_m2_lm_retry",
+    "retryText": "Listen closely to the job and try again!",
+    "doneAudioId": "pexp_m2_lm_done",
+    "doneText": "Awesome! You know all five dream jobs!",
+    "items": [
+      {
+        "id": "pexp_m2_lm_doc",
+        "label": "Doctor",
+        "spokenSentence": "I want to be a doctor and help people!",
+        "audioId": "pexp_m2_lm_doc",
+        "successAudioId": "pexp_m2_lm_doc_ok",
+        "successText": "Yes! I want to be a doctor!",
+        "visualType": "job_doctor"
+      },
+      {
+        "id": "pexp_m2_lm_teach",
+        "label": "Teacher",
+        "spokenSentence": "I want to be a teacher at a fun school!",
+        "audioId": "pexp_m2_lm_teach",
+        "successAudioId": "pexp_m2_lm_teach_ok",
+        "successText": "Great! I want to be a teacher!",
+        "visualType": "job_teacher"
+      },
+      {
+        "id": "pexp_m2_lm_chef",
+        "label": "Chef",
+        "spokenSentence": "I want to be a chef and cook yummy food!",
+        "audioId": "pexp_m2_lm_chef",
+        "successAudioId": "pexp_m2_lm_chef_ok",
+        "successText": "Delicious! I want to be a chef!",
+        "visualType": "job_chef"
+      },
+      {
+        "id": "pexp_m2_lm_fire",
+        "label": "Firefighter",
+        "spokenSentence": "I want to be a firefighter and be super brave!",
+        "audioId": "pexp_m2_lm_fire",
+        "successAudioId": "pexp_m2_lm_fire_ok",
+        "successText": "Heroic! I want to be a firefighter!",
+        "visualType": "job_firefighter"
+      },
+      {
+        "id": "pexp_m2_lm_pilot",
+        "label": "Pilot",
+        "spokenSentence": "I want to be a pilot and fly in the sky!",
+        "audioId": "pexp_m2_lm_pilot",
+        "successAudioId": "pexp_m2_lm_pilot_ok",
+        "successText": "Up in the sky! I want to be a pilot!",
+        "visualType": "job_pilot"
+      }
+    ]
+  },
+  "fillBlankGame": {
+    "title": "Build Your Dream Job Sentence",
+    "subtitleEs": "Completa el chunk I want to be a... y la pregunta What do you want to be?",
+    "promptAudioId": "pexp_m2_fb_prompt",
+    "promptText": "Complete each dream job sentence!",
+    "doneAudioId": "pexp_m2_fb_done",
+    "doneText": "Super sentence builder!",
+    "items": [
+      {
+        "id": "pexp_m2_fb_1",
+        "questionEn": "Complete the dream job:",
+        "questionEs": "Completa la profesión:",
+        "questionAudioId": "pexp_m2_fb_1_q",
+        "sentenceBefore": "I want to be a",
+        "sentenceAfter": ".",
+        "acceptedAnswers": [
+          "doctor"
+        ],
+        "wordBank": [
+          "doctor",
+          "jacket",
+          "train"
+        ],
+        "exampleAnswer": "doctor",
+        "fullSentenceAudioId": "pexp_m2_fb_1_full",
+        "visualType": "job_doctor",
+        "visualLabel": "Doctor"
+      },
+      {
+        "id": "pexp_m2_fb_2",
+        "questionEn": "Complete the chunk:",
+        "questionEs": "Completa el chunk:",
+        "questionAudioId": "pexp_m2_fb_2_q",
+        "sentenceBefore": "I want",
+        "sentenceAfter": "be a chef.",
+        "acceptedAnswers": [
+          "to"
+        ],
+        "wordBank": [
+          "to",
+          "in",
+          "on"
+        ],
+        "exampleAnswer": "to",
+        "fullSentenceAudioId": "pexp_m2_fb_2_full",
+        "visualType": "job_chef",
+        "visualLabel": "Chef"
+      },
+      {
+        "id": "pexp_m2_fb_3",
+        "questionEn": "Complete the question:",
+        "questionEs": "Completa la pregunta:",
+        "questionAudioId": "pexp_m2_fb_3_q",
+        "sentenceBefore": "What do you want to",
+        "sentenceAfter": "?",
+        "acceptedAnswers": [
+          "be"
+        ],
+        "wordBank": [
+          "be",
+          "wearing",
+          "bed"
+        ],
+        "exampleAnswer": "be",
+        "fullSentenceAudioId": "pexp_m2_fb_3_full",
+        "visualType": "job_pilot",
+        "visualLabel": "Ask about dream jobs"
+      },
+      {
+        "id": "pexp_m2_fb_4",
+        "questionEn": "Choose YOUR dream job:",
+        "questionEs": "Elige TU profesión soñada:",
+        "questionAudioId": "pexp_m2_fb_4_q",
+        "sentenceBefore": "I want to be a",
+        "sentenceAfter": "!",
+        "acceptedAnswers": [
+          "doctor",
+          "teacher",
+          "chef",
+          "firefighter",
+          "pilot"
+        ],
+        "wordBank": [
+          "doctor",
+          "teacher",
+          "chef",
+          "firefighter",
+          "pilot"
+        ],
+        "allowAnyWord": true,
+        "exampleAnswer": "pilot",
+        "fullSentenceAudioId": "pexp_m2_fb_4_full",
+        "visualType": "job_firefighter",
+        "visualLabel": "My Dream Job"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "pexp_m2_q1",
+      "order": 1,
+      "visualType": "job_doctor",
+      "promptText": "Look at the picture! Imagine this is your dream job. What do you want to be?",
+      "promptAudioId": "pexp_m2_q1_prompt",
+      "exampleText": "I want to be a doctor.",
+      "exampleAudioId": "pexp_m2_q1_example",
+      "parentTipEs": "Practica la estructura completa: I want to be a doctor.",
+      "quickChoices": [
+        {
+          "label": "I want to be a doctor",
+          "spokenValue": "I want to be a doctor",
+          "icon": "🩺"
+        },
+        {
+          "label": "I want to be a teacher",
+          "spokenValue": "I want to be a teacher",
+          "icon": "📚"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m2_q1_r",
+          "keywords": [
+            "doctor",
+            "teacher",
+            "chef",
+            "firefighter",
+            "pilot"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+want\\s+to\\s+be\\s+a\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant\\s+to\\s+be\\b"
+          ],
+          "feedbackText": "Awesome! That's a wonderful job!",
+          "feedbackAudioId": "pexp_m2_q1_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m2_q2",
+      "order": 2,
+      "visualType": "job_chef",
+      "promptText": "Look at the chef hat! What do you want to be?",
+      "promptAudioId": "pexp_m2_q2_prompt",
+      "exampleText": "I want to be a chef.",
+      "exampleAudioId": "pexp_m2_q2_example",
+      "parentTipEs": "Usa I want to be a chef (o cualquier profesión que elija).",
+      "quickChoices": [
+        {
+          "label": "I want to be a chef",
+          "spokenValue": "I want to be a chef",
+          "icon": "👨‍🍳"
+        },
+        {
+          "label": "I want to be a firefighter",
+          "spokenValue": "I want to be a firefighter",
+          "icon": "🚒"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m2_q2_r",
+          "keywords": [
+            "chef",
+            "cook",
+            "firefighter",
+            "pilot",
+            "doctor",
+            "teacher"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+want\\s+to\\s+be\\s+a\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant\\s+to\\s+be\\b"
+          ],
+          "feedbackText": "Yummy! A great choice!",
+          "feedbackAudioId": "pexp_m2_q2_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m2_q3",
+      "order": 3,
+      "visualType": "job_pilot",
+      "promptText": "Now tell Benny YOUR real dream! What do you want to be?",
+      "promptAudioId": "pexp_m2_q3_prompt",
+      "exampleText": "I want to be a pilot.",
+      "exampleAudioId": "pexp_m2_q3_example",
+      "parentTipEs": "Aceptamos cualquiera de las 5 profesiones o cualquier profesión real con I want to be a...",
+      "quickChoices": [
+        {
+          "label": "I want to be a pilot",
+          "spokenValue": "I want to be a pilot",
+          "icon": "✈️"
+        },
+        {
+          "label": "I want to be a firefighter",
+          "spokenValue": "I want to be a firefighter",
+          "icon": "🚒"
+        },
+        {
+          "label": "I want to be a teacher",
+          "spokenValue": "I want to be a teacher",
+          "icon": "📚"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m2_q3_r",
+          "keywords": [
+            "want",
+            "be",
+            "doctor",
+            "teacher",
+            "chef",
+            "firefighter",
+            "pilot",
+            "artist",
+            "singer",
+            "vet",
+            "soccer",
+            "player",
+            "scientist",
+            "astronaut"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+want\\s+to\\s+be\\s+(a|an)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant\\s+to\\s+be\\b"
+          ],
+          "feedbackText": "Wow! You can do it! Great dream!",
+          "feedbackAudioId": "pexp_m2_q3_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m2_q4",
+      "order": 4,
+      "visualType": "job_firefighter",
+      "promptText": "Recycle I like! Which job do you like?",
+      "promptAudioId": "pexp_m2_q4_prompt",
+      "exampleText": "I like firefighters!",
+      "exampleAudioId": "pexp_m2_q4_example",
+      "parentTipEs": "Reciclamos I like... con su profesión favorita.",
+      "quickChoices": [
+        {
+          "label": "I like firefighters",
+          "spokenValue": "I like firefighters",
+          "icon": "🚒"
+        },
+        {
+          "label": "I like pilots",
+          "spokenValue": "I like pilots",
+          "icon": "✈️"
+        },
+        {
+          "label": "I like chefs",
+          "spokenValue": "I like chefs",
+          "icon": "👨‍🍳"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m2_q4_r",
+          "keywords": [
+            "like",
+            "firefighter",
+            "firefighters",
+            "pilot",
+            "pilots",
+            "chef",
+            "chefs",
+            "doctor",
+            "doctors",
+            "teacher",
+            "teachers"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+like\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\blike\\b"
+          ],
+          "feedbackText": "Cool! Thank you for telling me!",
+          "feedbackAudioId": "pexp_m2_q4_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny!",
+    "subtitleEs": "Pregúntale a Benny qué quiere ser cuando crezca.",
+    "promptAudioId": "pexp_m2_ab_prompt",
+    "promptText": "Ask Benny: What do you want to be?",
+    "targetQuestionText": "What do you want to be?",
+    "targetQuestionAudioId": "pexp_m2_ab_target",
+    "parentTipEs": "Di la pregunta completa: What do you want to be?",
+    "visualType": "job_pilot",
+    "rules": [
+      {
+        "id": "pexp_m2_ab_r1",
+        "keywords": [
+          "what",
+          "want",
+          "be",
+          "you"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhat\\s+do\\s+you\\s+want\\s+to\\s+be\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bwant\\s+to\\s+be\\b",
+          "\\bwhat\\b.*\\bbe\\b"
+        ],
+        "feedbackText": "Awesome question!",
+        "feedbackAudioId": "pexp_m2_ab_ok"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "pexp_m2_ab_rep1",
+        "replyText": "I want to be a pilot and fly to visit all my friends!",
+        "replyAudioId": "pexp_m2_ab_rep1",
+        "visualType": "job_pilot",
+        "visualLabel": "Benny the Pilot!"
+      },
+      {
+        "id": "pexp_m2_ab_rep2",
+        "replyText": "And sometimes I want to be a chef and make honey pancakes!",
+        "replyAudioId": "pexp_m2_ab_rep2",
+        "visualType": "job_chef",
+        "visualLabel": "Benny the Chef!"
+      }
+    ],
+    "doneAudioId": "pexp_m2_ab_done",
+    "doneText": "Dream big! You completed the Dream Job Challenge!"
+  },
+  "vocabulary": [
+    "doctor",
+    "teacher",
+    "chef",
+    "firefighter",
+    "pilot"
+  ],
+  "pedagogicalFlow": [
+    "RECOVER",
+    "LISTEN",
+    "PLAY",
+    "SPEAK",
+    "USE"
+  ],
+  "validationNoteEs": "El vocabulario definitivo debe validarse con las hojas presenciales antes de aprobar.",
+  "cardVisualType": "job_pilot"
+}

@@ -71,7 +71,11 @@ import {
   subscribeAllTeachers,
   syncAssignedTeacherUidsForAcademy,
 } from '../services/teachersService';
-import type { CurriculumManifest, LessonVideoSettings } from '../types/curriculum';
+import type {
+  CurriculumLessonRef,
+  CurriculumManifest,
+  LessonVideoSettings,
+} from '../types/curriculum';
 import {
   DEFAULT_TEACHER_NAME,
   formatModuleShortLabel,
@@ -79,6 +83,7 @@ import {
   PROGRAM_META,
   type AcademyProgram,
   type ClassGroupDoc,
+  type ClassModality,
   type StudentProgressDoc,
   type TeacherProfileDoc,
 } from '../types/groups';
@@ -102,9 +107,21 @@ interface TeacherDashboardProps {
   isPrimaryAdmin: boolean;
   invitedTeacherProfile: TeacherProfileDoc | null;
   manifest: CurriculumManifest | null;
+  presencialManifest?: CurriculumManifest | null;
   onBackToApp: () => void;
   onPreviewGroup?: (group: ClassGroupDoc) => void;
-  onPreviewLesson?: (program: AcademyProgram, moduleNumber: number, week: number) => void;
+  onPreviewLesson?: (
+    program: AcademyProgram,
+    moduleNumber: number,
+    week: number,
+    modality?: ClassModality,
+  ) => void;
+  onPreviewPresencialLesson?: (
+    program: AcademyProgram,
+    lessonRef: CurriculumLessonRef,
+    moduleTitle: string,
+    moduleNumber?: number,
+  ) => void;
   onLessonVideoUpdated: (lessonId: string) => void;
 }
 
@@ -114,9 +131,11 @@ export function TeacherDashboard({
   isPrimaryAdmin,
   invitedTeacherProfile,
   manifest,
+  presencialManifest,
   onBackToApp,
   onPreviewGroup,
   onPreviewLesson,
+  onPreviewPresencialLesson,
   onLessonVideoUpdated,
 }: TeacherDashboardProps) {
   const isClassesOnlyTeacher =
@@ -1136,14 +1155,16 @@ export function TeacherDashboard({
           }
           canAccessLiveClass={canAccessLiveClass}
           manifest={manifest}
+          presencialManifest={presencialManifest}
           assignedGroups={classGroups}
-          onPreviewLesson={(prog, modNum, week) => {
+          onPreviewLesson={(prog, modNum, week, modality) => {
             if (onPreviewLesson) {
-              onPreviewLesson(prog, modNum, week);
+              onPreviewLesson(prog, modNum, week, modality);
             } else {
               onBackToApp();
             }
           }}
+          onPreviewPresencialLesson={onPreviewPresencialLesson}
           onPreviewGroup={onPreviewGroup}
           onOpenLiveClass={canAccessLiveClass ? () => setActiveTab('live_class') : undefined}
         />
@@ -1152,9 +1173,16 @@ export function TeacherDashboard({
           groups={classGroups}
           loading={loadingGroups}
           manifest={manifest}
+          presencialManifest={presencialManifest}
           readOnly={!isPrimaryAdmin}
           defaultTeacherName={isPrimaryAdmin ? adminDisplayName : invitedTeacherProfile?.displayName}
           onPreviewGroup={onPreviewGroup}
+          onPreviewGroupLesson={
+            onPreviewLesson
+              ? (group, week) =>
+                  onPreviewLesson(group.program, group.activeModule, week, group.modality)
+              : undefined
+          }
         />
       ) : activeTab === 'live_class' && canAccessLiveClass ? (
         <TeacherLiveClassTab

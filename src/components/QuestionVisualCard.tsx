@@ -13,6 +13,7 @@ import royalsPizzaImg from '../assets/images/royals_pizza_card_1795472914247.jpg
 import royalsSoccerImg from '../assets/images/royals_soccer_card_1795472914238.jpg';
 import type { QuestionVisualType } from '../types/curriculum';
 import { renderMyLittleWorldVisual } from './MyLittleWorldVisuals';
+import { renderPresencialVisual } from './PresencialVisuals';
 
 const STORYBOOK_ILLUSTRATIONS: Partial<
   Record<QuestionVisualType, { src: string; imgClassName?: string }>
@@ -82,7 +83,8 @@ export function QuestionVisualCard({
         ? 'w-full aspect-[4/3] rounded-2xl bg-[#FFFDF2] border-2 border-[#FFD600]/60 p-2.5 flex items-center justify-center'
         : 'w-full max-w-[260px] sm:max-w-[280px] aspect-[4/3] rounded-3xl bg-[#FFFDF2] border-2 border-[#FFD600]/60 flex items-center justify-center p-4 shadow-sm';
 
-  const myLittleWorldVisual = renderMyLittleWorldVisual(visualType);
+  const myLittleWorldVisual =
+    renderMyLittleWorldVisual(visualType) ?? renderPresencialVisual(visualType);
 
   return (
     <div className={wrapperClass} role="img" aria-label={label}>

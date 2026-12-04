@@ -1,0 +1,451 @@
+{
+  "id": "presencial-honeybees-m2-w03",
+  "moduleId": "presencial-honeybees-m2",
+  "week": 3,
+  "title": "Semana 3: My Morning Routine",
+  "subtitle": "Ready for School · Módulo 2 Presencial (My Environment)",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Escuchar, ordenar y decir las 4 acciones de la rutina matutina presencial: I wake up, I brush my teeth, I get dressed y I go to school.",
+  "mainChunks": [
+    "I wake up.",
+    "I brush my teeth.",
+    "I get dressed.",
+    "I go to school."
+  ],
+  "priorKnowledgeRecycled": [
+    "What do you do in the morning? (receptiva)",
+    "I'm wearing... (al vestirse)",
+    "I have finished"
+  ],
+  "presencialSequenceHintEs": "Refuerzo Semana 3 presencial: exactamente las 4 acciones trabajadas en salón.",
+  "estimatedMinutes": 7,
+  "welcomeAudioId": "phb_m3_welcome",
+  "welcomeText": "Good morning! Let's get ready for school with Benny!",
+  "completionAudioId": "phb_m3_complete",
+  "completionText": "I have finished! You are ready for school!",
+  "retryAudioId": "phb_m3_retry",
+  "retryText": "Good try! Listen and say: I wake up!",
+  "listenMatch": {
+    "title": "Morning Actions: Listen & Tap",
+    "subtitleEs": "Escucha la acción de la mañana y toca el dibujo correcto.",
+    "promptAudioId": "phb_m3_lm_prompt",
+    "promptText": "Listen to Benny's morning and tap the picture!",
+    "retryAudioId": "phb_m3_lm_retry",
+    "retryText": "Listen carefully and tap the morning picture!",
+    "doneAudioId": "phb_m3_lm_done",
+    "doneText": "Awesome! You know all four morning actions!",
+    "items": [
+      {
+        "id": "phb_m3_lm_wake",
+        "label": "I wake up",
+        "spokenSentence": "I wake up!",
+        "audioId": "phb_m3_lm_wake",
+        "successAudioId": "phb_m3_lm_wake_ok",
+        "successText": "Good morning! I wake up!",
+        "visualType": "wake_up"
+      },
+      {
+        "id": "phb_m3_lm_brush",
+        "label": "I brush my teeth",
+        "spokenSentence": "I brush my teeth!",
+        "audioId": "phb_m3_lm_brush",
+        "successAudioId": "phb_m3_lm_brush_ok",
+        "successText": "Sparkling clean! I brush my teeth!",
+        "visualType": "brush_teeth"
+      },
+      {
+        "id": "phb_m3_lm_dressed",
+        "label": "I get dressed",
+        "spokenSentence": "I get dressed!",
+        "audioId": "phb_m3_lm_dressed",
+        "successAudioId": "phb_m3_lm_dressed_ok",
+        "successText": "Great! I get dressed!",
+        "visualType": "get_dressed"
+      },
+      {
+        "id": "phb_m3_lm_school",
+        "label": "I go to school",
+        "spokenSentence": "I go to school!",
+        "audioId": "phb_m3_lm_school",
+        "successAudioId": "phb_m3_lm_school_ok",
+        "successText": "Let's go! I go to school!",
+        "visualType": "go_to_school"
+      }
+    ]
+  },
+  "routineBuilder": {
+    "title": "Ready for School: Order Your Morning!",
+    "subtitleEs": "Toca las 4 tarjetas en orden para armar tu rutina de la mañana.",
+    "promptAudioId": "phb_m3_rb_prompt",
+    "promptText": "What do you do in the morning? Build your routine!",
+    "minSteps": 4,
+    "maxSteps": 4,
+    "stepLabel": "Paso",
+    "stripTitle": "Mi rutina de la mañana",
+    "hearAllLabel": "Escuchar mi rutina",
+    "cueStripTitle": "Tu orden matutino:",
+    "cards": [
+      {
+        "id": "phb_m3_rb_wake",
+        "label": "I wake up",
+        "spokenPhrase": "I wake up.",
+        "audioId": "phb_m3_rb_wake",
+        "visualType": "wake_up"
+      },
+      {
+        "id": "phb_m3_rb_brush",
+        "label": "I brush my teeth",
+        "spokenPhrase": "I brush my teeth.",
+        "audioId": "phb_m3_rb_brush",
+        "visualType": "brush_teeth"
+      },
+      {
+        "id": "phb_m3_rb_dressed",
+        "label": "I get dressed",
+        "spokenPhrase": "I get dressed.",
+        "audioId": "phb_m3_rb_dressed",
+        "visualType": "get_dressed"
+      },
+      {
+        "id": "phb_m3_rb_school",
+        "label": "I go to school",
+        "spokenPhrase": "I go to school.",
+        "audioId": "phb_m3_rb_school",
+        "visualType": "go_to_school"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "phb_m3_q1",
+      "order": 1,
+      "visualType": "wake_up",
+      "promptText": "Good morning! What do you do first?",
+      "promptAudioId": "phb_m3_q1_prompt",
+      "exampleText": "I wake up.",
+      "exampleAudioId": "phb_m3_q1_example",
+      "parentTipEs": "Hagan la mímica de estirarse al despertar y digan: I wake up.",
+      "quickChoices": [
+        {
+          "label": "I wake up",
+          "spokenValue": "I wake up",
+          "icon": "🌅"
+        },
+        {
+          "label": "I brush my teeth",
+          "spokenValue": "I brush my teeth",
+          "icon": "🪥"
+        }
+      ],
+      "rules": [
+        {
+          "id": "phb_m3_q1_r",
+          "keywords": [
+            "wake",
+            "up",
+            "awake"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+wake\\s+up\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwake\\s+up\\b"
+          ],
+          "feedbackText": "Good morning! I wake up!",
+          "feedbackAudioId": "phb_m3_q1_fb"
+        }
+      ]
+    },
+    {
+      "id": "phb_m3_q2",
+      "order": 2,
+      "visualType": "brush_teeth",
+      "promptText": "What do you do in the morning?",
+      "promptAudioId": "phb_m3_q2_prompt",
+      "exampleText": "I brush my teeth.",
+      "exampleAudioId": "phb_m3_q2_example",
+      "parentTipEs": "Mímica de cepillarse los dientes: I brush my teeth.",
+      "quickChoices": [
+        {
+          "label": "I brush my teeth",
+          "spokenValue": "I brush my teeth",
+          "icon": "🪥"
+        },
+        {
+          "label": "I wake up",
+          "spokenValue": "I wake up",
+          "icon": "🌅"
+        }
+      ],
+      "rules": [
+        {
+          "id": "phb_m3_q2_r",
+          "keywords": [
+            "brush",
+            "teeth",
+            "tooth"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+brush\\s+my\\s+teeth\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bbrush\\s+(my\\s+)?teeth\\b"
+          ],
+          "feedbackText": "Clean and shiny! I brush my teeth!",
+          "feedbackAudioId": "phb_m3_q2_fb"
+        }
+      ]
+    },
+    {
+      "id": "phb_m3_q3",
+      "order": 3,
+      "visualType": "get_dressed",
+      "promptText": "What do you do next in the morning?",
+      "promptAudioId": "phb_m3_q3_prompt",
+      "exampleText": "I get dressed.",
+      "exampleAudioId": "phb_m3_q3_example",
+      "parentTipEs": "También puede agregar lo que lleva puesto: I get dressed / I'm wearing...",
+      "quickChoices": [
+        {
+          "label": "I get dressed",
+          "spokenValue": "I get dressed",
+          "icon": "👕"
+        },
+        {
+          "label": "I'm wearing a t-shirt",
+          "spokenValue": "I'm wearing a t-shirt",
+          "icon": "👟"
+        }
+      ],
+      "rules": [
+        {
+          "id": "phb_m3_q3_r",
+          "keywords": [
+            "dressed",
+            "dress",
+            "get",
+            "wearing"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+get\\s+dressed\\b",
+            "\\bi\\s*(am|m)\\s+wearing\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bget\\s+dressed\\b",
+            "\\bwearing\\b"
+          ],
+          "feedbackText": "Super! I get dressed!",
+          "feedbackAudioId": "phb_m3_q3_fb"
+        }
+      ]
+    },
+    {
+      "id": "phb_m3_q4",
+      "order": 4,
+      "visualType": "go_to_school",
+      "promptText": "Grab your backpack! What do you do in the morning?",
+      "promptAudioId": "phb_m3_q4_prompt",
+      "exampleText": "I go to school.",
+      "exampleAudioId": "phb_m3_q4_example",
+      "parentTipEs": "Pueden responder I go to school o cualquiera de las 4 acciones de la mañana.",
+      "quickChoices": [
+        {
+          "label": "I go to school",
+          "spokenValue": "I go to school",
+          "icon": "🎒"
+        },
+        {
+          "label": "I wake up",
+          "spokenValue": "I wake up",
+          "icon": "🌅"
+        },
+        {
+          "label": "I brush my teeth",
+          "spokenValue": "I brush my teeth",
+          "icon": "🪥"
+        }
+      ],
+      "rules": [
+        {
+          "id": "phb_m3_q4_r",
+          "keywords": [
+            "school",
+            "go",
+            "wake",
+            "brush",
+            "teeth",
+            "dressed"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+go\\s+to\\s+school\\b",
+            "\\bi\\s+(wake\\s+up|brush\\s+my\\s+teeth|get\\s+dressed)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bgo\\s+to\\s+school\\b",
+            "\\bschool\\b"
+          ],
+          "feedbackText": "Yay! I go to school! Ready for Happy English!",
+          "feedbackAudioId": "phb_m3_q4_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny!",
+    "subtitleEs": "Pregúntale a Benny qué hace en la mañana.",
+    "promptAudioId": "phb_m3_ab_prompt",
+    "promptText": "Ask Benny: What do you do in the morning?",
+    "targetQuestionText": "What do you do in the morning?",
+    "targetQuestionAudioId": "phb_m3_ab_target",
+    "parentTipEs": "Con los más pequeños está genial intentar What do you do? o In the morning?",
+    "visualType": "morning_routine",
+    "rules": [
+      {
+        "id": "phb_m3_ab_r1",
+        "keywords": [
+          "what",
+          "morning",
+          "do",
+          "you"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhat\\s+do\\s+you\\s+do\\s+in\\s+the\\s+morning\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bwhat\\s+do\\s+you\\s+do\\b",
+          "\\bin\\s+the\\s+morning\\b"
+        ],
+        "feedbackText": "Awesome question!",
+        "feedbackAudioId": "phb_m3_ab_ok"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "phb_m3_ab_rep1",
+        "replyText": "I wake up and I brush my teeth!",
+        "replyAudioId": "phb_m3_ab_rep1",
+        "visualType": "brush_teeth",
+        "visualLabel": "Wake up & Brush teeth"
+      },
+      {
+        "id": "phb_m3_ab_rep2",
+        "replyText": "I get dressed and I go to school!",
+        "replyAudioId": "phb_m3_ab_rep2",
+        "visualType": "go_to_school",
+        "visualLabel": "Get dressed & Go to school"
+      }
+    ],
+    "doneAudioId": "phb_m3_ab_done",
+    "doneText": "Great morning routine! See you at school!"
+  },
+  "vocabulary": [
+    "wake up",
+    "brush my teeth",
+    "get dressed",
+    "go to school"
+  ],
+  "pedagogicalFlow": [
+    "RECOVER",
+    "LISTEN",
+    "PLAY",
+    "SPEAK",
+    "USE"
+  ],
+  "validationNoteEs": "Chunks confirmados con material presencial (4 acciones matutinas). Pendiente de aprobación docente.",
+  "cardVisualType": "morning_routine",
+  "helpBennyGame": {
+    "title": "Help Benny Get Ready for School!",
+    "subtitleEs": "Ayuda a Benny a elegir la acción correcta de la mañana.",
+    "theme": "actions",
+    "promptAudioId": "phb_m3_hb_prompt",
+    "promptText": "Help Benny get ready for school! Listen and tap the right action!",
+    "doneAudioId": "phb_m3_hb_done",
+    "doneText": "Yay! Benny is ready for school!",
+    "rounds": [
+      {
+        "id": "phb_m3_hb_r1",
+        "sceneVisualType": "wake_up",
+        "sceneBadgeEs": "Paso 1 · Despertar",
+        "bennyPromptText": "Good morning! First, I wake up!",
+        "bennyPromptAudioId": "phb_m3_hb_r1_p",
+        "helperTipEs": "Toca I wake up.",
+        "choices": [
+          {
+            "id": "phb_m3_hb_r1_c1",
+            "label": "I wake up",
+            "visualType": "wake_up",
+            "isCorrect": true,
+            "spokenOnTap": "I wake up!",
+            "audioId": "phb_m3_hb_r1_c1"
+          },
+          {
+            "id": "phb_m3_hb_r1_c2",
+            "label": "I go to school",
+            "visualType": "go_to_school",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Good morning! I wake up!",
+        "successAudioId": "phb_m3_hb_r1_ok",
+        "retryText": "It's early morning! Tap: I wake up!",
+        "retryAudioId": "phb_m3_hb_r1_no"
+      },
+      {
+        "id": "phb_m3_hb_r2",
+        "sceneVisualType": "brush_teeth",
+        "sceneBadgeEs": "Paso 2 · Dientes",
+        "bennyPromptText": "Now my teeth! I brush my teeth!",
+        "bennyPromptAudioId": "phb_m3_hb_r2_p",
+        "helperTipEs": "Toca I brush my teeth.",
+        "choices": [
+          {
+            "id": "phb_m3_hb_r2_c1",
+            "label": "I get dressed",
+            "visualType": "get_dressed",
+            "isCorrect": false
+          },
+          {
+            "id": "phb_m3_hb_r2_c2",
+            "label": "I brush my teeth",
+            "visualType": "brush_teeth",
+            "isCorrect": true,
+            "spokenOnTap": "I brush my teeth!",
+            "audioId": "phb_m3_hb_r2_c2"
+          }
+        ],
+        "successText": "Clean and bright! I brush my teeth!",
+        "successAudioId": "phb_m3_hb_r2_ok",
+        "retryText": "Look at the toothbrush! Tap: I brush my teeth!",
+        "retryAudioId": "phb_m3_hb_r2_no"
+      },
+      {
+        "id": "phb_m3_hb_r3",
+        "sceneVisualType": "go_to_school",
+        "sceneBadgeEs": "Paso 3 · Escuela",
+        "bennyPromptText": "I get dressed, grab my backpack, and I go to school!",
+        "bennyPromptAudioId": "phb_m3_hb_r3_p",
+        "helperTipEs": "Toca I go to school.",
+        "choices": [
+          {
+            "id": "phb_m3_hb_r3_c1",
+            "label": "I wake up",
+            "visualType": "wake_up",
+            "isCorrect": false
+          },
+          {
+            "id": "phb_m3_hb_r3_c2",
+            "label": "I go to school",
+            "visualType": "go_to_school",
+            "isCorrect": true,
+            "spokenOnTap": "I go to school!",
+            "audioId": "phb_m3_hb_r3_c2"
+          }
+        ],
+        "successText": "Let's go! I go to school!",
+        "successAudioId": "phb_m3_hb_r3_ok",
+        "retryText": "Grab the backpack! Tap: I go to school!",
+        "retryAudioId": "phb_m3_hb_r3_no"
+      }
+    ]
+  }
+}

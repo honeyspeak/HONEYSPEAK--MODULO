@@ -1,0 +1,514 @@
+{
+  "id": "presencial-explorers-m2-w03",
+  "moduleId": "presencial-explorers-m2",
+  "week": 3,
+  "title": "Semana 3: I Help at Home",
+  "subtitle": "Home Helper Challenge · Módulo 2 Presencial (My Environment)",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Escuchar y relacionar responsabilidades en casa, responder Do you help at home? con Yes, I do y decir I make my bed, I water the plants, I put away my toys y I feed my pet.",
+  "mainChunks": [
+    "Do you help at home?",
+    "Yes, I do.",
+    "I make my bed.",
+    "I water the plants.",
+    "I put away my toys.",
+    "I feed my pet."
+  ],
+  "priorKnowledgeRecycled": [
+    "Can you help me?",
+    "Thank you",
+    "I have finished"
+  ],
+  "presencialSequenceHintEs": "Refuerzo Semana 3 presencial Explorers: 4 responsabilidades domésticas trabajadas en clase.",
+  "estimatedMinutes": 9,
+  "welcomeAudioId": "pexp_m3_welcome",
+  "welcomeText": "Welcome to the Home Helper Challenge! Do you help at home?",
+  "completionAudioId": "pexp_m3_complete",
+  "completionText": "I have finished! You are a superstar Home Helper!",
+  "retryAudioId": "pexp_m3_retry",
+  "retryText": "Good try! Say: Yes, I do! I make my bed!",
+  "helpBennyGame": {
+    "title": "Home Helper Challenge!",
+    "subtitleEs": "Escucha qué necesita hacer Benny en casa y elige la acción correcta.",
+    "theme": "house",
+    "promptAudioId": "pexp_m3_hb_prompt",
+    "promptText": "Can you help me at home? Listen and pick the right chore!",
+    "doneAudioId": "pexp_m3_hb_done",
+    "doneText": "Thank you! The whole house looks awesome!",
+    "rounds": [
+      {
+        "id": "pexp_m3_hb_r1",
+        "sceneVisualType": "chore_make_bed",
+        "sceneBadgeEs": "En la recámara",
+        "bennyPromptText": "It's morning! My bed is messy. What do I do?",
+        "bennyPromptAudioId": "pexp_m3_hb_r1_p",
+        "helperTipEs": "Elige I make my bed.",
+        "choices": [
+          {
+            "id": "pexp_m3_hb_r1_c1",
+            "label": "I make my bed",
+            "visualType": "chore_make_bed",
+            "isCorrect": true,
+            "spokenOnTap": "I make my bed!",
+            "audioId": "pexp_m3_hb_r1_c1"
+          },
+          {
+            "id": "pexp_m3_hb_r1_c2",
+            "label": "I water the plants",
+            "visualType": "chore_water_plants",
+            "isCorrect": false
+          },
+          {
+            "id": "pexp_m3_hb_r1_c3",
+            "label": "I feed my pet",
+            "visualType": "chore_feed_pet",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yes! I make my bed every morning!",
+        "successAudioId": "pexp_m3_hb_r1_ok",
+        "retryText": "Look at the messy bed! Try: I make my bed!",
+        "retryAudioId": "pexp_m3_hb_r1_no"
+      },
+      {
+        "id": "pexp_m3_hb_r2",
+        "sceneVisualType": "chore_water_plants",
+        "sceneBadgeEs": "En el jardín",
+        "bennyPromptText": "The flowers are thirsty! How do I help?",
+        "bennyPromptAudioId": "pexp_m3_hb_r2_p",
+        "helperTipEs": "Elige I water the plants.",
+        "choices": [
+          {
+            "id": "pexp_m3_hb_r2_c1",
+            "label": "I put away my toys",
+            "visualType": "chore_put_away_toys",
+            "isCorrect": false
+          },
+          {
+            "id": "pexp_m3_hb_r2_c2",
+            "label": "I water the plants",
+            "visualType": "chore_water_plants",
+            "isCorrect": true,
+            "spokenOnTap": "I water the plants!",
+            "audioId": "pexp_m3_hb_r2_c2"
+          },
+          {
+            "id": "pexp_m3_hb_r2_c3",
+            "label": "I make my bed",
+            "visualType": "chore_make_bed",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Awesome! I water the plants!",
+        "successAudioId": "pexp_m3_hb_r2_ok",
+        "retryText": "The plants need water! Try: I water the plants!",
+        "retryAudioId": "pexp_m3_hb_r2_no"
+      },
+      {
+        "id": "pexp_m3_hb_r3",
+        "sceneVisualType": "chore_put_away_toys",
+        "sceneBadgeEs": "Después de jugar",
+        "bennyPromptText": "Toys are on the floor! How do I help?",
+        "bennyPromptAudioId": "pexp_m3_hb_r3_p",
+        "helperTipEs": "Elige I put away my toys.",
+        "choices": [
+          {
+            "id": "pexp_m3_hb_r3_c1",
+            "label": "I feed my pet",
+            "visualType": "chore_feed_pet",
+            "isCorrect": false
+          },
+          {
+            "id": "pexp_m3_hb_r3_c2",
+            "label": "I make my bed",
+            "visualType": "chore_make_bed",
+            "isCorrect": false
+          },
+          {
+            "id": "pexp_m3_hb_r3_c3",
+            "label": "I put away my toys",
+            "visualType": "chore_put_away_toys",
+            "isCorrect": true,
+            "spokenOnTap": "I put away my toys!",
+            "audioId": "pexp_m3_hb_r3_c3"
+          }
+        ],
+        "successText": "Neat and tidy! I put away my toys!",
+        "successAudioId": "pexp_m3_hb_r3_ok",
+        "retryText": "Look at the toys! Try: I put away my toys!",
+        "retryAudioId": "pexp_m3_hb_r3_no"
+      },
+      {
+        "id": "pexp_m3_hb_r4",
+        "sceneVisualType": "chore_feed_pet",
+        "sceneBadgeEs": "Hora de comer",
+        "bennyPromptText": "My puppy is hungry! How do I help?",
+        "bennyPromptAudioId": "pexp_m3_hb_r4_p",
+        "helperTipEs": "Elige I feed my pet.",
+        "choices": [
+          {
+            "id": "pexp_m3_hb_r4_c1",
+            "label": "I feed my pet",
+            "visualType": "chore_feed_pet",
+            "isCorrect": true,
+            "spokenOnTap": "I feed my pet!",
+            "audioId": "pexp_m3_hb_r4_c1"
+          },
+          {
+            "id": "pexp_m3_hb_r4_c2",
+            "label": "I water the plants",
+            "visualType": "chore_water_plants",
+            "isCorrect": false
+          },
+          {
+            "id": "pexp_m3_hb_r4_c3",
+            "label": "I put away my toys",
+            "visualType": "chore_put_away_toys",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Woof woof! Thank you! I feed my pet!",
+        "successAudioId": "pexp_m3_hb_r4_ok",
+        "retryText": "The puppy is hungry! Try: I feed my pet!",
+        "retryAudioId": "pexp_m3_hb_r4_no"
+      }
+    ]
+  },
+  "fillBlankGame": {
+    "title": "Complete the Home Helper Chunks",
+    "subtitleEs": "Completa cada frase de ayuda en casa.",
+    "promptAudioId": "pexp_m3_fb_prompt",
+    "promptText": "Tap the missing word to complete each home chore!",
+    "doneAudioId": "pexp_m3_fb_done",
+    "doneText": "Super! You built every home helper sentence!",
+    "items": [
+      {
+        "id": "pexp_m3_fb_1",
+        "questionEn": "Complete the chore:",
+        "questionEs": "Completa la responsabilidad:",
+        "questionAudioId": "pexp_m3_fb_1_q",
+        "sentenceBefore": "I make my",
+        "sentenceAfter": ".",
+        "acceptedAnswers": [
+          "bed"
+        ],
+        "wordBank": [
+          "bed",
+          "plants",
+          "pet"
+        ],
+        "exampleAnswer": "bed",
+        "fullSentenceAudioId": "pexp_m3_fb_1_full",
+        "visualType": "chore_make_bed",
+        "visualLabel": "Make my bed"
+      },
+      {
+        "id": "pexp_m3_fb_2",
+        "questionEn": "Complete the chore:",
+        "questionEs": "Completa la responsabilidad:",
+        "questionAudioId": "pexp_m3_fb_2_q",
+        "sentenceBefore": "I water the",
+        "sentenceAfter": ".",
+        "acceptedAnswers": [
+          "plants"
+        ],
+        "wordBank": [
+          "plants",
+          "toys",
+          "bed"
+        ],
+        "exampleAnswer": "plants",
+        "fullSentenceAudioId": "pexp_m3_fb_2_full",
+        "visualType": "chore_water_plants",
+        "visualLabel": "Water the plants"
+      },
+      {
+        "id": "pexp_m3_fb_3",
+        "questionEn": "Complete the chore:",
+        "questionEs": "Completa la responsabilidad:",
+        "questionAudioId": "pexp_m3_fb_3_q",
+        "sentenceBefore": "I put away my",
+        "sentenceAfter": ".",
+        "acceptedAnswers": [
+          "toys"
+        ],
+        "wordBank": [
+          "toys",
+          "pet",
+          "bed"
+        ],
+        "exampleAnswer": "toys",
+        "fullSentenceAudioId": "pexp_m3_fb_3_full",
+        "visualType": "chore_put_away_toys",
+        "visualLabel": "Put away toys"
+      },
+      {
+        "id": "pexp_m3_fb_4",
+        "questionEn": "Answer the question:",
+        "questionEs": "Responde la pregunta:",
+        "questionAudioId": "pexp_m3_fb_4_q",
+        "sentenceBefore": "Yes, I",
+        "sentenceAfter": "!",
+        "acceptedAnswers": [
+          "do"
+        ],
+        "wordBank": [
+          "do",
+          "am",
+          "want"
+        ],
+        "exampleAnswer": "do",
+        "fullSentenceAudioId": "pexp_m3_fb_4_full",
+        "visualType": "chore_feed_pet",
+        "visualLabel": "Yes, I do!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "pexp_m3_q1",
+      "order": 1,
+      "visualType": "chore_make_bed",
+      "promptText": "Do you help at home?",
+      "promptAudioId": "pexp_m3_q1_prompt",
+      "exampleText": "Yes, I do!",
+      "exampleAudioId": "pexp_m3_q1_example",
+      "parentTipEs": "Responde con el chunk completo: Yes, I do! (y si quieres agrega qué haces).",
+      "quickChoices": [
+        {
+          "label": "Yes, I do!",
+          "spokenValue": "Yes, I do!",
+          "icon": "✅"
+        },
+        {
+          "label": "Yes, I do! I make my bed",
+          "spokenValue": "Yes, I do! I make my bed",
+          "icon": "🛏️"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m3_q1_r",
+          "keywords": [
+            "yes",
+            "do",
+            "help",
+            "bed",
+            "plants",
+            "toys",
+            "pet"
+          ],
+          "autonomousChunkPatterns": [
+            "\\byes\\s+i\\s+do\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bi\\s+do\\b",
+            "\\byes\\b"
+          ],
+          "feedbackText": "Yes, I do! That's awesome!",
+          "feedbackAudioId": "pexp_m3_q1_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m3_q2",
+      "order": 2,
+      "visualType": "chore_make_bed",
+      "promptText": "Look at the bedroom! How do you help?",
+      "promptAudioId": "pexp_m3_q2_prompt",
+      "exampleText": "I make my bed.",
+      "exampleAudioId": "pexp_m3_q2_example",
+      "parentTipEs": "Di: I make my bed.",
+      "quickChoices": [
+        {
+          "label": "I make my bed",
+          "spokenValue": "I make my bed",
+          "icon": "🛏️"
+        },
+        {
+          "label": "I put away my toys",
+          "spokenValue": "I put away my toys",
+          "icon": "🧸"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m3_q2_r",
+          "keywords": [
+            "make",
+            "bed",
+            "put",
+            "away",
+            "toys"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+make\\s+my\\s+bed\\b",
+            "\\bi\\s+put\\s+away\\s+my\\s+toys\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bmake\\s+(my\\s+)?bed\\b",
+            "\\bput\\s+away\\b"
+          ],
+          "feedbackText": "Great job! Your room looks super neat!",
+          "feedbackAudioId": "pexp_m3_q2_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m3_q3",
+      "order": 3,
+      "visualType": "chore_water_plants",
+      "promptText": "Look at the plants! How do you help at home?",
+      "promptAudioId": "pexp_m3_q3_prompt",
+      "exampleText": "I water the plants.",
+      "exampleAudioId": "pexp_m3_q3_example",
+      "parentTipEs": "Di: I water the plants.",
+      "quickChoices": [
+        {
+          "label": "I water the plants",
+          "spokenValue": "I water the plants",
+          "icon": "🪴"
+        },
+        {
+          "label": "I feed my pet",
+          "spokenValue": "I feed my pet",
+          "icon": "🐶"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m3_q3_r",
+          "keywords": [
+            "water",
+            "plants",
+            "plant",
+            "feed",
+            "pet"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+water\\s+the\\s+plants?\\b",
+            "\\bi\\s+feed\\s+my\\s+pet\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwater\\s+(the\\s+)?plants?\\b"
+          ],
+          "feedbackText": "Happy green plants! Awesome!",
+          "feedbackAudioId": "pexp_m3_q3_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m3_q4",
+      "order": 4,
+      "visualType": "chore_feed_pet",
+      "promptText": "Now tell Benny: How do YOU help at home?",
+      "promptAudioId": "pexp_m3_q4_prompt",
+      "exampleText": "I feed my pet.",
+      "exampleAudioId": "pexp_m3_q4_example",
+      "parentTipEs": "Cualquier responsabilidad real de la lista cuenta: make my bed, water the plants, put away my toys, feed my pet.",
+      "quickChoices": [
+        {
+          "label": "I feed my pet",
+          "spokenValue": "I feed my pet",
+          "icon": "🐶"
+        },
+        {
+          "label": "I put away my toys",
+          "spokenValue": "I put away my toys",
+          "icon": "🧸"
+        },
+        {
+          "label": "I make my bed",
+          "spokenValue": "I make my bed",
+          "icon": "🛏️"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m3_q4_r",
+          "keywords": [
+            "feed",
+            "pet",
+            "toys",
+            "put",
+            "away",
+            "bed",
+            "make",
+            "water",
+            "plants"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+(make\\s+my\\s+bed|water\\s+the\\s+plants?|put\\s+away\\s+my\\s+toys|feed\\s+my\\s+pet)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(feed\\s+my\\s+pet|put\\s+away|make\\s+my\\s+bed|water\\s+the\\s+plants?)\\b"
+          ],
+          "feedbackText": "You are an amazing helper at home! Thank you!",
+          "feedbackAudioId": "pexp_m3_q4_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny!",
+    "subtitleEs": "Pregúntale a Benny si ayuda en casa.",
+    "promptAudioId": "pexp_m3_ab_prompt",
+    "promptText": "Ask Benny: Do you help at home?",
+    "targetQuestionText": "Do you help at home?",
+    "targetQuestionAudioId": "pexp_m3_ab_target",
+    "parentTipEs": "Pregunta con claridad: Do you help at home?",
+    "visualType": "chore_put_away_toys",
+    "rules": [
+      {
+        "id": "pexp_m3_ab_r1",
+        "keywords": [
+          "do",
+          "you",
+          "help",
+          "home"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bdo\\s+you\\s+help\\s+at\\s+home\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bhelp\\s+at\\s+home\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "pexp_m3_ab_ok"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "pexp_m3_ab_rep1",
+        "replyText": "Yes, I do! I make my bed and I put away my toys!",
+        "replyAudioId": "pexp_m3_ab_rep1",
+        "visualType": "chore_put_away_toys",
+        "visualLabel": "Yes, I do!"
+      },
+      {
+        "id": "pexp_m3_ab_rep2",
+        "replyText": "Yes, I do! I water the plants and I feed my pet!",
+        "replyAudioId": "pexp_m3_ab_rep2",
+        "visualType": "chore_water_plants",
+        "visualLabel": "Home Helper Benny!"
+      }
+    ],
+    "doneAudioId": "pexp_m3_ab_done",
+    "doneText": "High five, Home Helper! See you next mission!"
+  },
+  "vocabulary": [
+    "make my bed",
+    "water the plants",
+    "put away my toys",
+    "feed my pet"
+  ],
+  "pedagogicalFlow": [
+    "RECOVER",
+    "LISTEN",
+    "PLAY",
+    "SPEAK",
+    "USE"
+  ],
+  "validationNoteEs": "Chunks confirmados con material presencial. Pendiente de aprobación docente.",
+  "cardVisualType": "chore_water_plants"
+}

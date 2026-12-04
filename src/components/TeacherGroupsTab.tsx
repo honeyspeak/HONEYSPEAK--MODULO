@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  BookOpen,
   Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Globe,
   Loader2,
@@ -25,19 +28,20 @@ import {
   suggestGroupCode,
   updateClassGroup,
 } from '../services/classGroupsService';
+import { resolveCurriculumRoute } from '../services/curriculumRouter';
 import { copyTextSafely } from '../services/pwaInstallStore';
-import type { CurriculumManifest } from '../types/curriculum';
+import type { CurriculumLessonRef, CurriculumManifest } from '../types/curriculum';
 import {
   ALL_MODULE_OPTIONS,
   DEFAULT_TEACHER_NAME,
   formatModuleLabel,
+  getSessionNumbersForTotal,
   isTrialModule,
+  MAX_FIRESTORE_UNLOCKED_SESSION,
   MODALITY_META,
   MODALITY_PACING_GUIDES,
   PROGRAM_META,
-  SESSION_NUMBERS,
   TRIAL_MODULE_NUMBER,
-  TRIAL_SESSION_NUMBERS,
   type AcademyProgram,
   type ClassGroupDoc,
   type ClassModality,
@@ -47,18 +51,22 @@ interface TeacherGroupsTabProps {
   groups: ClassGroupDoc[];
   loading: boolean;
   manifest: CurriculumManifest | null;
+  presencialManifest?: CurriculumManifest | null;
   readOnly?: boolean;
   defaultTeacherName?: string;
   onPreviewGroup?: (group: ClassGroupDoc) => void;
+  onPreviewGroupLesson?: (group: ClassGroupDoc, week: number) => void;
 }
 
 export function TeacherGroupsTab({
   groups,
   loading,
   manifest,
+  presencialManifest = null,
   readOnly = false,
   defaultTeacherName,
   onPreviewGroup,
+  onPreviewGroupLesson,
 }: TeacherGroupsTabProps) {
   const [programFilter, setProgramFilter] = useState<'all' | 'trial' | AcademyProgram>('all');
   const [showCreateForm, setShowCreateForm] = useState(false);
@@ -85,6 +93,7 @@ export function TeacherGroupsTab({
   const [copiedState, setCopiedState] = useState<{ code: string; kind: 'wa' | 'link' } | null>(
     null,
   );
+  const [expandedGroupCode, setExpandedGroupCode] = useState<string | null>(null);
   const [statusError, setStatusError] = useState<string | null>(null);
 
   const preferredTeacherName = useMemo(() => {
@@ -98,29 +107,6 @@ export function TeacherGroupsTab({
       setNewTeacherName(defaultTeacherName.trim());
     }
   }, [defaultTeacherName]);
-
-  // Lookup which sessions actually have lesson JSON loaded and their pedagogical review status
-  const availableLessonsMap = useMemo(() => {
-    const map: Record<
-      string,
-      Record<number, { shortTitle: string; reviewStatus?: 'approved' | 'draft_pending_review' }>
-    > = {};
-    if (!manifest) return map;
-    for (const mod of manifest.modules) {
-      const prog = mod.program || 'honeybees';
-      const modNum = mod.moduleNumber ?? 1;
-      const key = `${prog}-${modNum}`;
-      const byWeek: Record<
-        number,
-        { shortTitle: string; reviewStatus?: 'approved' | 'draft_pending_review' }
-      > = {};
-      for (const l of mod.lessons) {
-        byWeek[l.week] = { shortTitle: l.shortTitle, reviewStatus: l.reviewStatus };
-      }
-      map[key] = byWeek;
-    }
-    return map;
-  }, [manifest]);
 
   const trialGroupCount = useMemo(
     () => groups.filter((g) => isTrialModule(g.activeModule)).length,
@@ -188,6 +174,12 @@ export function TeacherGroupsTab({
   };
 
   const handleToggleSession = async (group: ClassGroupDoc, sessionNum: number) => {
+    if (sessionNum > MAX_FIRESTORE_UNLOCKED_SESSION) {
+      setStatusError(
+        `La Semana ${sessionNum} está planificada para el módulo de 13 semanas, pero desbloquearla requiere ampliar primero el límite de sesiones en las reglas de Firebase.`,
+      );
+      return;
+    }
     setBusyCode(group.code);
     setStatusError(null);
     try {
@@ -203,8 +195,18 @@ export function TeacherGroupsTab({
     }
   };
 
-  const handleUnlockNextSession = async (group: ClassGroupDoc) => {
-    const nextLocked = SESSION_NUMBERS.find((n) => !group.unlockedSessions.includes(n));
+  const handleUnlockNextSession = async (
+    group: ClassGroupDoc,
+    slotNumbers: readonly number[],
+    loadedSessions: Record<number, CurriculumLessonRef | undefined>,
+  ) => {
+    const unlockableSlots = slotNumbers.filter((n) => n <= MAX_FIRESTORE_UNLOCKED_SESSION);
+    const nextLockedWithContent = unlockableSlots.find(
+      (n) => !group.unlockedSessions.includes(n) && Boolean(loadedSessions[n]),
+    );
+    const nextLocked =
+      nextLockedWithContent ??
+      unlockableSlots.find((n) => !group.unlockedSessions.includes(n));
     if (!nextLocked) return;
     await handleToggleSession(group, nextLocked);
   };
@@ -415,7 +417,7 @@ export function TeacherGroupsTab({
                 className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDFBF7] border border-[#663399]/20 text-sm font-semibold text-[#2A1442] focus:outline-none focus:border-[#663399]"
               >
                 <option value="honeybees">HoneyBees (4–7 años)</option>
-                <option value="explorers">Explorers (7–10 años)</option>
+                <option value="explorers">Explorers (7–9 años)</option>
                 <option value="royals">Royals (10–13 años)</option>
               </select>
             </label>
@@ -432,7 +434,7 @@ export function TeacherGroupsTab({
                 className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDFBF7] border border-[#663399]/20 text-sm font-semibold text-[#2A1442] focus:outline-none focus:border-[#663399]"
               >
                 <option value="presencial">Presencial</option>
-                <option value="online">Online</option>
+                <option value="online">Online LIVE</option>
               </select>
             </label>
 
@@ -449,7 +451,11 @@ export function TeacherGroupsTab({
               >
                 {ALL_MODULE_OPTIONS.map((m) => (
                   <option key={m} value={m}>
-                    {isTrialModule(m) ? '★ Clase Muestra (aparte de módulos)' : `Módulo ${m} (12 sesiones)`}
+                    {isTrialModule(m)
+                      ? '★ Clase Muestra (aparte de módulos)'
+                      : m === 2 && newModality === 'presencial'
+                        ? 'Módulo 2 · My Environment (13 semanas)'
+                        : `Módulo ${m}`}
                   </option>
                 ))}
               </select>
@@ -582,12 +588,24 @@ export function TeacherGroupsTab({
             const meta = PROGRAM_META[group.program];
             const isTrial = isTrialModule(group.activeModule);
             const isBusy = busyCode === group.code;
-            const loadedSessions =
-              availableLessonsMap[`${group.program}-${group.activeModule}`] ?? {};
-            const slotNumbers = isTrial ? TRIAL_SESSION_NUMBERS : SESSION_NUMBERS;
-            const nextLocked = slotNumbers.find(
-              (n) => !group.unlockedSessions.includes(n),
+            const resolvedRoute = resolveCurriculumRoute(
+              manifest,
+              presencialManifest,
+              group.modality,
+              group.program,
+              group.activeModule,
             );
+            const loadedSessions = resolvedRoute.lessonsBySession;
+            const loadedLessonsList = resolvedRoute.module?.lessons ?? [];
+            const slotNumbers = getSessionNumbersForTotal(resolvedRoute.totalSessions);
+            const unlockableSlots = slotNumbers.filter((n) => n <= MAX_FIRESTORE_UNLOCKED_SESSION);
+            const nextLockedWithContent = unlockableSlots.find(
+              (n) => !group.unlockedSessions.includes(n) && Boolean(loadedSessions[n]),
+            );
+            const nextLocked =
+              nextLockedWithContent ??
+              unlockableSlots.find((n) => !group.unlockedSessions.includes(n));
+            const isExpanded = expandedGroupCode === group.code;
 
             return (
               <div
@@ -725,70 +743,106 @@ export function TeacherGroupsTab({
                   )}
                 </div>
 
-                {/* Modality pacing recommendation (Presencial vs Online LIVE) */}
-                {!isTrial && (
-                  <p className="text-[11px] text-[#594372] bg-[#FAF5FF] border border-[#663399]/10 rounded-xl px-3 py-2 leading-relaxed">
-                    <strong className="text-[#4B2273]">
-                      {MODALITY_PACING_GUIDES[group.modality].shortTag}:
-                    </strong>{' '}
-                    {MODALITY_PACING_GUIDES[group.modality].recommendedFlowEs}
-                  </p>
-                )}
+                {/* Explicit Curriculum Route Strip (zero cross-modality fallback) */}
+                <div className="rounded-xl bg-[#FAF5FF] border border-[#663399]/12 px-3 py-2 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <p className="font-bold text-[#2A1442]">
+                      Ruta curricular:{' '}
+                      <span className="font-mono text-[#663399]">{resolvedRoute.routeId}</span>
+                      {resolvedRoute.module ? ` · ${resolvedRoute.module.title}` : ''}
+                    </p>
+                    <span className="font-semibold text-[#594372]">
+                      {loadedLessonsList.length} de {resolvedRoute.totalSessions}{' '}
+                      {isTrial ? 'actividades' : 'semanas'} cargadas
+                    </span>
+                  </div>
+                  {resolvedRoute.module?.periodLabel ? (
+                    <p className="text-[11px] text-[#594372]">
+                      Periodo: <strong className="text-[#42285E]">{resolvedRoute.module.periodLabel}</strong>
+                    </p>
+                  ) : !resolvedRoute.module && !isTrial ? (
+                    <p className="text-[11px] text-amber-800 font-semibold">
+                      Sin misiones cargadas todavía para {MODALITY_META[group.modality].label} · {formatModuleLabel(group.activeModule)}. No se sustituye con otra modalidad.
+                    </p>
+                  ) : !isTrial ? (
+                    <p className="text-[11px] text-[#594372] leading-relaxed">
+                      <strong className="text-[#4B2273]">
+                        {MODALITY_PACING_GUIDES[group.modality].shortTag}:
+                      </strong>{' '}
+                      {MODALITY_PACING_GUIDES[group.modality].recommendedFlowEs}
+                    </p>
+                  ) : null}
+                </div>
 
-                {/* Session Lock Buttons (4 trial slots OR 12 regular module slots) */}
+                {/* Session Lock Buttons (4 trial slots OR 12–13 regular module slots) */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-bold text-[#2A1442]">
                       {readOnly
                         ? isTrial
                           ? 'Actividades abiertas en esta Clase Muestra'
-                          : 'Sesiones abiertas en este grupo'
+                          : 'Semanas abiertas en este grupo'
                         : isTrial
                           ? 'Actividades de Clase Muestra (toca para abrir o cerrar)'
-                          : 'Candados de misiones 1–12 (toca para abrir o cerrar)'}
+                          : `Candados del grupo 1–${resolvedRoute.totalSessions} (toca para abrir o cerrar)`}
                     </p>
                     {!readOnly && !isTrial && nextLocked && (
                       <button
                         type="button"
                         disabled={isBusy}
-                        onClick={() => void handleUnlockNextSession(group)}
+                        onClick={() =>
+                          void handleUnlockNextSession(group, slotNumbers, loadedSessions)
+                        }
                         className="text-[11px] font-bold text-[#663399] hover:text-[#4B2273] underline underline-offset-4 whitespace-nowrap"
                       >
-                        + Abrir Sesión {nextLocked}
+                        + Abrir Semana {nextLocked}
                       </button>
                     )}
                   </div>
 
-                  <div className={`grid gap-2 ${isTrial ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-4 sm:grid-cols-6'}`}>
+                  <div
+                    className={`grid gap-2 ${
+                      isTrial ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-4 sm:grid-cols-6'
+                    }`}
+                  >
                     {slotNumbers.map((num) => {
                       const unlocked = group.unlockedSessions.includes(num);
                       const lessonMeta = loadedSessions[num];
                       const hasContent = Boolean(lessonMeta);
                       const isDraft = lessonMeta?.reviewStatus === 'draft_pending_review';
+                      const exceedsFirestoreCap = num > MAX_FIRESTORE_UNLOCKED_SESSION;
 
                       return (
                         <button
                           key={num}
                           type="button"
-                          disabled={isBusy || readOnly}
+                          disabled={isBusy || readOnly || exceedsFirestoreCap}
                           onClick={() => {
-                            if (!readOnly) void handleToggleSession(group, num);
+                            if (!readOnly && !exceedsFirestoreCap) {
+                              void handleToggleSession(group, num);
+                            }
                           }}
                           title={
-                            lessonMeta
-                              ? `${isTrial ? 'Muestra' : 'Sesión'} ${num} · ${lessonMeta.shortTitle}${isDraft ? ' (Editable · Pendiente de revisión pedagógica)' : ''} — ${unlocked ? 'Abierta' : 'Bloqueada'}`
-                              : unlocked
-                                ? `${isTrial ? 'Muestra' : 'Sesión'} ${num} abierta`
-                                : `${isTrial ? 'Muestra' : 'Sesión'} ${num} bloqueada`
+                            exceedsFirestoreCap
+                              ? `Semana ${num} · Pendiente de desarrollo (requiere ampliar el límite de 12 a 13 sesiones en firestore.rules)`
+                              : lessonMeta
+                                ? `${isTrial ? 'Muestra' : 'Semana'} ${num} · ${lessonMeta.shortTitle}${isDraft ? ' (Pendiente de revisión pedagógica)' : ' (Oficial)'} — ${unlocked ? 'Liberada al grupo' : 'Bloqueada al grupo'}`
+                                : unlocked
+                                  ? `${isTrial ? 'Muestra' : 'Semana'} ${num} abierta (sin misión cargada)`
+                                  : `${isTrial ? 'Muestra' : 'Semana'} ${num} pendiente de desarrollo`
                           }
                           className={`relative min-h-[54px] px-1.5 py-1.5 rounded-xl border-2 font-display text-sm font-extrabold flex flex-col items-center justify-center gap-0.5 transition-all ${
-                            readOnly ? 'cursor-default' : 'active:scale-95'
+                            readOnly || exceedsFirestoreCap
+                              ? 'cursor-default'
+                              : 'active:scale-95'
                           } ${
                             unlocked
                               ? 'bg-[#663399] border-[#663399] text-white shadow-xs'
-                              : isDraft
-                                ? 'bg-[#FFFDF2] border-amber-300/80 text-[#6F5310]'
-                                : 'bg-[#F5F2F8] border-transparent text-[#7E6B94]'
+                              : exceedsFirestoreCap
+                                ? 'bg-[#F7F4FB] border-dashed border-[#663399]/20 text-[#9B8AB0]'
+                                : isDraft
+                                  ? 'bg-[#FFFDF2] border-amber-300/80 text-[#6F5310]'
+                                  : 'bg-[#F5F2F8] border-transparent text-[#7E6B94]'
                           }`}
                         >
                           <div className="flex items-center gap-1">
@@ -801,23 +855,122 @@ export function TeacherGroupsTab({
                               {isTrial ? `Muestra ${num}` : num}
                             </span>
                           </div>
-                          {hasContent && (
-                            <span
-                              className={`text-[9px] font-semibold leading-none line-clamp-1 max-w-full ${
-                                unlocked
-                                  ? 'text-[#FFD600]'
-                                  : isDraft
-                                    ? 'text-amber-700'
-                                    : 'text-[#663399]'
-                              }`}
-                            >
-                              {isTrial ? lessonMeta.shortTitle : isDraft ? 'Revisión' : 'Oficial'}
-                            </span>
-                          )}
+                          <span
+                            className={`text-[9px] font-semibold leading-none line-clamp-1 max-w-full ${
+                              unlocked
+                                ? 'text-[#FFD600]'
+                                : isDraft
+                                  ? 'text-amber-700'
+                                  : hasContent
+                                    ? 'text-[#663399]'
+                                    : 'text-[#8C79A3]'
+                            }`}
+                          >
+                            {lessonMeta
+                              ? isTrial
+                                ? lessonMeta.shortTitle
+                                : isDraft
+                                  ? 'Revisión'
+                                  : 'Oficial'
+                              : 'Pendiente'}
+                          </span>
                         </button>
                       );
                     })}
                   </div>
+
+                  {/* Expandable Mission & Chunks Inspector for Teachers */}
+                  {loadedLessonsList.length > 0 && (
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedGroupCode(isExpanded ? null : group.code)
+                        }
+                        className="text-[11px] font-bold text-[#663399] hover:text-[#4B2273] inline-flex items-center gap-1.5 py-1"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>
+                          {isExpanded
+                            ? 'Ocultar detalle de misiones y chunks'
+                            : `Ver misiones, chunks y previsualización (${loadedLessonsList.length})`}
+                        </span>
+                        {isExpanded ? (
+                          <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+
+                      {isExpanded && (
+                        <div className="mt-2 space-y-2 border-t border-[#663399]/10 pt-2.5">
+                          {loadedLessonsList.map((lessonRef) => {
+                            const isDraft = lessonRef.reviewStatus === 'draft_pending_review';
+                            const isUnlocked = group.unlockedSessions.includes(lessonRef.week);
+                            return (
+                              <div
+                                key={lessonRef.id}
+                                className="rounded-xl bg-[#FDFBF7] border border-[#663399]/12 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                              >
+                                <div className="space-y-1 min-w-0">
+                                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                    <span className="font-extrabold text-[#663399]">
+                                      {isTrial ? `Muestra ${lessonRef.week}` : `Semana ${lessonRef.week}`}
+                                    </span>
+                                    <span className="text-[#8C79A3]">·</span>
+                                    <span className="font-bold text-[#2A1442]">
+                                      {lessonRef.shortTitle}
+                                    </span>
+                                    <span className="text-[#8C79A3]">·</span>
+                                    <span
+                                      className={`font-bold ${
+                                        isDraft ? 'text-amber-700' : 'text-emerald-700'
+                                      }`}
+                                    >
+                                      {isDraft ? 'Pendiente de revisión' : 'Oficial'}
+                                    </span>
+                                    <span className="text-[#8C79A3]">·</span>
+                                    <span
+                                      className={`font-semibold ${
+                                        isUnlocked ? 'text-[#663399]' : 'text-[#7E6B94]'
+                                      }`}
+                                    >
+                                      {isUnlocked ? 'Liberada al grupo' : 'Bloqueada'}
+                                    </span>
+                                  </div>
+                                  <p className="text-[11px] text-[#594372] leading-snug">
+                                    {lessonRef.communicativeObjectiveEs || lessonRef.canDoEs}
+                                  </p>
+                                  <p className="text-[11px] font-semibold text-[#4B2273]">
+                                    Chunks:{' '}
+                                    {lessonRef.mainChunks?.length
+                                      ? lessonRef.mainChunks.join(' · ')
+                                      : lessonRef.targetStructure}
+                                  </p>
+                                  {lessonRef.validationNoteEs && (
+                                    <p className="text-[10px] font-semibold text-amber-800">
+                                      Nota docente: {lessonRef.validationNoteEs}
+                                    </p>
+                                  )}
+                                </div>
+
+                                {onPreviewGroupLesson && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onPreviewGroupLesson(group, lessonRef.week)}
+                                    className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF5FF] hover:bg-[#EFE4FA] text-[#663399] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                                  >
+                                    <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                                    Previsualizar
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Footer Actions: Preview + Copy WhatsApp Invite + Copy Link + Delete */}

@@ -9,9 +9,11 @@ import type {
 import {
   formatModuleLabel,
   isTrialModule,
+  MODALITY_META,
   PROGRAM_META,
   type AcademyProgram,
   type ClassGroupDoc,
+  type ClassModality,
   type StudentProgressDoc,
 } from '../types/groups';
 import type { StudentSubmissionDoc } from '../types/submissions';
@@ -37,7 +39,10 @@ interface WelcomeScreenProps {
   activeGroup: ClassGroupDoc | null;
   studentName: string;
   program: AcademyProgram;
+  modality: ClassModality;
   moduleNumber: number;
+  moduleTitle?: string;
+  totalSessions?: number;
   unlockedSessions: number[];
   completedSessions: number[];
   completedSessionsMap: Record<string, number[]>;
@@ -60,7 +65,11 @@ interface WelcomeScreenProps {
   onSelectSession: (sessionNumber: number) => void;
   onOpenSwitchGroup: () => void;
   onExitGroupToTeacherPreview?: () => void;
-  onTeacherPreviewChange?: (program: AcademyProgram, moduleNumber: number) => void;
+  onTeacherPreviewChange?: (
+    program: AcademyProgram,
+    moduleNumber: number,
+    modality?: ClassModality,
+  ) => void;
   onStartVoicePractice: () => void;
   onStartSpeakingDirectly: () => void;
   onStartManualPractice: () => void;
@@ -82,7 +91,10 @@ export function WelcomeScreen({
   activeGroup,
   studentName,
   program,
+  modality,
   moduleNumber,
+  moduleTitle,
+  totalSessions,
   unlockedSessions,
   completedSessions,
   completedSessionsMap,
@@ -263,7 +275,10 @@ export function WelcomeScreen({
               activeGroup={activeGroup}
               studentName={studentName}
               program={program}
+              modality={modality}
               moduleNumber={moduleNumber}
+              moduleTitle={moduleTitle}
+              totalSessions={totalSessions}
               unlockedSessions={unlockedSessions}
               completedSessions={completedSessions}
               selectedSessionNumber={selectedSessionNumber}
@@ -329,7 +344,10 @@ export function WelcomeScreen({
               activeGroup={activeGroup}
               studentName={studentName}
               program={program}
+              modality={modality}
               moduleNumber={moduleNumber}
+              moduleTitle={moduleTitle}
+              totalSessions={totalSessions}
               unlockedSessions={unlockedSessions}
               completedSessions={completedSessions}
               selectedSessionNumber={selectedSessionNumber}
@@ -380,7 +398,10 @@ export function WelcomeScreen({
             activeGroup={activeGroup}
             studentName={studentName}
             program={program}
+            modality={modality}
             moduleNumber={moduleNumber}
+            moduleTitle={moduleTitle}
+            totalSessions={totalSessions}
             unlockedSessions={unlockedSessions}
             completedSessions={completedSessions}
             selectedSessionNumber={selectedSessionNumber}
@@ -402,7 +423,7 @@ export function WelcomeScreen({
             />
           )}
 
-      {/* Main Welcome Stage — Selected Session OR Friendly "Coming Soon" Card */}
+      {/* Main Welcome Stage — Selected Session OR Friendly "Coming Soon" Card (NEVER substitutes another modality) */}
       {!lesson ? (
         <div className="bg-white rounded-3xl border border-[#663399]/14 p-7 sm:p-10 shadow-sm text-center flex flex-col items-center gap-4">
           <div className="w-32 h-32 rounded-full bg-[#FFF7CC]/85 flex items-center justify-center">
@@ -411,18 +432,19 @@ export function WelcomeScreen({
           <div className="space-y-1.5 max-w-md">
             <p className="text-xs font-bold text-[#663399] inline-flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-              {progMeta.label} · {formatModuleLabel(moduleNumber)}
-              {!isTrialModule(moduleNumber) ? ` · Sesión ${selectedSessionNumber}` : ''}
+              {progMeta.label} · {isTrialModule(moduleNumber) ? 'Clase Muestra' : MODALITY_META[modality].label} ·{' '}
+              {formatModuleLabel(moduleNumber)}
+              {!isTrialModule(moduleNumber) ? ` · Semana ${selectedSessionNumber}` : ''}
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#2A1442]">
               {isTrialModule(moduleNumber)
                 ? 'Coming soon! · ¡Actividad en preparación!'
-                : 'Coming soon! · ¡Sesión en preparación!'}
+                : 'Coming soon! · ¡Misión en desarrollo!'}
             </h1>
             <p className="text-sm text-[#594372] leading-relaxed">
               {isTrialModule(moduleNumber)
                 ? 'Tu maestra pronto agregará una actividad de clase muestra para este nivel.'
-                : `Tu maestra pronto cargará las actividades de la Sesión ${selectedSessionNumber}. Mientras tanto, puedes repasar otra sesión desbloqueada en el mapa de arriba.`}
+                : `La Semana ${selectedSessionNumber} de ${progMeta.label} (${MODALITY_META[modality].label} · ${formatModuleLabel(moduleNumber)}) está pendiente de desarrollo. Selecciona una semana disponible en el mapa de arriba para practicar.`}
             </p>
           </div>
         </div>
@@ -458,8 +480,9 @@ export function WelcomeScreen({
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-4 sm:gap-5">
             <div className="space-y-1.5">
               <p className="text-xs sm:text-sm font-semibold text-[#663399]">
-                {progMeta.label} · {formatModuleLabel(moduleNumber)}
-                {!isTrialModule(moduleNumber) ? ` · Sesión ${selectedSessionNumber}` : ''}
+                {progMeta.label} · {isTrialModule(moduleNumber) ? 'Clase Muestra' : MODALITY_META[modality].label} ·{' '}
+                {formatModuleLabel(moduleNumber)}
+                {!isTrialModule(moduleNumber) ? ` · Semana ${selectedSessionNumber}` : ''}
               </p>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#2A1442] tracking-tight text-balance">
                 {lesson.title}

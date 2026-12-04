@@ -10,7 +10,7 @@ import {
   Square,
   Star,
 } from 'lucide-react';
-import { evaluateSpokenRules } from '../engine/conversationEngine';
+import { evaluateSpokenRules, normalizeUtterance } from '../engine/conversationEngine';
 import { audioPlayer } from '../services/audioPlayer';
 import { LocalAudioRecorder } from '../services/audioRecorder';
 import { trimSilence16kHz } from '../services/wavEncoder';
@@ -249,12 +249,30 @@ export function MagicBoxStage({
       if (result.matched) {
         await unlockCurrentBox(result.tierLabelEs);
       } else {
+        const normalizedText = normalizeUtterance(text);
+        const wrongMatch = currentBox.wrongGuessRules?.find((wg) =>
+          wg.keywords.some((kw) => normalizedText.includes(normalizeUtterance(kw))),
+        );
         setRetryCount((c) => c + 1);
-        setLastResult(result);
-        setMascotMood('retry');
-        audioPlayer.playChime('retry');
-        await onSpeakClip(currentBox.targetAudioId, currentBox.targetPhrase, 'speaking');
-        if (mountedRef.current) setMascotMood('idle');
+        if (wrongMatch) {
+          setLastResult({
+            matched: false,
+            feedbackText: wrongMatch.replyText,
+            feedbackAudioId: wrongMatch.replyAudioId,
+            normalizedText,
+            rawText: text,
+          });
+          setMascotMood('retry');
+          audioPlayer.playChime('retry');
+          await onSpeakClip(wrongMatch.replyAudioId, wrongMatch.replyText, 'speaking');
+          if (mountedRef.current) setMascotMood('idle');
+        } else {
+          setLastResult(result);
+          setMascotMood('retry');
+          audioPlayer.playChime('retry');
+          await onSpeakClip(currentBox.targetAudioId, currentBox.targetPhrase, 'speaking');
+          if (mountedRef.current) setMascotMood('idle');
+        }
       }
     } catch {
       if (!mountedRef.current) return;
@@ -470,16 +488,18 @@ export function MagicBoxStage({
                     />
                   </svg>
 
-                  <div className="flex flex-col items-center gap-1.5">
-                    <span className="text-[11px] font-bold text-[#663399]">Pista visual</span>
-                    <div className="rounded-2xl p-1.5 bg-white/90 border-2 border-dashed border-[#663399]/30 opacity-85">
-                      <QuestionVisualCard
-                        visualType={currentBox.revealVisualType}
-                        label={currentBox.clueText}
-                        size="sm"
-                      />
+                  {!currentBox.isMysteryGuess && (
+                    <div className="flex flex-col items-center gap-1.5">
+                      <span className="text-[11px] font-bold text-[#663399]">Pista visual</span>
+                      <div className="rounded-2xl p-1.5 bg-white/90 border-2 border-dashed border-[#663399]/30 opacity-85">
+                        <QuestionVisualCard
+                          visualType={currentBox.revealVisualType}
+                          label={currentBox.clueText}
+                          size="sm"
+                        />
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
 
                 {/* Magic Words Prompt + Yellow Listen Model Button */}

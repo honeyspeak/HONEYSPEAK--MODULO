@@ -1,6 +1,6 @@
 import type { CurriculumManifest, Lesson } from '../types/curriculum';
 
-const CURRICULUM_VERSION = '2026-11-23-feelings-v3';
+const CURRICULUM_VERSION = '2026-12-04-presencial-env-v1';
 
 function withVersion(url: string): string {
   const sep = url.includes('?') ? '&' : '?';
@@ -28,6 +28,13 @@ export async function loadCurriculumManifest(): Promise<CurriculumManifest> {
   return fetchFreshJson<CurriculumManifest>(
     './curriculum/manifest.json',
     'Could not load curriculum manifest.',
+  );
+}
+
+export async function loadPresencialCurriculumManifest(): Promise<CurriculumManifest> {
+  return fetchFreshJson<CurriculumManifest>(
+    './curriculum/presencial-manifest.json',
+    'Could not load Presencial curriculum manifest.',
   );
 }
 

@@ -1,0 +1,377 @@
+{
+  "id": "presencial-royals-m2-w01",
+  "moduleId": "presencial-royals-m2",
+  "week": 1,
+  "title": "Semana 1: I'm Wearing",
+  "subtitle": "Outfit Challenge · Módulo 2 Presencial (My Environment)",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Escuchar descripciones detalladas para identificar personajes en Outfit Detective y comunicar conjuntos completos con I'm wearing y What are you wearing?",
+  "mainChunks": [
+    "I'm wearing...",
+    "What are you wearing?"
+  ],
+  "priorKnowledgeRecycled": [
+    "Colors + clothes",
+    "I like...",
+    "Excuse me / How do you say...?"
+  ],
+  "presencialSequenceHintEs": "Refuerzo Semana 1 presencial Royals (10–13 años): tono preadolescente, identificación por descripción y expresión autónoma.",
+  "estimatedMinutes": 11,
+  "welcomeAudioId": "proy_m1_welcome",
+  "welcomeText": "Welcome to the Outfit Challenge! Listen to the style clues, match the outfits, and describe your own look.",
+  "completionAudioId": "proy_m1_complete",
+  "completionText": "Awesome work! You completed the Outfit Challenge!",
+  "retryAudioId": "proy_m1_retry",
+  "retryText": "Nice attempt! Try a full sentence like: I'm wearing a blue t-shirt and black pants.",
+  "listenMatch": {
+    "title": "Outfit Challenge: Listen & Identify",
+    "subtitleEs": "Escucha la descripción de cada personaje e identifica la prenda clave.",
+    "promptAudioId": "proy_m1_lm_prompt",
+    "promptText": "Listen to each suspect's style clue and pick the matching item!",
+    "retryAudioId": "proy_m1_lm_retry",
+    "retryText": "Check the clue again! Listen for the exact item and color.",
+    "doneAudioId": "proy_m1_lm_done",
+    "doneText": "Nice detective work! You matched every clue!",
+    "items": [
+      {
+        "id": "proy_m1_lm_1",
+        "label": "Green Jacket",
+        "spokenSentence": "Clue one: I'm wearing a green jacket for the chilly afternoon.",
+        "audioId": "proy_m1_lm_1",
+        "successAudioId": "proy_m1_lm_1_ok",
+        "successText": "Matched! A green jacket!",
+        "visualType": "jacket"
+      },
+      {
+        "id": "proy_m1_lm_2",
+        "label": "Red Shoes",
+        "spokenSentence": "Clue two: I'm wearing red shoes for basketball practice.",
+        "audioId": "proy_m1_lm_2",
+        "successAudioId": "proy_m1_lm_2_ok",
+        "successText": "Matched! Red shoes!",
+        "visualType": "shoes"
+      },
+      {
+        "id": "proy_m1_lm_3",
+        "label": "Yellow Hat",
+        "spokenSentence": "Clue three: I'm wearing a yellow hat to the skate park.",
+        "audioId": "proy_m1_lm_3",
+        "successAudioId": "proy_m1_lm_3_ok",
+        "successText": "Matched! A yellow hat!",
+        "visualType": "hat"
+      },
+      {
+        "id": "proy_m1_lm_4",
+        "label": "Blue T-shirt",
+        "spokenSentence": "Clue four: I'm wearing a casual blue t-shirt and jeans.",
+        "audioId": "proy_m1_lm_4",
+        "successAudioId": "proy_m1_lm_4_ok",
+        "successText": "Matched! A blue t-shirt!",
+        "visualType": "tshirt"
+      },
+      {
+        "id": "proy_m1_lm_5",
+        "label": "Blue Pants",
+        "spokenSentence": "Clue five: I'm wearing comfortable blue pants today.",
+        "audioId": "proy_m1_lm_5",
+        "successAudioId": "proy_m1_lm_5_ok",
+        "successText": "Case solved! Blue pants!",
+        "visualType": "pants"
+      }
+    ]
+  },
+  "fillBlankGame": {
+    "title": "Detective Case Notes",
+    "subtitleEs": "Completa las notas del caso con las estructuras correctas.",
+    "promptAudioId": "proy_m1_fb_prompt",
+    "promptText": "Complete the detective notes with the missing words!",
+    "doneAudioId": "proy_m1_fb_done",
+    "doneText": "Case notes complete! Ready to report live!",
+    "items": [
+      {
+        "id": "proy_m1_fb_1",
+        "questionEn": "Complete the report:",
+        "questionEs": "Completa el reporte:",
+        "questionAudioId": "proy_m1_fb_1_q",
+        "sentenceBefore": "I'm",
+        "sentenceAfter": "a green jacket and blue pants.",
+        "acceptedAnswers": [
+          "wearing"
+        ],
+        "wordBank": [
+          "wearing",
+          "making",
+          "washing"
+        ],
+        "exampleAnswer": "wearing",
+        "fullSentenceAudioId": "proy_m1_fb_1_full",
+        "visualType": "outfit_detective",
+        "visualLabel": "Detective Report"
+      },
+      {
+        "id": "proy_m1_fb_2",
+        "questionEn": "Ask your teammate:",
+        "questionEs": "Pregunta a tu compañero:",
+        "questionAudioId": "proy_m1_fb_2_q",
+        "sentenceBefore": "What",
+        "sentenceAfter": "you wearing today?",
+        "acceptedAnswers": [
+          "are"
+        ],
+        "wordBank": [
+          "are",
+          "is",
+          "do"
+        ],
+        "exampleAnswer": "are",
+        "fullSentenceAudioId": "proy_m1_fb_2_full",
+        "visualType": "tshirt",
+        "visualLabel": "Ask the question"
+      },
+      {
+        "id": "proy_m1_fb_3",
+        "questionEn": "Describe your style:",
+        "questionEs": "Describe tu estilo:",
+        "questionAudioId": "proy_m1_fb_3_q",
+        "sentenceBefore": "I'm wearing",
+        "sentenceAfter": "and a t-shirt.",
+        "acceptedAnswers": [
+          "pants",
+          "shorts",
+          "shoes"
+        ],
+        "wordBank": [
+          "pants",
+          "shorts",
+          "shoes"
+        ],
+        "allowAnyWord": true,
+        "exampleAnswer": "pants",
+        "fullSentenceAudioId": "proy_m1_fb_3_full",
+        "visualType": "pants",
+        "visualLabel": "My Style"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "proy_m1_q1",
+      "order": 1,
+      "visualType": "outfit_detective",
+      "promptText": "Detective check-in! What are you wearing right now? Mention at least two items.",
+      "promptAudioId": "proy_m1_q1_prompt",
+      "exampleText": "I'm wearing a blue t-shirt and pants.",
+      "exampleAudioId": "proy_m1_q1_example",
+      "parentTipEs": "Describe tu outfit real con colores y prendas usando I'm wearing...",
+      "quickChoices": [
+        {
+          "label": "I'm wearing a t-shirt and pants",
+          "spokenValue": "I'm wearing a t-shirt and pants",
+          "icon": "👕"
+        },
+        {
+          "label": "I'm wearing a jacket and shoes",
+          "spokenValue": "I'm wearing a jacket and shoes",
+          "icon": "🧥"
+        },
+        {
+          "label": "I'm wearing shorts and red shoes",
+          "spokenValue": "I'm wearing shorts and red shoes",
+          "icon": "👟"
+        }
+      ],
+      "rules": [
+        {
+          "id": "proy_m1_q1_r",
+          "keywords": [
+            "wearing",
+            "tshirt",
+            "t-shirt",
+            "shirt",
+            "hoodie",
+            "jacket",
+            "pants",
+            "jeans",
+            "shorts",
+            "shoes",
+            "sneakers",
+            "dress",
+            "hat",
+            "socks"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s*(am|m)\\s+wearing\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwearing\\b"
+          ],
+          "feedbackText": "Solid style report! Clear and natural.",
+          "feedbackAudioId": "proy_m1_q1_fb"
+        }
+      ]
+    },
+    {
+      "id": "proy_m1_q2",
+      "order": 2,
+      "visualType": "jacket",
+      "promptText": "Imagine you are going to a cool evening concert. What are you wearing?",
+      "promptAudioId": "proy_m1_q2_prompt",
+      "exampleText": "I'm wearing a green jacket and dark pants.",
+      "exampleAudioId": "proy_m1_q2_example",
+      "parentTipEs": "Crea un outfit para la ocasión usando I'm wearing...",
+      "quickChoices": [
+        {
+          "label": "I'm wearing a jacket and pants",
+          "spokenValue": "I'm wearing a jacket and pants",
+          "icon": "🧥"
+        },
+        {
+          "label": "I'm wearing a t-shirt and shoes",
+          "spokenValue": "I'm wearing a t-shirt and shoes",
+          "icon": "👟"
+        }
+      ],
+      "rules": [
+        {
+          "id": "proy_m1_q2_r",
+          "keywords": [
+            "wearing",
+            "jacket",
+            "hoodie",
+            "pants",
+            "jeans",
+            "shoes",
+            "sneakers",
+            "tshirt",
+            "t-shirt",
+            "dress",
+            "hat"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s*(am|m)\\s+wearing\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwearing\\b"
+          ],
+          "feedbackText": "Great concert outfit! Totally fits the vibe.",
+          "feedbackAudioId": "proy_m1_q2_fb"
+        }
+      ]
+    },
+    {
+      "id": "proy_m1_q3",
+      "order": 3,
+      "visualType": "shoes",
+      "promptText": "What kind of clothes do you like wearing with friends?",
+      "promptAudioId": "proy_m1_q3_prompt",
+      "exampleText": "I like wearing a hoodie and sneakers.",
+      "exampleAudioId": "proy_m1_q3_example",
+      "parentTipEs": "Reciclamos I like... para hablar de preferencias personales de ropa.",
+      "quickChoices": [
+        {
+          "label": "I like wearing a t-shirt and jeans",
+          "spokenValue": "I like wearing a t-shirt and jeans",
+          "icon": "👖"
+        },
+        {
+          "label": "I like wearing a jacket and shoes",
+          "spokenValue": "I like wearing a jacket and shoes",
+          "icon": "👟"
+        }
+      ],
+      "rules": [
+        {
+          "id": "proy_m1_q3_r",
+          "keywords": [
+            "like",
+            "wearing",
+            "tshirt",
+            "t-shirt",
+            "hoodie",
+            "jeans",
+            "pants",
+            "shorts",
+            "shoes",
+            "sneakers",
+            "jacket",
+            "dress",
+            "hat"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+like\\b",
+            "\\bi\\s*(am|m)\\s+wearing\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\blike\\b"
+          ],
+          "feedbackText": "Awesome! Comfortable and stylish.",
+          "feedbackAudioId": "proy_m1_q3_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny: Outfit Check",
+    "subtitleEs": "Pregúntale a Benny qué trae puesto para resolver el último caso.",
+    "promptAudioId": "proy_m1_ab_prompt",
+    "promptText": "Interview Benny! Ask: What are you wearing?",
+    "targetQuestionText": "What are you wearing?",
+    "targetQuestionAudioId": "proy_m1_ab_target",
+    "parentTipEs": "Formula la pregunta de manera natural: What are you wearing?",
+    "visualType": "outfit_detective",
+    "rules": [
+      {
+        "id": "proy_m1_ab_r1",
+        "keywords": [
+          "what",
+          "wearing",
+          "you"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhat\\s+(are|r)\\s+you\\s+wearing\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bwhat\\b.*\\bwearing\\b"
+        ],
+        "feedbackText": "Sharp detective question!",
+        "feedbackAudioId": "proy_m1_ab_ok"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "proy_m1_ab_rep1",
+        "replyText": "I'm wearing a green jacket, blue pants, and red shoes!",
+        "replyAudioId": "proy_m1_ab_rep1",
+        "visualType": "outfit_detective",
+        "visualLabel": "Detective Benny's Look"
+      },
+      {
+        "id": "proy_m1_ab_rep2",
+        "replyText": "Today I'm wearing a casual blue t-shirt and a yellow hat!",
+        "replyAudioId": "proy_m1_ab_rep2",
+        "visualType": "hat",
+        "visualLabel": "Casual Weekend Look"
+      }
+    ],
+    "doneAudioId": "proy_m1_ab_done",
+    "doneText": "Outfit Detective mission complete!"
+  },
+  "vocabulary": [
+    "jacket",
+    "pants",
+    "shoes",
+    "t-shirt",
+    "hat",
+    "hoodie",
+    "sneakers"
+  ],
+  "pedagogicalFlow": [
+    "RECOVER",
+    "LISTEN",
+    "PLAY",
+    "SPEAK",
+    "USE"
+  ],
+  "validationNoteEs": "Semana 1 pendiente de validación final contra hojas presenciales oficiales.",
+  "cardVisualType": "outfit_detective"
+}

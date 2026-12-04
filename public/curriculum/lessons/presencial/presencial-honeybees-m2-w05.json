@@ -1,0 +1,660 @@
+{
+  "id": "presencial-honeybees-m2-w05",
+  "moduleId": "presencial-honeybees-m2",
+  "week": 5,
+  "title": "Semana 5: The Christmas Toy Workshop",
+  "subtitle": "Benny's Mystery Toy Workshop · Módulo 2 Presencial (My Environment)",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Adivinar juguetes ocultos con Is it a...?, responder Yes, it is / No, it isn't y ubicar juguetes perdidos con in, on y under.",
+  "mainChunks": [
+    "Is it a...?",
+    "Yes, it is.",
+    "No, it isn't."
+  ],
+  "priorKnowledgeRecycled": [
+    "I want a...",
+    "Where is...?",
+    "in, on, under",
+    "Can you help me?"
+  ],
+  "presencialSequenceHintEs": "Refuerzo Semana 5 presencial: 4 retos (Toy Detective, Missing Toys, Guess My Toy, Mystery Box fijo por ronda). Enfoque navideño escolar y familiar.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "phb_m5_welcome",
+  "welcomeText": "Welcome to Benny's Mystery Toy Workshop! Can you help me find the toys?",
+  "completionAudioId": "phb_m5_complete",
+  "completionText": "Woohoo! You solved every mystery in Benny's Toy Workshop!",
+  "retryAudioId": "phb_m5_retry",
+  "retryText": "Good try! Ask Benny: Is it a robot? Or say: Yes, it is!",
+  "listenMatch": {
+    "title": "Reto 1: Toy Detective",
+    "subtitleEs": "Escucha la pista de Benny e identifica cada juguete del taller.",
+    "promptAudioId": "phb_m5_lm_prompt",
+    "promptText": "Toy Detective! Listen and tap the right toy!",
+    "retryAudioId": "phb_m5_lm_retry",
+    "retryText": "Look closely, detective! Listen and tap again!",
+    "doneAudioId": "phb_m5_lm_done",
+    "doneText": "Awesome Toy Detective! You know every toy!",
+    "items": [
+      {
+        "id": "phb_m5_lm_robot",
+        "label": "Robot",
+        "spokenSentence": "It's a robot!",
+        "audioId": "phb_m5_lm_robot",
+        "successAudioId": "phb_m5_lm_robot_ok",
+        "successText": "Yes, it is! It's a robot!",
+        "visualType": "toy_robot"
+      },
+      {
+        "id": "phb_m5_lm_train",
+        "label": "Train",
+        "spokenSentence": "It's a train!",
+        "audioId": "phb_m5_lm_train",
+        "successAudioId": "phb_m5_lm_train_ok",
+        "successText": "Yes, it is! It's a train!",
+        "visualType": "toy_train"
+      },
+      {
+        "id": "phb_m5_lm_teddy",
+        "label": "Teddy bear",
+        "spokenSentence": "It's a teddy bear!",
+        "audioId": "phb_m5_lm_teddy",
+        "successAudioId": "phb_m5_lm_teddy_ok",
+        "successText": "Yes, it is! It's a teddy bear!",
+        "visualType": "toy_teddy_bear"
+      },
+      {
+        "id": "phb_m5_lm_ball",
+        "label": "Ball",
+        "spokenSentence": "It's a ball!",
+        "audioId": "phb_m5_lm_ball",
+        "successAudioId": "phb_m5_lm_ball_ok",
+        "successText": "Yes, it is! It's a ball!",
+        "visualType": "toy_ball"
+      },
+      {
+        "id": "phb_m5_lm_doll",
+        "label": "Doll",
+        "spokenSentence": "It's a doll!",
+        "audioId": "phb_m5_lm_doll",
+        "successAudioId": "phb_m5_lm_doll_ok",
+        "successText": "Yes, it is! It's a doll!",
+        "visualType": "toy_doll"
+      },
+      {
+        "id": "phb_m5_lm_car",
+        "label": "Toy car",
+        "spokenSentence": "It's a toy car!",
+        "audioId": "phb_m5_lm_car",
+        "successAudioId": "phb_m5_lm_car_ok",
+        "successText": "Yes, it is! It's a toy car!",
+        "visualType": "toy_car"
+      }
+    ]
+  },
+  "helpBennyGame": {
+    "title": "Reto 2: Missing Toys (In, On, Under)",
+    "subtitleEs": "Escucha dónde está el juguete perdido y toca la imagen correcta.",
+    "theme": "gifts",
+    "promptAudioId": "phb_m5_hb_prompt",
+    "promptText": "Oh no, missing toys! Where is the toy?",
+    "doneAudioId": "phb_m5_hb_done",
+    "doneText": "Thank you! You found all the missing toys!",
+    "rounds": [
+      {
+        "id": "phb_m5_hb_in",
+        "sceneVisualType": "christmas_wishlist",
+        "sceneBadgeEs": "In the box",
+        "bennyPromptText": "Where is the teddy bear? It's in the box!",
+        "bennyPromptAudioId": "phb_m5_hb_r1_p",
+        "helperTipEs": "IN = adentro de la caja.",
+        "choices": [
+          {
+            "id": "phb_m5_hb_r1_c1",
+            "label": "In the box",
+            "visualType": "toy_in_box",
+            "isCorrect": true,
+            "spokenOnTap": "It's in the box!",
+            "audioId": "phb_m5_hb_r1_c1"
+          },
+          {
+            "id": "phb_m5_hb_r1_c2",
+            "label": "On the box",
+            "visualType": "toy_on_box",
+            "isCorrect": false
+          },
+          {
+            "id": "phb_m5_hb_r1_c3",
+            "label": "Under the box",
+            "visualType": "toy_under_box",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yes! The teddy bear is IN the box!",
+        "successAudioId": "phb_m5_hb_r1_ok",
+        "retryText": "Look inside! It's IN the box!",
+        "retryAudioId": "phb_m5_hb_r1_no"
+      },
+      {
+        "id": "phb_m5_hb_on",
+        "sceneVisualType": "christmas_wishlist",
+        "sceneBadgeEs": "On the box",
+        "bennyPromptText": "Where is the ball? It's on the box!",
+        "bennyPromptAudioId": "phb_m5_hb_r2_p",
+        "helperTipEs": "ON = encima de la caja.",
+        "choices": [
+          {
+            "id": "phb_m5_hb_r2_c1",
+            "label": "In the box",
+            "visualType": "toy_in_box",
+            "isCorrect": false
+          },
+          {
+            "id": "phb_m5_hb_r2_c2",
+            "label": "On the box",
+            "visualType": "toy_on_box",
+            "isCorrect": true,
+            "spokenOnTap": "It's on the box!",
+            "audioId": "phb_m5_hb_r2_c2"
+          },
+          {
+            "id": "phb_m5_hb_r2_c3",
+            "label": "Under the box",
+            "visualType": "toy_under_box",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Great! The ball is ON the box!",
+        "successAudioId": "phb_m5_hb_r2_ok",
+        "retryText": "Look on top! It's ON the box!",
+        "retryAudioId": "phb_m5_hb_r2_no"
+      },
+      {
+        "id": "phb_m5_hb_under",
+        "sceneVisualType": "christmas_wishlist",
+        "sceneBadgeEs": "Under the box",
+        "bennyPromptText": "Where is the toy car? It's under the box!",
+        "bennyPromptAudioId": "phb_m5_hb_r3_p",
+        "helperTipEs": "UNDER = debajo de la caja.",
+        "choices": [
+          {
+            "id": "phb_m5_hb_r3_c1",
+            "label": "In the box",
+            "visualType": "toy_in_box",
+            "isCorrect": false
+          },
+          {
+            "id": "phb_m5_hb_r3_c2",
+            "label": "On the box",
+            "visualType": "toy_on_box",
+            "isCorrect": false
+          },
+          {
+            "id": "phb_m5_hb_r3_c3",
+            "label": "Under the box",
+            "visualType": "toy_under_box",
+            "isCorrect": true,
+            "spokenOnTap": "It's under the box!",
+            "audioId": "phb_m5_hb_r3_c3"
+          }
+        ],
+        "successText": "You found it! The toy car is UNDER the box!",
+        "successAudioId": "phb_m5_hb_r3_ok",
+        "retryText": "Look underneath! It's UNDER the box!",
+        "retryAudioId": "phb_m5_hb_r3_no"
+      }
+    ]
+  },
+  "yesNoGame": {
+    "title": "Reto 3: Guess My Toy!",
+    "subtitleEs": "Benny pregunta Is it a...? Responde Yes, it is o No, it isn't.",
+    "promptAudioId": "phb_m5_yn_prompt",
+    "promptText": "Guess My Toy! Listen to Benny and answer Yes, it is or No, it isn't!",
+    "doneAudioId": "phb_m5_yn_done",
+    "doneText": "Bravo! You answered Yes, it is and No, it isn't!",
+    "rounds": [
+      {
+        "id": "phb_m5_yn_1",
+        "visualType": "toy_robot",
+        "visualLabel": "Robot",
+        "spokenSentence": "Is it a robot?",
+        "audioId": "phb_m5_yn_1",
+        "isTrue": true,
+        "correctFeedbackText": "Yes, it is! It's a robot!",
+        "correctFeedbackAudioId": "phb_m5_yn_1_ok",
+        "wrongFeedbackText": "Look! Yes, it is a robot!",
+        "wrongFeedbackAudioId": "phb_m5_yn_1_no"
+      },
+      {
+        "id": "phb_m5_yn_2",
+        "visualType": "toy_train",
+        "visualLabel": "Train",
+        "spokenSentence": "Is it a ball?",
+        "audioId": "phb_m5_yn_2",
+        "isTrue": false,
+        "correctFeedbackText": "No, it isn't! It's a train!",
+        "correctFeedbackAudioId": "phb_m5_yn_2_ok",
+        "wrongFeedbackText": "Choo choo! No, it isn't! It's a train!",
+        "wrongFeedbackAudioId": "phb_m5_yn_2_no"
+      },
+      {
+        "id": "phb_m5_yn_3",
+        "visualType": "toy_teddy_bear",
+        "visualLabel": "Teddy bear",
+        "spokenSentence": "Is it a teddy bear?",
+        "audioId": "phb_m5_yn_3",
+        "isTrue": true,
+        "correctFeedbackText": "Yes, it is! It's a teddy bear!",
+        "correctFeedbackAudioId": "phb_m5_yn_3_ok",
+        "wrongFeedbackText": "Look at the bear! Yes, it is!",
+        "wrongFeedbackAudioId": "phb_m5_yn_3_no"
+      },
+      {
+        "id": "phb_m5_yn_4",
+        "visualType": "toy_doll",
+        "visualLabel": "Doll",
+        "spokenSentence": "Is it a toy car?",
+        "audioId": "phb_m5_yn_4",
+        "isTrue": false,
+        "correctFeedbackText": "No, it isn't! It's a doll!",
+        "correctFeedbackAudioId": "phb_m5_yn_4_ok",
+        "wrongFeedbackText": "Look closely! No, it isn't! It's a doll!",
+        "wrongFeedbackAudioId": "phb_m5_yn_4_no"
+      }
+    ]
+  },
+  "magicBoxGame": {
+    "title": "Reto 4: Mystery Box!",
+    "subtitleEs": "Hay un juguete fijo escondido en cada caja. Pregunta Is it a...? para descubrirlo.",
+    "theme": "toy_box",
+    "promptAudioId": "phb_m5_mb_prompt",
+    "promptText": "What is inside the mystery box? Ask: Is it a...?",
+    "doneAudioId": "phb_m5_mb_done",
+    "doneText": "Amazing! You guessed every hidden toy in the Mystery Box!",
+    "items": [
+      {
+        "id": "phb_m5_mb_robot",
+        "boxLabelEs": "Caja Misteriosa 1",
+        "clueText": "Beep boop! It walks and says beep! Ask: Is it a robot?",
+        "clueAudioId": "phb_m5_mb_r1_clue",
+        "targetPhrase": "Is it a robot?",
+        "targetAudioId": "phb_m5_mb_r1_target",
+        "revealVisualType": "toy_robot",
+        "revealTitle": "Yes, it is! It's a robot!",
+        "revealFeedbackText": "Yes, it is! It's a robot!",
+        "revealFeedbackAudioId": "phb_m5_mb_r1_ok",
+        "isMysteryGuess": true,
+        "wrongGuessRules": [
+          {
+            "keywords": [
+              "ball",
+              "doll",
+              "teddy",
+              "bear",
+              "car",
+              "train",
+              "blocks"
+            ],
+            "replyText": "No, it isn't! Listen to the clue: beep boop! Try again!",
+            "replyAudioId": "phb_m5_mb_r1_wrong"
+          }
+        ],
+        "rules": [
+          {
+            "id": "phb_m5_mb_r1_rule",
+            "keywords": [
+              "robot"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bis\\s+it\\s+a\\s+robot\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bit\\s+a\\s+robot\\b",
+              "\\ba\\s+robot\\b"
+            ],
+            "feedbackText": "Yes, it is! It's a robot!",
+            "feedbackAudioId": "phb_m5_mb_r1_ok"
+          }
+        ]
+      },
+      {
+        "id": "phb_m5_mb_train",
+        "boxLabelEs": "Caja Misteriosa 2",
+        "clueText": "Choo choo! It rides on tracks! Ask: Is it a train?",
+        "clueAudioId": "phb_m5_mb_r2_clue",
+        "targetPhrase": "Is it a train?",
+        "targetAudioId": "phb_m5_mb_r2_target",
+        "revealVisualType": "toy_train",
+        "revealTitle": "Yes, it is! It's a train!",
+        "revealFeedbackText": "Yes, it is! It's a train!",
+        "revealFeedbackAudioId": "phb_m5_mb_r2_ok",
+        "isMysteryGuess": true,
+        "wrongGuessRules": [
+          {
+            "keywords": [
+              "robot",
+              "ball",
+              "doll",
+              "teddy",
+              "bear",
+              "car",
+              "blocks"
+            ],
+            "replyText": "No, it isn't! Listen: choo choo! Ask again!",
+            "replyAudioId": "phb_m5_mb_r2_wrong"
+          }
+        ],
+        "rules": [
+          {
+            "id": "phb_m5_mb_r2_rule",
+            "keywords": [
+              "train"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bis\\s+it\\s+a\\s+train\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bit\\s+a\\s+train\\b",
+              "\\ba\\s+train\\b"
+            ],
+            "feedbackText": "Yes, it is! It's a train!",
+            "feedbackAudioId": "phb_m5_mb_r2_ok"
+          }
+        ]
+      },
+      {
+        "id": "phb_m5_mb_teddy",
+        "boxLabelEs": "Caja Misteriosa 3",
+        "clueText": "It's brown and super soft to hug! Ask: Is it a teddy bear?",
+        "clueAudioId": "phb_m5_mb_r3_clue",
+        "targetPhrase": "Is it a teddy bear?",
+        "targetAudioId": "phb_m5_mb_r3_target",
+        "revealVisualType": "toy_teddy_bear",
+        "revealTitle": "Yes, it is! It's a teddy bear!",
+        "revealFeedbackText": "Yes, it is! It's a teddy bear!",
+        "revealFeedbackAudioId": "phb_m5_mb_r3_ok",
+        "isMysteryGuess": true,
+        "wrongGuessRules": [
+          {
+            "keywords": [
+              "robot",
+              "ball",
+              "doll",
+              "car",
+              "train",
+              "blocks"
+            ],
+            "replyText": "No, it isn't! It's soft and cuddly! Try again!",
+            "replyAudioId": "phb_m5_mb_r3_wrong"
+          }
+        ],
+        "rules": [
+          {
+            "id": "phb_m5_mb_r3_rule",
+            "keywords": [
+              "teddy",
+              "bear"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bis\\s+it\\s+a\\s+teddy(\\s+bear)?\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bteddy\\s+bear\\b"
+            ],
+            "feedbackText": "Yes, it is! It's a teddy bear!",
+            "feedbackAudioId": "phb_m5_mb_r3_ok"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "phb_m5_q1",
+      "order": 1,
+      "visualType": "toy_robot",
+      "promptText": "Look at the picture! Is it a robot?",
+      "promptAudioId": "phb_m5_q1_prompt",
+      "exampleText": "Yes, it is!",
+      "exampleAudioId": "phb_m5_q1_example",
+      "parentTipEs": "Practica la respuesta corta completa: Yes, it is!",
+      "quickChoices": [
+        {
+          "label": "Yes, it is!",
+          "spokenValue": "Yes, it is!",
+          "icon": "✅"
+        },
+        {
+          "label": "No, it isn't",
+          "spokenValue": "No, it isn't",
+          "icon": "❌"
+        }
+      ],
+      "rules": [
+        {
+          "id": "phb_m5_q1_r",
+          "keywords": [
+            "yes",
+            "robot"
+          ],
+          "autonomousChunkPatterns": [
+            "\\byes\\s+it\\s+is\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bit\\s+is\\b"
+          ],
+          "feedbackText": "Yes, it is! Great job!",
+          "feedbackAudioId": "phb_m5_q1_fb",
+          "rejectPatterns": [
+            "\\bno\\b",
+            "\\bis\\s+not\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phb_m5_q2",
+      "order": 2,
+      "visualType": "toy_ball",
+      "promptText": "Look carefully! Is it a train?",
+      "promptAudioId": "phb_m5_q2_prompt",
+      "exampleText": "No, it isn't!",
+      "exampleAudioId": "phb_m5_q2_example",
+      "parentTipEs": "Es una pelota, no un tren: practica No, it isn't!",
+      "quickChoices": [
+        {
+          "label": "No, it isn't!",
+          "spokenValue": "No, it isn't!",
+          "icon": "❌"
+        },
+        {
+          "label": "No, it's a ball",
+          "spokenValue": "No, it isn't! It's a ball",
+          "icon": "⚽"
+        }
+      ],
+      "rules": [
+        {
+          "id": "phb_m5_q2_r",
+          "keywords": [
+            "no",
+            "isnt",
+            "not",
+            "ball"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bno\\s+it\\s+is\\s+not\\b",
+            "\\bno\\s+it\\s+isnt\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bit\\s+is\\s+not\\b",
+            "\\bno\\b"
+          ],
+          "feedbackText": "Right! No, it isn't! It's a ball!",
+          "feedbackAudioId": "phb_m5_q2_fb",
+          "rejectPatterns": [
+            "^yes\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phb_m5_q3",
+      "order": 3,
+      "visualType": "toy_in_box",
+      "promptText": "Where is the teddy bear?",
+      "promptAudioId": "phb_m5_q3_prompt",
+      "exampleText": "It's in the box.",
+      "exampleAudioId": "phb_m5_q3_example",
+      "parentTipEs": "Reciclamos in, on, under: It's in the box.",
+      "quickChoices": [
+        {
+          "label": "It's in the box",
+          "spokenValue": "It's in the box",
+          "icon": "📦"
+        },
+        {
+          "label": "In the box",
+          "spokenValue": "In the box",
+          "icon": "🧸"
+        }
+      ],
+      "rules": [
+        {
+          "id": "phb_m5_q3_r",
+          "keywords": [
+            "in",
+            "inside",
+            "box"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit\\s*(is|s)\\s+in\\s+the\\s+box\\b",
+            "\\bin\\s+the\\s+box\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bin\\b"
+          ],
+          "feedbackText": "Yes! It's in the box!",
+          "feedbackAudioId": "phb_m5_q3_fb"
+        }
+      ]
+    },
+    {
+      "id": "phb_m5_q4",
+      "order": 4,
+      "visualType": "toy_on_box",
+      "promptText": "Where is the ball?",
+      "promptAudioId": "phb_m5_q4_prompt",
+      "exampleText": "It's on the box.",
+      "exampleAudioId": "phb_m5_q4_example",
+      "parentTipEs": "La pelota está encima: It's on the box.",
+      "quickChoices": [
+        {
+          "label": "It's on the box",
+          "spokenValue": "It's on the box",
+          "icon": "⚽"
+        },
+        {
+          "label": "On the box",
+          "spokenValue": "On the box",
+          "icon": "📦"
+        }
+      ],
+      "rules": [
+        {
+          "id": "phb_m5_q4_r",
+          "keywords": [
+            "on",
+            "top",
+            "box"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit\\s*(is|s)\\s+on\\s+the\\s+box\\b",
+            "\\bon\\s+the\\s+box\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bon\\b"
+          ],
+          "feedbackText": "Awesome! It's on the box!",
+          "feedbackAudioId": "phb_m5_q4_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny!",
+    "subtitleEs": "Hazle una pregunta misteriosa a Benny sobre su juguete escondido.",
+    "promptAudioId": "phb_m5_ab_prompt",
+    "promptText": "Ask Benny: Is it a robot? Or Is it a ball?",
+    "targetQuestionText": "Is it a robot?",
+    "targetQuestionAudioId": "phb_m5_ab_target",
+    "parentTipEs": "Tu peque puede preguntar por cualquier juguete: Is it a robot / ball / train / teddy bear / doll?",
+    "visualType": "toy_robot",
+    "rules": [
+      {
+        "id": "phb_m5_ab_r1",
+        "keywords": [
+          "is",
+          "it",
+          "robot",
+          "ball",
+          "doll",
+          "teddy",
+          "bear",
+          "car",
+          "train",
+          "blocks",
+          "where"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bis\\s+it\\s+a\\b",
+          "\\bwhere\\s+is\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bis\\s+it\\b",
+          "\\ba\\s+(robot|ball|doll|train|teddy|car)\\b"
+        ],
+        "feedbackText": "Great detective question!",
+        "feedbackAudioId": "phb_m5_ab_ok"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "phb_m5_ab_rep1",
+        "replyText": "Yes, it is! It's a cool robot!",
+        "replyAudioId": "phb_m5_ab_rep1",
+        "visualType": "toy_robot",
+        "visualLabel": "Yes, it is!"
+      },
+      {
+        "id": "phb_m5_ab_rep2",
+        "replyText": "No, it isn't! It's a toy car under the box!",
+        "replyAudioId": "phb_m5_ab_rep2",
+        "visualType": "toy_under_box",
+        "visualLabel": "No, it isn't!"
+      }
+    ],
+    "doneAudioId": "phb_m5_ab_done",
+    "doneText": "Awesome work at Benny's Mystery Toy Workshop!"
+  },
+  "vocabulary": [
+    "robot",
+    "ball",
+    "car",
+    "train",
+    "doll",
+    "teddy bear",
+    "box",
+    "in",
+    "on",
+    "under"
+  ],
+  "pedagogicalFlow": [
+    "RECOVER",
+    "LISTEN",
+    "PLAY",
+    "SPEAK",
+    "USE"
+  ],
+  "validationNoteEs": "Tema y 4 retos confirmados con las 4 hojas presenciales. Pendiente de aprobación docente.",
+  "cardVisualType": "toy_in_box"
+}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { GraduationCap, Loader2, ShieldUser } from 'lucide-react';
+import { ArrowLeft, GraduationCap, Loader2, MapPin, ShieldUser } from 'lucide-react';
 import { AskBennyStage } from './components/AskBennyStage';
 import { CompletionScreen } from './components/CompletionScreen';
 import { FillBlankStage } from './components/FillBlankStage';
@@ -58,7 +58,12 @@ import {
 import {
   loadCurriculumManifest,
   loadLessonByFile,
+  loadPresencialCurriculumManifest,
 } from './services/curriculumLoader';
+import {
+  getCompletedSessionsForRoute,
+  resolveCurriculumRoute,
+} from './services/curriculumRouter';
 import {
   fetchLessonVideoSettings,
   getLessonMediaItems,
@@ -99,6 +104,7 @@ import {
   isTrialModule,
   type AcademyProgram,
   type ClassGroupDoc,
+  type ClassModality,
   type StudentLocalProfile,
   type StudentProgressDoc,
   type TeacherProfileDoc,
@@ -128,6 +134,11 @@ type ScreenState =
 
 export default function App() {
   const [manifest, setManifest] = useState<CurriculumManifest | null>(null);
+  const [presencialManifest, setPresencialManifest] = useState<CurriculumManifest | null>(null);
+  const [presencialPreview, setPresencialPreview] = useState<{
+    program: AcademyProgram;
+    moduleTitle: string;
+  } | null>(null);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [lessonVideo, setLessonVideo] = useState<LessonVideoSettings | null>(null);
   const [curriculumError, setCurriculumError] = useState<string | null>(null);
@@ -161,6 +172,7 @@ export default function App() {
     const saved = loadStudentProfile();
     return Boolean(req && req !== saved?.groupCode);
   });
+  const [teacherPreviewModality, setTeacherPreviewModality] = useState<ClassModality>('online');
   const [teacherPreviewProgram, setTeacherPreviewProgram] = useState<AcademyProgram>('honeybees');
   const [teacherPreviewModule, setTeacherPreviewModule] = useState<number>(1);
   const [selectedSessionNumber, setSelectedSessionNumber] = useState<number>(3);
@@ -583,35 +595,50 @@ export default function App() {
     }
   }, [teacherAllowedPrograms, teacherPreviewProgram]);
 
-  const activeProgram: AcademyProgram = activeGroup ? activeGroup.program : teacherPreviewProgram;
-  const activeModuleNumber: number = activeGroup ? activeGroup.activeModule : teacherPreviewModule;
+  const activeModality: ClassModality = activeGroup
+    ? activeGroup.modality
+    : teacherPreviewModality;
+  const activeProgram: AcademyProgram = activeGroup
+    ? activeGroup.program
+    : teacherPreviewProgram;
+  const activeModuleNumber: number = activeGroup
+    ? activeGroup.activeModule
+    : teacherPreviewModule;
   const isTeacherPreview = isTeacherUser && !activeGroup;
+
+  const resolvedRoute = useMemo(
+    () =>
+      resolveCurriculumRoute(
+        manifest,
+        presencialManifest,
+        activeModality,
+        activeProgram,
+        activeModuleNumber,
+      ),
+    [manifest, presencialManifest, activeModality, activeProgram, activeModuleNumber],
+  );
+
+  const activeTotalSessions = resolvedRoute.totalSessions;
+  const lessonsBySession = resolvedRoute.lessonsBySession;
 
   const unlockedSessions = useMemo(() => {
     if (activeGroup) return activeGroup.unlockedSessions;
-    if (isTeacherPreview) return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-    return [1, 2, 3];
-  }, [activeGroup, isTeacherPreview]);
-
-  const lessonsBySession = useMemo(() => {
-    const map: Record<number, CurriculumLessonRef | undefined> = {};
-    if (!manifest) return map;
-    const mod = manifest.modules.find(
-      (m) =>
-        (m.program || 'honeybees') === activeProgram &&
-        (m.moduleNumber ?? 1) === activeModuleNumber,
-    );
-    if (!mod) return map;
-    for (const ref of mod.lessons) {
-      map[ref.week] = ref;
+    if (isTeacherPreview) {
+      return Array.from({ length: activeTotalSessions }, (_, idx) => idx + 1);
     }
-    return map;
-  }, [manifest, activeProgram, activeModuleNumber]);
+    return [1, 2, 3];
+  }, [activeGroup, isTeacherPreview, activeTotalSessions]);
 
-  const completedSessionsForActiveModule = useMemo(() => {
-    const key = `${activeProgram}-m${activeModuleNumber}`;
-    return completedSessionsMap[key] || [];
-  }, [completedSessionsMap, activeProgram, activeModuleNumber]);
+  const completedSessionsForActiveModule = useMemo(
+    () =>
+      getCompletedSessionsForRoute(
+        completedSessionsMap,
+        activeModality,
+        activeProgram,
+        activeModuleNumber,
+      ),
+    [completedSessionsMap, activeModality, activeProgram, activeModuleNumber],
+  );
 
   const currentMissionStorageKey = lesson
     ? `${activeGroup?.code || 'preview'}:${lesson.id}`
@@ -694,9 +721,11 @@ export default function App() {
     [activeModuleNumber],
   );
 
-  // Keep selectedSessionNumber valid whenever group unlocks or module changes
+  // Keep selectedSessionNumber valid whenever group unlocks or curriculum route changes
   useEffect(() => {
-    const allowed = isTeacherPreview ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : unlockedSessions;
+    const allowed = isTeacherPreview
+      ? Array.from({ length: activeTotalSessions }, (_, idx) => idx + 1)
+      : unlockedSessions;
     if (allowed.length === 0) return;
 
     const currentStillAllowed = allowed.includes(selectedSessionNumber);
@@ -705,7 +734,6 @@ export default function App() {
 
     const unlockedWithContent = allowed.filter((n) => Boolean(lessonsBySession[n]));
     if (unlockedWithContent.length > 0) {
-      // Pick the latest unlocked playable session by default (e.g. Week 3 for HoneyBees M1)
       const latest = unlockedWithContent[unlockedWithContent.length - 1];
       if (latest !== selectedSessionNumber) {
         setSelectedSessionNumber(latest);
@@ -717,8 +745,10 @@ export default function App() {
       setSelectedSessionNumber(allowed[0]);
     }
   }, [
+    activeModality,
     activeProgram,
     activeModuleNumber,
+    activeTotalSessions,
     unlockedSessions,
     isTeacherPreview,
     lessonsBySession,
@@ -758,7 +788,9 @@ export default function App() {
         setLastResult(null);
         setShowExample(false);
         setLoadingLessonFile(false);
-        void refreshLessonVideo(loadedLesson.id);
+        if (!presencialPreview && !loadedLesson.id.startsWith('presencial-')) {
+          void refreshLessonVideo(loadedLesson.id);
+        }
       })
       .catch((err) => {
         if (!active) return;
@@ -771,11 +803,11 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [manifest, lessonsBySession, selectedSessionNumber, lesson, refreshLessonVideo]);
+  }, [manifest, lessonsBySession, selectedSessionNumber, lesson, presencialPreview, refreshLessonVideo]);
 
   // Keep active lesson's videos/songs synced in real time for students and teachers
   useEffect(() => {
-    if (!lesson?.id) {
+    if (!lesson?.id || presencialPreview || lesson.id.startsWith('presencial-')) {
       setLessonVideo(null);
       return;
     }
@@ -783,15 +815,19 @@ export default function App() {
       setLessonVideo(settings);
     });
     return () => unsubscribe();
-  }, [lesson?.id]);
+  }, [lesson?.id, presencialPreview]);
 
   useEffect(() => {
     let active = true;
     (async () => {
       try {
-        const loadedManifest = await loadCurriculumManifest();
+        const [loadedManifest, loadedPresencial] = await Promise.all([
+          loadCurriculumManifest(),
+          loadPresencialCurriculumManifest().catch(() => null),
+        ]);
         if (!active) return;
         setManifest(loadedManifest);
+        setPresencialManifest(loadedPresencial);
       } catch (err) {
         if (!active) return;
         setCurriculumError(
@@ -1608,11 +1644,27 @@ export default function App() {
   const handlePreviewGroupFromDashboard = (group: ClassGroupDoc) => {
     audioPlayer.stop();
     clearStudentProfile();
+    setPresencialPreview(null);
     setStudentProfile(null);
     setActiveGroup(null);
+    setTeacherPreviewModality(group.modality);
     setTeacherPreviewProgram(group.program);
     setTeacherPreviewModule(group.activeModule);
-    setSelectedSessionNumber(group.unlockedSessions[0] ?? 1);
+    const groupRoute = resolveCurriculumRoute(
+      manifest,
+      presencialManifest,
+      group.modality,
+      group.program,
+      group.activeModule,
+    );
+    const unlockedWithContent = group.unlockedSessions.filter((w) =>
+      Boolean(groupRoute.lessonsBySession[w]),
+    );
+    const defaultWeek =
+      unlockedWithContent[unlockedWithContent.length - 1] ??
+      group.unlockedSessions[0] ??
+      1;
+    setSelectedSessionNumber(defaultWeek);
     setJoinModalOpen(false);
     setScreen('welcome');
   };
@@ -1844,6 +1896,7 @@ export default function App() {
       activeProgram,
       activeModuleNumber,
       selectedSessionNumber,
+      activeModality,
     );
     setCompletedSessionsMap(nextCompletedMap);
     syncCloudProgressIfSignedIn(nextCompletedMap, gamesBadges, targetLesson);
@@ -2010,8 +2063,10 @@ export default function App() {
             isPrimaryAdmin={isPrimaryAdmin}
             invitedTeacherProfile={invitedTeacherProfile}
             manifest={manifest}
+            presencialManifest={presencialManifest}
             onBackToApp={() => {
               setTeacherRouteRequested(false);
+              setPresencialPreview(null);
               if (typeof window !== 'undefined') {
                 const url = new URL(window.location.href);
                 if (url.searchParams.has('maestra') || url.searchParams.has('teacher')) {
@@ -2023,7 +2078,24 @@ export default function App() {
               setScreen('welcome');
             }}
             onPreviewGroup={handlePreviewGroupFromDashboard}
-            onPreviewLesson={(prog, modNum, week) => {
+            onPreviewLesson={(prog, modNum, week, modality = 'online') => {
+              audioPlayer.stop();
+              recorderRef.current?.cancel();
+              setIsRecording(false);
+              clearStudentProfile();
+              setPresencialPreview(null);
+              setStudentProfile(null);
+              setActiveGroup(null);
+              setDemoMode(false);
+              setJoinModalOpen(false);
+              setTeacherPreviewModality(modality);
+              setTeacherPreviewProgram(prog);
+              setTeacherPreviewModule(modNum);
+              setSelectedSessionNumber(week);
+              setWelcomeTab('practice');
+              setScreen('welcome');
+            }}
+            onPreviewPresencialLesson={(prog, lessonRef, moduleTitle, moduleNumber = 2) => {
               audioPlayer.stop();
               recorderRef.current?.cancel();
               setIsRecording(false);
@@ -2032,9 +2104,11 @@ export default function App() {
               setActiveGroup(null);
               setDemoMode(false);
               setJoinModalOpen(false);
+              setTeacherPreviewModality('presencial');
               setTeacherPreviewProgram(prog);
-              setTeacherPreviewModule(modNum);
-              setSelectedSessionNumber(week);
+              setTeacherPreviewModule(moduleNumber);
+              setPresencialPreview({ program: prog, moduleTitle });
+              setSelectedSessionNumber(lessonRef.week);
               setWelcomeTab('practice');
               setScreen('welcome');
             }}
@@ -2063,6 +2137,32 @@ export default function App() {
             variant={activeProgram === 'royals' ? 'royal' : 'default'}
             accessory={!isTrialModule(activeModuleNumber) ? activeEquippedAccessory : ''}
           >
+            {presencialPreview && (
+              <div className="max-w-4xl mx-auto mb-4 px-4 py-3 rounded-2xl bg-[#FAF5FF] border-2 border-[#663399]/22 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <MapPin className="w-4 h-4 text-[#663399] shrink-0" aria-hidden="true" />
+                  <p className="text-xs sm:text-sm font-bold text-[#2A1442]">
+                    Vista previa local Presencial · {presencialPreview.moduleTitle} ·{' '}
+                    <span className="text-amber-700">Borrador pendiente de revisión</span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    audioPlayer.stop();
+                    recorderRef.current?.cancel();
+                    setIsRecording(false);
+                    setPresencialPreview(null);
+                    setScreen('teacher');
+                  }}
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#663399] hover:bg-[#552882] text-white font-display text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  Volver al Catálogo Presencial
+                </button>
+              </div>
+            )}
+
             {lesson &&
               (screen === 'media' ||
                 screen === 'listen_match' ||
@@ -2102,7 +2202,10 @@ export default function App() {
                 activeGroup={activeGroup}
                 studentName={studentProfile?.studentName || ''}
                 program={activeProgram}
+                modality={activeModality}
                 moduleNumber={activeModuleNumber}
+                moduleTitle={resolvedRoute.module?.title}
+                totalSessions={activeTotalSessions}
                 unlockedSessions={unlockedSessions}
                 completedSessions={completedSessionsForActiveModule}
                 completedSessionsMap={completedSessionsMap}
@@ -2127,16 +2230,24 @@ export default function App() {
                 onSelectSession={handleSelectSession}
                 onOpenSwitchGroup={() => setJoinModalOpen(true)}
                 onExitGroupToTeacherPreview={handleExitGroupToTeacherPreview}
-                onTeacherPreviewChange={(prog, mod) => {
+                onTeacherPreviewChange={(prog, mod, nextModality) => {
+                  const targetModality = nextModality ?? teacherPreviewModality;
+                  setPresencialPreview(null);
+                  setTeacherPreviewModality(targetModality);
                   setTeacherPreviewProgram(prog);
                   setTeacherPreviewModule(mod);
                   if (prog !== 'honeybees' && welcomeTab === 'songs') {
                     setWelcomeTab('practice');
                   }
-                  const targetMod = manifest.modules.find(
-                    (m) => (m.program || 'honeybees') === prog && (m.moduleNumber ?? 1) === mod,
+                  const targetRoute = resolveCurriculumRoute(
+                    manifest,
+                    presencialManifest,
+                    targetModality,
+                    prog,
+                    mod,
                   );
-                  const defaultWeek = targetMod?.lessons[targetMod.lessons.length - 1]?.week ?? 1;
+                  const loadedLessons = targetRoute.module?.lessons ?? [];
+                  const defaultWeek = loadedLessons[loadedLessons.length - 1]?.week ?? 1;
                   setSelectedSessionNumber(defaultWeek);
                 }}
                 onStartVoicePractice={() => {

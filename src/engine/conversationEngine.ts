@@ -88,11 +88,26 @@ const AUTONOMOUS_FRAME_REGEXES: RegExp[] = [
   /\b(first|then)\s+i\s+\w+/,
   /\bi (wake up|wash my face|brush my teeth|eat breakfast|get dressed|go to school|take a bath|put on my pajamas|go to bed)\b/,
   /\b(yes|no)\s+i\s+(am|can|cannot|do|do not|did|did not)\b/,
-  /\b(what are you wearing|how is the weather|what do you want|what do you want to do|what are you going to do|where is\s+\w+|who is\s+\w+|how are you|what do you do|are you sleepy|do you want to\s+\w+)\b/,
+  /\b(what are you wearing|how is the weather|what do you want|what do you want to do|what do you want to be|what are you going to do|where is\s+\w+|who is\s+\w+|how are you|what do you do|are you sleepy|do you want to\s+\w+)\b/,
+  /\bis it (a|an)\s+\w+/,
+  /\b(yes it is|no it is not)\b/,
+  /\b(in|on|under) the\s+\w+/,
+  /\bi want to be (a|an)\s+\w+/,
+  /\bdo you help at home\b/,
+  /\b(yes i do|no i do not)\b/,
+  /\bi (make my bed|water the plants|put away my toys|feed my pet|clean my room|wash the dishes|take out the trash)\b/,
+  /\blet us\s+\w+/,
+  /\bare you free on\s+\w+/,
+  /\b(yes i am free|sorry i am busy|i am free|i am busy)\b/,
+  /\bhow about\s+\w+/,
+  /\bthat sounds (great|awesome|fun|good)\b/,
+  /\bwould you like to\s+\w+/,
+  /\b(yes i would love to|i would love to|sorry i cannot)\b/,
+  /\bsee you on\s+\w+/,
 ];
 
 const GUIDED_FRAME_REGEXES: RegExp[] = [
-  /\b(wearing|going to|for my|this is|is my|in the|want a|want to|i am|i need|i have|i like|i can|first|then|take a bath|put on|go to bed|brush my|wake up|wash my|eat breakfast|get dressed|go to school|what are|what do|where is|how is|how are|who is|are you|do you)\b/,
+  /\b(wearing|going to|for my|this is|is my|in the|on the|under the|want a|want to|i am|i need|i have|i like|i can|first|then|take a bath|put on|go to bed|brush my|wake up|wash my|eat breakfast|get dressed|go to school|what are|what do|where is|how is|how are|who is|are you|do you|is it|it is|want to be|help at home|make my bed|water the|put away|feed my|clean my|wash the|take out|free on|am free|am busy|how about|sounds great|would you like|would love|let us)\b/,
 ];
 
 const TIER_LABELS_ES: Record<SpeechMatchTier, string> = {
@@ -186,6 +201,39 @@ function buildMatchedResult(
   };
 }
 
+const EXPLICIT_NEGATIVE_RE = /\b(no|not|never|cannot|do not|is not|are not)\b/;
+const EXPLICIT_AFFIRMATIVE_START_RE = /^yes\b/;
+
+function ruleAllowsNegation(rule: AnswerRule): boolean {
+  const negWords = new Set(['no', 'not', 'isnt', 'dont', 'cant', 'cannot', 'never', 'sorry', 'busy']);
+  if (rule.keywords.some((k) => negWords.has(k.toLowerCase()))) return true;
+  const allPatterns = [
+    ...(rule.autonomousChunkPatterns || []),
+    ...(rule.guidedChunkPatterns || []),
+    ...(rule.patterns || []),
+  ].join(' ');
+  return /\b(no|not|isnt|dont|cant|cannot|busy|sorry)\b/i.test(allPatterns);
+}
+
+function ruleTargetsNegationOnly(rule: AnswerRule): boolean {
+  const hasYes = rule.keywords.some((k) => k.toLowerCase() === 'yes');
+  if (hasYes) return false;
+  return rule.keywords.some((k) => ['no', 'isnt', 'dont', 'cant', 'cannot', 'not'].includes(k.toLowerCase()));
+}
+
+function isContradictoryForRule(rule: AnswerRule, normalized: string): boolean {
+  if (matchesAnyPattern(normalized, rule.rejectPatterns)) {
+    return true;
+  }
+  if (!ruleAllowsNegation(rule) && EXPLICIT_NEGATIVE_RE.test(normalized)) {
+    return true;
+  }
+  if (ruleTargetsNegationOnly(rule) && EXPLICIT_AFFIRMATIVE_START_RE.test(normalized)) {
+    return true;
+  }
+  return false;
+}
+
 export function evaluateSpokenRules(
   rules: AnswerRule[],
   rawTranscript: string,
@@ -205,6 +253,11 @@ export function evaluateSpokenRules(
   }
 
   for (const rule of rules) {
+    // 0. Guard: never accept a contradictory utterance just because it includes a keyword
+    if (isContradictoryForRule(rule, normalized)) {
+      continue;
+    }
+
     // 1. Check flexible autonomous/guided/grammatical patterns first
     if (
       matchesAnyPattern(normalized, rule.autonomousChunkPatterns) ||

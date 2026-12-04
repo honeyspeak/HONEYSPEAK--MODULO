@@ -1,0 +1,454 @@
+{
+  "id": "presencial-explorers-m2-w04",
+  "moduleId": "presencial-explorers-m2",
+  "week": 4,
+  "title": "Semana 4: My Christmas Wishes",
+  "subtitle": "Christmas Wishlist · Módulo 2 Presencial (My Environment)",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Diferenciar deseos de objetos (I want a...) y deseos de actividades (I want to...), y formular What do you want? y What do you want to do?",
+  "mainChunks": [
+    "I want a...",
+    "I want to...",
+    "What do you want?",
+    "What do you want to do?"
+  ],
+  "priorKnowledgeRecycled": [
+    "I like...",
+    "I have...",
+    "Please / Thank you"
+  ],
+  "presencialSequenceHintEs": "Refuerzo Semana 4 presencial Explorers: contraste I want a book vs. I want to make cookies. Enfoque navideño escolar y familiar.",
+  "estimatedMinutes": 10,
+  "welcomeAudioId": "pexp_m4_welcome",
+  "welcomeText": "Welcome to My Christmas Wishlist! Let's share things we want and fun activities we want to do!",
+  "completionAudioId": "pexp_m4_complete",
+  "completionText": "What a wonderful Christmas wishlist! Great job!",
+  "retryAudioId": "pexp_m4_retry",
+  "retryText": "Good try! Use I want a for a thing, or I want to for an activity!",
+  "yesNoGame": {
+    "title": "Object or Activity? Listen & Check!",
+    "subtitleEs": "Escucha la frase de Benny y decide si coincide con la imagen.",
+    "promptAudioId": "pexp_m4_yn_prompt",
+    "promptText": "Listen to Benny's Christmas wish! Does it match the picture? Yes or No?",
+    "doneAudioId": "pexp_m4_yn_done",
+    "doneText": "Awesome! You can tell objects and activities apart!",
+    "rounds": [
+      {
+        "id": "pexp_m4_yn_1",
+        "visualType": "gift_book",
+        "visualLabel": "A book",
+        "spokenSentence": "I want a book!",
+        "audioId": "pexp_m4_yn_1",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! I want a book is an object!",
+        "correctFeedbackAudioId": "pexp_m4_yn_1_ok",
+        "wrongFeedbackText": "Look! It's a book: I want a book!",
+        "wrongFeedbackAudioId": "pexp_m4_yn_1_no"
+      },
+      {
+        "id": "pexp_m4_yn_2",
+        "visualType": "xmas_cookies",
+        "visualLabel": "Make cookies",
+        "spokenSentence": "I want to make cookies!",
+        "audioId": "pexp_m4_yn_2",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! I want to make cookies is an activity!",
+        "correctFeedbackAudioId": "pexp_m4_yn_2_ok",
+        "wrongFeedbackText": "Yum! Look at the cookies: I want to make cookies!",
+        "wrongFeedbackAudioId": "pexp_m4_yn_2_no"
+      },
+      {
+        "id": "pexp_m4_yn_3",
+        "visualType": "xmas_tree",
+        "visualLabel": "Decorate the tree",
+        "spokenSentence": "I want a robot!",
+        "audioId": "pexp_m4_yn_3",
+        "isTrue": false,
+        "correctFeedbackText": "No! I want to decorate the tree!",
+        "correctFeedbackAudioId": "pexp_m4_yn_3_ok",
+        "wrongFeedbackText": "Look at the tree! That's not a robot!",
+        "wrongFeedbackAudioId": "pexp_m4_yn_3_no"
+      },
+      {
+        "id": "pexp_m4_yn_4",
+        "visualType": "toy_robot",
+        "visualLabel": "A robot",
+        "spokenSentence": "I want to drink hot chocolate!",
+        "audioId": "pexp_m4_yn_4",
+        "isTrue": false,
+        "correctFeedbackText": "No! That's a robot: I want a robot!",
+        "correctFeedbackAudioId": "pexp_m4_yn_4_ok",
+        "wrongFeedbackText": "Beep boop! That's a robot, not hot chocolate!",
+        "wrongFeedbackAudioId": "pexp_m4_yn_4_no"
+      }
+    ]
+  },
+  "fillBlankGame": {
+    "title": "I want a... vs. I want to...",
+    "subtitleEs": "Elige a (objeto) o to (actividad) para armar cada deseo navideño.",
+    "promptAudioId": "pexp_m4_fb_prompt",
+    "promptText": "Choose the right word: I want a... for things, or I want to... for actions!",
+    "doneAudioId": "pexp_m4_fb_done",
+    "doneText": "Brilliant! You mastered I want a and I want to!",
+    "items": [
+      {
+        "id": "pexp_m4_fb_1",
+        "questionEn": "An object wish:",
+        "questionEs": "Un objeto:",
+        "questionAudioId": "pexp_m4_fb_1_q",
+        "sentenceBefore": "I want",
+        "sentenceAfter": "book.",
+        "acceptedAnswers": [
+          "a"
+        ],
+        "wordBank": [
+          "a",
+          "to"
+        ],
+        "exampleAnswer": "a",
+        "fullSentenceAudioId": "pexp_m4_fb_1_full",
+        "visualType": "gift_book",
+        "visualLabel": "Object: a book"
+      },
+      {
+        "id": "pexp_m4_fb_2",
+        "questionEn": "An activity wish:",
+        "questionEs": "Una actividad:",
+        "questionAudioId": "pexp_m4_fb_2_q",
+        "sentenceBefore": "I want",
+        "sentenceAfter": "make cookies.",
+        "acceptedAnswers": [
+          "to"
+        ],
+        "wordBank": [
+          "to",
+          "a"
+        ],
+        "exampleAnswer": "to",
+        "fullSentenceAudioId": "pexp_m4_fb_2_full",
+        "visualType": "xmas_cookies",
+        "visualLabel": "Action: make cookies"
+      },
+      {
+        "id": "pexp_m4_fb_3",
+        "questionEn": "An object wish:",
+        "questionEs": "Un objeto:",
+        "questionAudioId": "pexp_m4_fb_3_q",
+        "sentenceBefore": "I want",
+        "sentenceAfter": "train.",
+        "acceptedAnswers": [
+          "a"
+        ],
+        "wordBank": [
+          "a",
+          "to"
+        ],
+        "exampleAnswer": "a",
+        "fullSentenceAudioId": "pexp_m4_fb_3_full",
+        "visualType": "toy_train",
+        "visualLabel": "Object: a train"
+      },
+      {
+        "id": "pexp_m4_fb_4",
+        "questionEn": "An activity wish:",
+        "questionEs": "Una actividad:",
+        "questionAudioId": "pexp_m4_fb_4_q",
+        "sentenceBefore": "I want",
+        "sentenceAfter": "watch a Christmas movie.",
+        "acceptedAnswers": [
+          "to"
+        ],
+        "wordBank": [
+          "to",
+          "a"
+        ],
+        "exampleAnswer": "to",
+        "fullSentenceAudioId": "pexp_m4_fb_4_full",
+        "visualType": "xmas_movie",
+        "visualLabel": "Action: watch a movie"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "pexp_m4_q1",
+      "order": 1,
+      "visualType": "gift_book",
+      "promptText": "What do you want for Christmas? Say an object!",
+      "promptAudioId": "pexp_m4_q1_prompt",
+      "exampleText": "I want a book.",
+      "exampleAudioId": "pexp_m4_q1_example",
+      "parentTipEs": "Usa I want a... con cualquier objeto (book, robot, ball, train, teddy bear, bike...).",
+      "quickChoices": [
+        {
+          "label": "I want a book",
+          "spokenValue": "I want a book",
+          "icon": "📖"
+        },
+        {
+          "label": "I want a robot",
+          "spokenValue": "I want a robot",
+          "icon": "🤖"
+        },
+        {
+          "label": "I want a ball",
+          "spokenValue": "I want a ball",
+          "icon": "⚽"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m4_q1_r",
+          "keywords": [
+            "want",
+            "book",
+            "robot",
+            "ball",
+            "train",
+            "doll",
+            "teddy",
+            "car",
+            "game",
+            "bike",
+            "puzzle",
+            "toy"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+want\\s+(a|an)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bi\\s+want\\b"
+          ],
+          "feedbackText": "Great object wish! Added to your list!",
+          "feedbackAudioId": "pexp_m4_q1_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m4_q2",
+      "order": 2,
+      "visualType": "xmas_cookies",
+      "promptText": "What do you want to do for Christmas? Say an activity!",
+      "promptAudioId": "pexp_m4_q2_prompt",
+      "exampleText": "I want to make cookies.",
+      "exampleAudioId": "pexp_m4_q2_example",
+      "parentTipEs": "Usa I want to... + acción (make cookies, decorate the tree, watch a movie, play...).",
+      "quickChoices": [
+        {
+          "label": "I want to make cookies",
+          "spokenValue": "I want to make cookies",
+          "icon": "🍪"
+        },
+        {
+          "label": "I want to decorate the tree",
+          "spokenValue": "I want to decorate the tree",
+          "icon": "🎄"
+        },
+        {
+          "label": "I want to watch a movie",
+          "spokenValue": "I want to watch a movie",
+          "icon": "🎬"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m4_q2_r",
+          "keywords": [
+            "want",
+            "make",
+            "cookies",
+            "decorate",
+            "tree",
+            "watch",
+            "movie",
+            "drink",
+            "chocolate",
+            "play",
+            "sing",
+            "wrap",
+            "presents"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+want\\s+to\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant\\s+to\\b"
+          ],
+          "feedbackText": "That sounds like so much fun!",
+          "feedbackAudioId": "pexp_m4_q2_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m4_q3",
+      "order": 3,
+      "visualType": "xmas_hot_chocolate",
+      "promptText": "Choose another Christmas activity! What do you want to do?",
+      "promptAudioId": "pexp_m4_q3_prompt",
+      "exampleText": "I want to drink hot chocolate.",
+      "exampleAudioId": "pexp_m4_q3_example",
+      "parentTipEs": "Anima a elegir otra actividad diferente con I want to...",
+      "quickChoices": [
+        {
+          "label": "I want to drink hot chocolate",
+          "spokenValue": "I want to drink hot chocolate",
+          "icon": "☕"
+        },
+        {
+          "label": "I want to wrap presents",
+          "spokenValue": "I want to wrap presents",
+          "icon": "🎁"
+        },
+        {
+          "label": "I want to make cookies",
+          "spokenValue": "I want to make cookies",
+          "icon": "🍪"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m4_q3_r",
+          "keywords": [
+            "want",
+            "drink",
+            "chocolate",
+            "wrap",
+            "presents",
+            "exchange",
+            "gifts",
+            "cookies",
+            "tree",
+            "movie",
+            "play"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+want\\s+to\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant\\s+to\\b"
+          ],
+          "feedbackText": "Yum! What a cozy Christmas plan!",
+          "feedbackAudioId": "pexp_m4_q3_fb"
+        }
+      ]
+    },
+    {
+      "id": "pexp_m4_q4",
+      "order": 4,
+      "visualType": "christmas_wishlist",
+      "promptText": "Recycle I like! What do you like about Christmas?",
+      "promptAudioId": "pexp_m4_q4_prompt",
+      "exampleText": "I like cookies and movies.",
+      "exampleAudioId": "pexp_m4_q4_example",
+      "parentTipEs": "Reciclamos I like... libremente con cosas o actividades navideñas.",
+      "quickChoices": [
+        {
+          "label": "I like cookies",
+          "spokenValue": "I like cookies",
+          "icon": "🍪"
+        },
+        {
+          "label": "I like the Christmas tree",
+          "spokenValue": "I like the Christmas tree",
+          "icon": "🎄"
+        },
+        {
+          "label": "I like hot chocolate",
+          "spokenValue": "I like hot chocolate",
+          "icon": "☕"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pexp_m4_q4_r",
+          "keywords": [
+            "like",
+            "cookies",
+            "tree",
+            "chocolate",
+            "movie",
+            "presents",
+            "gifts",
+            "family",
+            "music",
+            "books",
+            "toys"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+like\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\blike\\b"
+          ],
+          "feedbackText": "Me too! Thank you for sharing your wishlist!",
+          "feedbackAudioId": "pexp_m4_q4_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny!",
+    "subtitleEs": "Pregúntale a Benny qué quiere hacer en Navidad.",
+    "promptAudioId": "pexp_m4_ab_prompt",
+    "promptText": "Ask Benny: What do you want to do? Or What do you want?",
+    "targetQuestionText": "What do you want to do?",
+    "targetQuestionAudioId": "pexp_m4_ab_target",
+    "parentTipEs": "Ambas preguntas funcionan: What do you want to do? o What do you want?",
+    "visualType": "christmas_wishlist",
+    "rules": [
+      {
+        "id": "pexp_m4_ab_r1",
+        "keywords": [
+          "what",
+          "want",
+          "do",
+          "you"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhat\\s+do\\s+you\\s+want\\s+to\\s+do\\b",
+          "\\bwhat\\s+do\\s+you\\s+want\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bwhat\\b.*\\bwant\\b"
+        ],
+        "feedbackText": "Awesome question!",
+        "feedbackAudioId": "pexp_m4_ab_ok"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "pexp_m4_ab_rep1",
+        "replyText": "I want to make Christmas cookies and drink hot chocolate!",
+        "replyAudioId": "pexp_m4_ab_rep1",
+        "visualType": "xmas_cookies",
+        "visualLabel": "Make cookies & hot chocolate!"
+      },
+      {
+        "id": "pexp_m4_ab_rep2",
+        "replyText": "And I want a big storybook to read with my friends!",
+        "replyAudioId": "pexp_m4_ab_rep2",
+        "visualType": "gift_book",
+        "visualLabel": "A big storybook!"
+      }
+    ],
+    "doneAudioId": "pexp_m4_ab_done",
+    "doneText": "Wonderful wishlist! Ready for our Christmas Party next!"
+  },
+  "vocabulary": [
+    "book",
+    "robot",
+    "train",
+    "make cookies",
+    "decorate the tree",
+    "watch a movie"
+  ],
+  "pedagogicalFlow": [
+    "RECOVER",
+    "LISTEN",
+    "PLAY",
+    "SPEAK",
+    "USE"
+  ],
+  "validationNoteEs": "Semana 4 pendiente de validación final contra hojas presenciales oficiales.",
+  "cardVisualType": "gift_book"
+}

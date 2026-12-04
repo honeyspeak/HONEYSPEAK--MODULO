@@ -1,0 +1,483 @@
+{
+  "id": "presencial-royals-m2-w04",
+  "moduleId": "presencial-royals-m2",
+  "week": 4,
+  "title": "Semana 4: My Christmas Wishes",
+  "subtitle": "Christmas Wishlist · Módulo 2 Presencial (My Environment)",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Comprender deseos navideños, contrastar I want a... vs. I want to..., reciclar I like, I can y I can't, y formular What do you want? / What do you want to do?",
+  "mainChunks": [
+    "I want a...",
+    "I want to...",
+    "What do you want?",
+    "What do you want to do?"
+  ],
+  "priorKnowledgeRecycled": [
+    "I like...",
+    "I can...",
+    "I can't..."
+  ],
+  "presencialSequenceHintEs": "Refuerzo Semana 4 presencial Royals: intereses preadolescentes, habilidades (I can / I can't) y wishlist navideña. Enfoque navideño escolar y familiar.",
+  "estimatedMinutes": 11,
+  "welcomeAudioId": "proy_m4_welcome",
+  "welcomeText": "Welcome to your Christmas Wishlist! Let's talk about what you want, what you want to do, and what you can do!",
+  "completionAudioId": "proy_m4_complete",
+  "completionText": "Awesome wishlist! You used I want a, I want to, and I can like a pro!",
+  "retryAudioId": "proy_m4_retry",
+  "retryText": "Good try! Use I want a... for things, I want to... for activities, or I can... for skills.",
+  "yesNoGame": {
+    "title": "Wishlist Fact Check",
+    "subtitleEs": "Escucha las preferencias y habilidades de Benny y decide si coinciden con la tarjeta.",
+    "promptAudioId": "proy_m4_yn_prompt",
+    "promptText": "Listen to Benny's Christmas notes! Does the audio match the card? Yes or No?",
+    "doneAudioId": "proy_m4_yn_done",
+    "doneText": "Sharp comprehension! Ready to build sentences!",
+    "rounds": [
+      {
+        "id": "proy_m4_yn_1",
+        "visualType": "xmas_cookies",
+        "visualLabel": "Make cookies",
+        "spokenSentence": "I can make Christmas cookies! I want to bake with my friends.",
+        "audioId": "proy_m4_yn_1",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! Baking Christmas cookies matches!",
+        "correctFeedbackAudioId": "proy_m4_yn_1_ok",
+        "wrongFeedbackText": "Look at the cookies! Yes, that matches!",
+        "wrongFeedbackAudioId": "proy_m4_yn_1_no"
+      },
+      {
+        "id": "proy_m4_yn_2",
+        "visualType": "gift_book",
+        "visualLabel": "A book",
+        "spokenSentence": "I want a new mystery book for the holidays.",
+        "audioId": "proy_m4_yn_2",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! I want a book!",
+        "correctFeedbackAudioId": "proy_m4_yn_2_ok",
+        "wrongFeedbackText": "That's a book right there! Yes!",
+        "wrongFeedbackAudioId": "proy_m4_yn_2_no"
+      },
+      {
+        "id": "proy_m4_yn_3",
+        "visualType": "xmas_movie",
+        "visualLabel": "Watch a movie",
+        "spokenSentence": "I want a skateboard.",
+        "audioId": "proy_m4_yn_3",
+        "isTrue": false,
+        "correctFeedbackText": "No! The card shows watching a movie!",
+        "correctFeedbackAudioId": "proy_m4_yn_3_ok",
+        "wrongFeedbackText": "Look closely — that's a movie night, not a skateboard!",
+        "wrongFeedbackAudioId": "proy_m4_yn_3_no"
+      },
+      {
+        "id": "proy_m4_yn_4",
+        "visualType": "xmas_hot_chocolate",
+        "visualLabel": "Hot chocolate",
+        "spokenSentence": "I want to drink hot chocolate after decorating the tree.",
+        "audioId": "proy_m4_yn_4",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! Hot chocolate time!",
+        "correctFeedbackAudioId": "proy_m4_yn_4_ok",
+        "wrongFeedbackText": "Look at the mug! Yes, it's hot chocolate!",
+        "wrongFeedbackAudioId": "proy_m4_yn_4_no"
+      }
+    ]
+  },
+  "fillBlankGame": {
+    "title": "Build Your Wishlist",
+    "subtitleEs": "Combina I want a..., I want to..., I can y I can't.",
+    "promptAudioId": "proy_m4_fb_prompt",
+    "promptText": "Complete each Christmas wishlist sentence!",
+    "doneAudioId": "proy_m4_fb_done",
+    "doneText": "Nice! Your wishlist sentences are crystal clear!",
+    "items": [
+      {
+        "id": "proy_m4_fb_1",
+        "questionEn": "Wish for an item:",
+        "questionEs": "Deseo de un objeto:",
+        "questionAudioId": "proy_m4_fb_1_q",
+        "sentenceBefore": "I want",
+        "sentenceAfter": "new book.",
+        "acceptedAnswers": [
+          "a"
+        ],
+        "wordBank": [
+          "a",
+          "to",
+          "can"
+        ],
+        "exampleAnswer": "a",
+        "fullSentenceAudioId": "proy_m4_fb_1_full",
+        "visualType": "gift_book",
+        "visualLabel": "I want a..."
+      },
+      {
+        "id": "proy_m4_fb_2",
+        "questionEn": "Wish for an activity:",
+        "questionEs": "Deseo de una actividad:",
+        "questionAudioId": "proy_m4_fb_2_q",
+        "sentenceBefore": "I want",
+        "sentenceAfter": "watch a movie with friends.",
+        "acceptedAnswers": [
+          "to"
+        ],
+        "wordBank": [
+          "to",
+          "a",
+          "like"
+        ],
+        "exampleAnswer": "to",
+        "fullSentenceAudioId": "proy_m4_fb_2_full",
+        "visualType": "xmas_movie",
+        "visualLabel": "I want to..."
+      },
+      {
+        "id": "proy_m4_fb_3",
+        "questionEn": "Share an ability:",
+        "questionEs": "Comparte una habilidad:",
+        "questionAudioId": "proy_m4_fb_3_q",
+        "sentenceBefore": "I",
+        "sentenceAfter": "make Christmas cookies!",
+        "acceptedAnswers": [
+          "can",
+          "can't"
+        ],
+        "wordBank": [
+          "can",
+          "can't",
+          "a"
+        ],
+        "allowAnyWord": true,
+        "exampleAnswer": "can",
+        "fullSentenceAudioId": "proy_m4_fb_3_full",
+        "visualType": "xmas_cookies",
+        "visualLabel": "I can / I can't"
+      },
+      {
+        "id": "proy_m4_fb_4",
+        "questionEn": "Ask a friend:",
+        "questionEs": "Pregunta a un amigo:",
+        "questionAudioId": "proy_m4_fb_4_q",
+        "sentenceBefore": "What do you want to",
+        "sentenceAfter": "?",
+        "acceptedAnswers": [
+          "do"
+        ],
+        "wordBank": [
+          "do",
+          "be",
+          "wearing"
+        ],
+        "exampleAnswer": "do",
+        "fullSentenceAudioId": "proy_m4_fb_4_full",
+        "visualType": "christmas_wishlist",
+        "visualLabel": "What do you want to do?"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "proy_m4_q1",
+      "order": 1,
+      "visualType": "christmas_wishlist",
+      "promptText": "What do you want for Christmas? Say an object using I want a...",
+      "promptAudioId": "proy_m4_q1_prompt",
+      "exampleText": "I want a new book.",
+      "exampleAudioId": "proy_m4_q1_example",
+      "parentTipEs": "Usa I want a... con cualquier objeto que te gustaría recibir.",
+      "quickChoices": [
+        {
+          "label": "I want a book",
+          "spokenValue": "I want a book",
+          "icon": "📖"
+        },
+        {
+          "label": "I want a video game",
+          "spokenValue": "I want a video game",
+          "icon": "🎮"
+        },
+        {
+          "label": "I want a jacket",
+          "spokenValue": "I want a jacket",
+          "icon": "🧥"
+        }
+      ],
+      "rules": [
+        {
+          "id": "proy_m4_q1_r",
+          "keywords": [
+            "want",
+            "book",
+            "game",
+            "headphones",
+            "jacket",
+            "shoes",
+            "bike",
+            "skateboard",
+            "guitar",
+            "ball",
+            "phone",
+            "watch",
+            "gift"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+want\\s+(a|an)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bi\\s+want\\b"
+          ],
+          "feedbackText": "Cool gift idea! Added to your wishlist.",
+          "feedbackAudioId": "proy_m4_q1_fb"
+        }
+      ]
+    },
+    {
+      "id": "proy_m4_q2",
+      "order": 2,
+      "visualType": "xmas_movie",
+      "promptText": "What do you want to do over the Christmas break?",
+      "promptAudioId": "proy_m4_q2_prompt",
+      "exampleText": "I want to watch a movie and eat pizza.",
+      "exampleAudioId": "proy_m4_q2_example",
+      "parentTipEs": "Usa I want to... + la actividad que prefieras.",
+      "quickChoices": [
+        {
+          "label": "I want to watch a movie",
+          "spokenValue": "I want to watch a movie",
+          "icon": "🎬"
+        },
+        {
+          "label": "I want to play video games",
+          "spokenValue": "I want to play video games",
+          "icon": "🎮"
+        },
+        {
+          "label": "I want to make Christmas cookies",
+          "spokenValue": "I want to make Christmas cookies",
+          "icon": "🍪"
+        }
+      ],
+      "rules": [
+        {
+          "id": "proy_m4_q2_r",
+          "keywords": [
+            "want",
+            "watch",
+            "movie",
+            "play",
+            "games",
+            "make",
+            "cookies",
+            "listen",
+            "music",
+            "eat",
+            "pizza",
+            "drink",
+            "chocolate",
+            "decorate",
+            "tree",
+            "sleep",
+            "travel"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+want\\s+to\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant\\s+to\\b"
+          ],
+          "feedbackText": "Sounds like an awesome holiday break!",
+          "feedbackAudioId": "proy_m4_q2_fb"
+        }
+      ]
+    },
+    {
+      "id": "proy_m4_q3",
+      "order": 3,
+      "visualType": "xmas_cookies",
+      "promptText": "Recycle I can and I can't! Can you make Christmas cookies or wrap presents?",
+      "promptAudioId": "proy_m4_q3_prompt",
+      "exampleText": "I can make cookies, or I can't wrap presents!",
+      "exampleAudioId": "proy_m4_q3_example",
+      "parentTipEs": "Ambas respuestas (I can... o I can't...) son válidas para expresar tus habilidades reales.",
+      "quickChoices": [
+        {
+          "label": "I can make Christmas cookies",
+          "spokenValue": "I can make Christmas cookies",
+          "icon": "🍪"
+        },
+        {
+          "label": "I can't make cookies, I can decorate the tree",
+          "spokenValue": "I can't make cookies, I can decorate the tree",
+          "icon": "🎄"
+        },
+        {
+          "label": "I can wrap presents",
+          "spokenValue": "I can wrap presents",
+          "icon": "🎁"
+        }
+      ],
+      "rules": [
+        {
+          "id": "proy_m4_q3_can",
+          "keywords": [
+            "can",
+            "cookies",
+            "bake",
+            "cook",
+            "wrap",
+            "presents",
+            "decorate",
+            "tree",
+            "play",
+            "sing",
+            "draw"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+can\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bcan\\b"
+          ],
+          "feedbackText": "Nice skill! You can totally help at the party!",
+          "feedbackAudioId": "proy_m4_q3_fb_can"
+        },
+        {
+          "id": "proy_m4_q3_cant",
+          "keywords": [
+            "cant",
+            "cannot",
+            "not"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+cannot\\b",
+            "\\bi\\s+cant\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bcannot\\b",
+            "\\bcant\\b"
+          ],
+          "feedbackText": "Totally fair! We can learn together!",
+          "feedbackAudioId": "proy_m4_q3_fb_cant"
+        }
+      ]
+    },
+    {
+      "id": "proy_m4_q4",
+      "order": 4,
+      "visualType": "xmas_hot_chocolate",
+      "promptText": "Recycle I like! What holiday food, music, or activity do you like?",
+      "promptAudioId": "proy_m4_q4_prompt",
+      "exampleText": "I like hot chocolate and music.",
+      "exampleAudioId": "proy_m4_q4_example",
+      "parentTipEs": "Expresa tus gustos reales con I like...",
+      "quickChoices": [
+        {
+          "label": "I like hot chocolate and pizza",
+          "spokenValue": "I like hot chocolate and pizza",
+          "icon": "🍕"
+        },
+        {
+          "label": "I like listening to music",
+          "spokenValue": "I like listening to music",
+          "icon": "🎧"
+        },
+        {
+          "label": "I like Christmas movies",
+          "spokenValue": "I like Christmas movies",
+          "icon": "🎬"
+        }
+      ],
+      "rules": [
+        {
+          "id": "proy_m4_q4_r",
+          "keywords": [
+            "like",
+            "chocolate",
+            "pizza",
+            "cookies",
+            "music",
+            "movies",
+            "movie",
+            "games",
+            "friends",
+            "gifts",
+            "tree"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi\\s+like\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\blike\\b"
+          ],
+          "feedbackText": "Awesome taste! Thanks for sharing!",
+          "feedbackAudioId": "proy_m4_q4_fb"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny About His Wishlist",
+    "subtitleEs": "Pregúntale a Benny qué quiere o qué quiere hacer en Navidad.",
+    "promptAudioId": "proy_m4_ab_prompt",
+    "promptText": "Ask Benny: What do you want? or What do you want to do?",
+    "targetQuestionText": "What do you want to do?",
+    "targetQuestionAudioId": "proy_m4_ab_target",
+    "parentTipEs": "Cualquiera de las dos preguntas cuenta: What do you want? / What do you want to do?",
+    "visualType": "christmas_wishlist",
+    "rules": [
+      {
+        "id": "proy_m4_ab_r1",
+        "keywords": [
+          "what",
+          "want",
+          "do",
+          "you"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhat\\s+do\\s+you\\s+want\\s+to\\s+do\\b",
+          "\\bwhat\\s+do\\s+you\\s+want\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bwhat\\b.*\\bwant\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "proy_m4_ab_ok"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "proy_m4_ab_rep1",
+        "replyText": "I want to hang out with friends, eat pizza, and watch a movie!",
+        "replyAudioId": "proy_m4_ab_rep1",
+        "visualType": "xmas_movie",
+        "visualLabel": "Movie & Pizza with Friends!"
+      },
+      {
+        "id": "proy_m4_ab_rep2",
+        "replyText": "I want a cool board game we can play together!",
+        "replyAudioId": "proy_m4_ab_rep2",
+        "visualType": "christmas_wishlist",
+        "visualLabel": "A New Board Game!"
+      }
+    ],
+    "doneAudioId": "proy_m4_ab_done",
+    "doneText": "Wishlist complete! Next up: Christmas with Friends!"
+  },
+  "vocabulary": [
+    "book",
+    "movie",
+    "cookies",
+    "hot chocolate",
+    "video games",
+    "music"
+  ],
+  "pedagogicalFlow": [
+    "RECOVER",
+    "LISTEN",
+    "PLAY",
+    "SPEAK",
+    "USE"
+  ],
+  "validationNoteEs": "Semana 4 sin comparativos ni Would you rather hasta validación curricular oficial.",
+  "cardVisualType": "christmas_wishlist"
+}

@@ -66,9 +66,18 @@ export interface StudentProgressDoc {
 
 export const TRIAL_MODULE_NUMBER = 0;
 export const SESSION_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+export const EXTENDED_SESSION_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const;
 export const TRIAL_SESSION_NUMBERS = [1, 2, 3, 4] as const;
 export const MODULE_NUMBERS = [1, 2, 3] as const;
 export const ALL_MODULE_OPTIONS = [0, 1, 2, 3] as const;
+
+/** Firestore classGroups rule currently validates unlockedSessions in [1..12]. */
+export const MAX_FIRESTORE_UNLOCKED_SESSION = 12;
+
+export function getSessionNumbersForTotal(totalSessions?: number): readonly number[] {
+  if (totalSessions === 13) return EXTENDED_SESSION_NUMBERS;
+  return SESSION_NUMBERS;
+}
 
 export function isTrialModule(moduleNumber: number): boolean {
   return moduleNumber === TRIAL_MODULE_NUMBER;
@@ -103,7 +112,7 @@ export const PROGRAM_META: Record<
   },
   explorers: {
     label: 'Explorers',
-    ageRange: '7–10 años',
+    ageRange: '7–9 años',
     levelLabel: 'A1',
     badgeBg: 'bg-[#EDE4F7]',
     badgeText: 'text-[#663399]',

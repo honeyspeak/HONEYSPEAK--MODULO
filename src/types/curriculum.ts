@@ -74,6 +74,34 @@ export type QuestionVisualType =
   | 'royals_pizza'
   | 'royals_dog'
   | 'royals_cat'
+  | 'toy_train'
+  | 'toy_in_box'
+  | 'toy_on_box'
+  | 'toy_under_box'
+  | 'christmas_wishlist'
+  | 'gift_book'
+  | 'job_doctor'
+  | 'job_teacher'
+  | 'job_chef'
+  | 'job_firefighter'
+  | 'job_pilot'
+  | 'chore_make_bed'
+  | 'chore_water_plants'
+  | 'chore_put_away_toys'
+  | 'chore_feed_pet'
+  | 'chore_clean_room'
+  | 'chore_wash_dishes'
+  | 'chore_take_out_trash'
+  | 'xmas_cookies'
+  | 'xmas_tree'
+  | 'xmas_wrap_presents'
+  | 'xmas_exchange_gifts'
+  | 'xmas_hot_chocolate'
+  | 'xmas_movie'
+  | 'calendar_sat_free'
+  | 'calendar_sat_busy_sun_free'
+  | 'chat_friends_plans'
+  | 'outfit_detective'
   | 'generic';
 
 export type SpeechMatchTier = 'vocabulary' | 'guided_chunk' | 'autonomous_chunk';
@@ -135,6 +163,7 @@ export interface AnswerRule {
   patterns?: string[];
   autonomousChunkPatterns?: string[];
   guidedChunkPatterns?: string[];
+  rejectPatterns?: string[];
   feedbackText: string;
   feedbackAudioId: string;
 }
@@ -310,6 +339,12 @@ export interface HelpBennyGameConfig {
   rounds: HelpBennyRound[];
 }
 
+export interface MagicBoxWrongGuessRule {
+  keywords: string[];
+  replyText: string;
+  replyAudioId: string;
+}
+
 export interface MagicBoxItem {
   id: string;
   boxLabelEs: string;
@@ -321,6 +356,8 @@ export interface MagicBoxItem {
   revealTitle: string;
   revealFeedbackText: string;
   revealFeedbackAudioId: string;
+  isMysteryGuess?: boolean;
+  wrongGuessRules?: MagicBoxWrongGuessRule[];
   rules: AnswerRule[];
 }
 
@@ -337,10 +374,13 @@ export interface MagicBoxGameConfig {
 
 export interface AskBennyReply {
   id: string;
-  replyText: string;
-  replyAudioId: string;
+  replyText?: string;
+  replyAudioId?: string;
   visualType: QuestionVisualType;
-  visualLabel: string;
+  visualLabel?: string;
+  text?: string;
+  audioId?: string;
+  badgeEs?: string;
 }
 
 export interface AskBennyConfig {
@@ -368,6 +408,10 @@ export interface Lesson {
   communicativeObjectiveEs?: string;
   mainChunks?: string[];
   priorKnowledgeRecycled?: string[];
+  vocabulary?: string[];
+  pedagogicalFlow?: string[];
+  validationNoteEs?: string;
+  cardVisualType?: QuestionVisualType;
   presencialSequenceHintEs?: string;
   onlineSequenceHintEs?: string;
   estimatedMinutes?: number;
@@ -421,6 +465,10 @@ export interface CurriculumLessonRef {
   file: string;
   reviewStatus?: LessonReviewStatus;
   targetStructure?: string;
+  mainChunks?: string[];
+  communicativeObjectiveEs?: string;
+  validationNoteEs?: string;
+  cardVisualType?: QuestionVisualType;
   vocabulary?: string[];
   canDoEs?: string;
   presencialSequenceHintEs?: string;
@@ -430,9 +478,12 @@ export interface CurriculumLessonRef {
 export interface CurriculumModule {
   id: string;
   program?: 'honeybees' | 'explorers' | 'royals';
+  modality?: 'online' | 'presencial';
   moduleNumber?: number;
   totalSessions?: number;
+  periodLabel?: string;
   title: string;
+  subtitleEs?: string;
   ageRange: string;
   lessons: CurriculumLessonRef[];
 }

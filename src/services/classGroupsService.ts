@@ -506,8 +506,12 @@ export function markSessionCompletedLocally(
   program: AcademyProgram,
   moduleNumber: number,
   sessionNumber: number,
+  modality?: ClassModality,
 ): Record<string, number[]> {
-  const key = `${program}-m${moduleNumber}`;
+  const key =
+    modality === 'presencial' && moduleNumber !== 0
+      ? `presencial-${program}-m${moduleNumber}`
+      : `${program}-m${moduleNumber}`;
   const current = loadCompletedSessionsMap();
   const prevList = Array.isArray(current[key]) ? current[key] : [];
   if (!prevList.includes(sessionNumber)) {

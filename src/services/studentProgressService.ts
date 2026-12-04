@@ -47,7 +47,7 @@ export function completedMapToKeys(map: Record<string, number[]>): string[] {
   for (const [moduleKey, sessions] of Object.entries(map)) {
     if (!Array.isArray(sessions)) continue;
     for (const num of sessions) {
-      if (Number.isInteger(num) && num >= 1 && num <= 12) {
+      if (Number.isInteger(num) && num >= 1 && num <= 13) {
         keys.add(`${moduleKey}-s${num}`);
       }
     }
@@ -56,17 +56,18 @@ export function completedMapToKeys(map: Record<string, number[]>): string[] {
 }
 
 /**
- * Converts flat session keys (e.g. ["honeybees-m0-s1", "honeybees-m1-s3"])
+ * Converts flat session keys (e.g. ["honeybees-m0-s1", "honeybees-m1-s3", "presencial-honeybees-m2-s1"])
  * back into the Record<string, number[]> map used by SessionMap.
+ * Preserves 100% compatibility with historical keys while isolating Presencial vs Online progress.
  */
 export function keysToCompletedMap(keys: string[]): Record<string, number[]> {
   const map: Record<string, number[]> = {};
   for (const key of keys) {
-    const match = /^([a-z]+-m\d+)-s(\d+)$/.exec(key);
+    const match = /^((?:(?:presencial|online)-)?[a-z]+-m\d+)-s(\d+)$/.exec(key);
     if (!match) continue;
     const moduleKey = match[1];
     const sessionNum = Number(match[2]);
-    if (!Number.isInteger(sessionNum) || sessionNum < 1 || sessionNum > 12) continue;
+    if (!Number.isInteger(sessionNum) || sessionNum < 1 || sessionNum > 13) continue;
     const existing = map[moduleKey] || [];
     if (!existing.includes(sessionNum)) {
       map[moduleKey] = [...existing, sessionNum].sort((a, b) => a - b);

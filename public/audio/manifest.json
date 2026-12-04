@@ -3646,6 +3646,4506 @@
       "fallbackText": "I have a pencil!",
       "lang": "en-US",
       "pendingMp3": true
+    },
+    "pexp_m1_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to Outfit Detective! Listen to the descriptions, build sentences, and talk about clothes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_complete": {
+      "src": "",
+      "fallbackText": "I have finished! Awesome job in Outfit Detective!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_retry": {
+      "src": "",
+      "fallbackText": "Good try! Say the full sentence: I'm wearing a blue t-shirt!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_prompt": {
+      "src": "",
+      "fallbackText": "Listen to the outfit description and tap the matching item!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_retry": {
+      "src": "",
+      "fallbackText": "Listen again to the color and clothes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_done": {
+      "src": "",
+      "fallbackText": "Awesome! You identified every outfit!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_1": {
+      "src": "",
+      "fallbackText": "I'm wearing a blue t-shirt today.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_1_ok": {
+      "src": "",
+      "fallbackText": "Correct! A blue t-shirt!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_2": {
+      "src": "",
+      "fallbackText": "I'm wearing a green jacket because it's cool.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_2_ok": {
+      "src": "",
+      "fallbackText": "Nice! A green jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_3": {
+      "src": "",
+      "fallbackText": "I'm wearing my favorite red shoes.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_3_ok": {
+      "src": "",
+      "fallbackText": "Great! Red shoes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_4": {
+      "src": "",
+      "fallbackText": "I'm wearing a yellow hat in the sun.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_4_ok": {
+      "src": "",
+      "fallbackText": "Spot on! A yellow hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_5": {
+      "src": "",
+      "fallbackText": "I'm wearing a pink dress for the party.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_lm_5_ok": {
+      "src": "",
+      "fallbackText": "Awesome! A pink dress!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_prompt": {
+      "src": "",
+      "fallbackText": "Tap the right word to complete each outfit sentence!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_done": {
+      "src": "",
+      "fallbackText": "Great sentence building!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_1_q": {
+      "src": "",
+      "fallbackText": "Complete Benny's sentence:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_1_full": {
+      "src": "",
+      "fallbackText": "I'm wearing a blue t-shirt.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_2_q": {
+      "src": "",
+      "fallbackText": "Complete the outfit:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_2_full": {
+      "src": "",
+      "fallbackText": "I'm wearing blue pants and red shoes.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_3_q": {
+      "src": "",
+      "fallbackText": "Complete the question:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_3_full": {
+      "src": "",
+      "fallbackText": "What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_4_q": {
+      "src": "",
+      "fallbackText": "Add your favorite item:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_fb_4_full": {
+      "src": "",
+      "fallbackText": "I like this jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q1_prompt": {
+      "src": "",
+      "fallbackText": "Hi! What are you wearing today? Include a color!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q1_example": {
+      "src": "",
+      "fallbackText": "I'm wearing a blue t-shirt.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q1_fb": {
+      "src": "",
+      "fallbackText": "Awesome outfit! Thanks for sharing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q2_prompt": {
+      "src": "",
+      "fallbackText": "Describe two things you are wearing right now!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q2_example": {
+      "src": "",
+      "fallbackText": "I'm wearing pants and shoes.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q2_fb": {
+      "src": "",
+      "fallbackText": "Super clear description!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q3_prompt": {
+      "src": "",
+      "fallbackText": "Look at the green jacket! Imagine you are wearing it. What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q3_example": {
+      "src": "",
+      "fallbackText": "I'm wearing a green jacket.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q3_fb": {
+      "src": "",
+      "fallbackText": "Cool green jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q4_prompt": {
+      "src": "",
+      "fallbackText": "What clothes do you like to wear on weekends?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q4_example": {
+      "src": "",
+      "fallbackText": "I like wearing shorts and a hat.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_q4_fb": {
+      "src": "",
+      "fallbackText": "Great weekend style!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_ab_target": {
+      "src": "",
+      "fallbackText": "What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_ab_done": {
+      "src": "",
+      "fallbackText": "Awesome Outfit Challenge! See you in Mission 2!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_ab_ok": {
+      "src": "",
+      "fallbackText": "Great question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_ab_rep1": {
+      "src": "",
+      "fallbackText": "I'm wearing a blue t-shirt, shorts, and red shoes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m1_ab_rep2": {
+      "src": "",
+      "fallbackText": "I'm wearing a yellow hat and a green jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to the Dream Job Challenge! What do you want to be when you grow up?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_complete": {
+      "src": "",
+      "fallbackText": "Amazing dream! You finished the Dream Job Challenge!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_retry": {
+      "src": "",
+      "fallbackText": "Good try! Say: I want to be a doctor, or choose your favorite job!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_prompt": {
+      "src": "",
+      "fallbackText": "Listen to each dream job and tap the matching picture!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_retry": {
+      "src": "",
+      "fallbackText": "Listen closely to the job and try again!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_done": {
+      "src": "",
+      "fallbackText": "Awesome! You know all five dream jobs!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_doc": {
+      "src": "",
+      "fallbackText": "I want to be a doctor and help people!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_doc_ok": {
+      "src": "",
+      "fallbackText": "Yes! I want to be a doctor!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_teach": {
+      "src": "",
+      "fallbackText": "I want to be a teacher at a fun school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_teach_ok": {
+      "src": "",
+      "fallbackText": "Great! I want to be a teacher!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_chef": {
+      "src": "",
+      "fallbackText": "I want to be a chef and cook yummy food!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_chef_ok": {
+      "src": "",
+      "fallbackText": "Delicious! I want to be a chef!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_fire": {
+      "src": "",
+      "fallbackText": "I want to be a firefighter and be super brave!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_fire_ok": {
+      "src": "",
+      "fallbackText": "Heroic! I want to be a firefighter!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_pilot": {
+      "src": "",
+      "fallbackText": "I want to be a pilot and fly in the sky!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_lm_pilot_ok": {
+      "src": "",
+      "fallbackText": "Up in the sky! I want to be a pilot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_prompt": {
+      "src": "",
+      "fallbackText": "Complete each dream job sentence!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_done": {
+      "src": "",
+      "fallbackText": "Super sentence builder!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_1_q": {
+      "src": "",
+      "fallbackText": "Complete the dream job:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_1_full": {
+      "src": "",
+      "fallbackText": "I want to be a doctor.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_2_q": {
+      "src": "",
+      "fallbackText": "Complete the chunk:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_2_full": {
+      "src": "",
+      "fallbackText": "I want to be a chef.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_3_q": {
+      "src": "",
+      "fallbackText": "Complete the question:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_3_full": {
+      "src": "",
+      "fallbackText": "What do you want to be?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_4_q": {
+      "src": "",
+      "fallbackText": "Choose YOUR dream job:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_fb_4_full": {
+      "src": "",
+      "fallbackText": "I want to be a pilot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q1_prompt": {
+      "src": "",
+      "fallbackText": "Look at the picture! Imagine this is your dream job. What do you want to be?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q1_example": {
+      "src": "",
+      "fallbackText": "I want to be a doctor.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q1_fb": {
+      "src": "",
+      "fallbackText": "Awesome! That's a wonderful job!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q2_prompt": {
+      "src": "",
+      "fallbackText": "Look at the chef hat! What do you want to be?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q2_example": {
+      "src": "",
+      "fallbackText": "I want to be a chef.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q2_fb": {
+      "src": "",
+      "fallbackText": "Yummy! A great choice!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q3_prompt": {
+      "src": "",
+      "fallbackText": "Now tell Benny YOUR real dream! What do you want to be?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q3_example": {
+      "src": "",
+      "fallbackText": "I want to be a pilot.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q3_fb": {
+      "src": "",
+      "fallbackText": "Wow! You can do it! Great dream!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q4_prompt": {
+      "src": "",
+      "fallbackText": "Recycle I like! Which job do you like?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q4_example": {
+      "src": "",
+      "fallbackText": "I like firefighters!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_q4_fb": {
+      "src": "",
+      "fallbackText": "Cool! Thank you for telling me!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: What do you want to be?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_ab_target": {
+      "src": "",
+      "fallbackText": "What do you want to be?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_ab_done": {
+      "src": "",
+      "fallbackText": "Dream big! You completed the Dream Job Challenge!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_ab_ok": {
+      "src": "",
+      "fallbackText": "Awesome question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_ab_rep1": {
+      "src": "",
+      "fallbackText": "I want to be a pilot and fly to visit all my friends!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m2_ab_rep2": {
+      "src": "",
+      "fallbackText": "And sometimes I want to be a chef and make honey pancakes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to the Home Helper Challenge! Do you help at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_complete": {
+      "src": "",
+      "fallbackText": "I have finished! You are a superstar Home Helper!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_retry": {
+      "src": "",
+      "fallbackText": "Good try! Say: Yes, I do! I make my bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_prompt": {
+      "src": "",
+      "fallbackText": "Can you help me at home? Listen and pick the right chore!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_done": {
+      "src": "",
+      "fallbackText": "Thank you! The whole house looks awesome!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r1_p": {
+      "src": "",
+      "fallbackText": "It's morning! My bed is messy. What do I do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Yes! I make my bed every morning!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r1_no": {
+      "src": "",
+      "fallbackText": "Look at the messy bed! Try: I make my bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r1_c1": {
+      "src": "",
+      "fallbackText": "I make my bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r2_p": {
+      "src": "",
+      "fallbackText": "The flowers are thirsty! How do I help?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Awesome! I water the plants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r2_no": {
+      "src": "",
+      "fallbackText": "The plants need water! Try: I water the plants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r2_c2": {
+      "src": "",
+      "fallbackText": "I water the plants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r3_p": {
+      "src": "",
+      "fallbackText": "Toys are on the floor! How do I help?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "Neat and tidy! I put away my toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r3_no": {
+      "src": "",
+      "fallbackText": "Look at the toys! Try: I put away my toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r3_c3": {
+      "src": "",
+      "fallbackText": "I put away my toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r4_p": {
+      "src": "",
+      "fallbackText": "My puppy is hungry! How do I help?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r4_ok": {
+      "src": "",
+      "fallbackText": "Woof woof! Thank you! I feed my pet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r4_no": {
+      "src": "",
+      "fallbackText": "The puppy is hungry! Try: I feed my pet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_hb_r4_c1": {
+      "src": "",
+      "fallbackText": "I feed my pet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_prompt": {
+      "src": "",
+      "fallbackText": "Tap the missing word to complete each home chore!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_done": {
+      "src": "",
+      "fallbackText": "Super! You built every home helper sentence!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_1_q": {
+      "src": "",
+      "fallbackText": "Complete the chore:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_1_full": {
+      "src": "",
+      "fallbackText": "I make my bed.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_2_q": {
+      "src": "",
+      "fallbackText": "Complete the chore:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_2_full": {
+      "src": "",
+      "fallbackText": "I water the plants.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_3_q": {
+      "src": "",
+      "fallbackText": "Complete the chore:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_3_full": {
+      "src": "",
+      "fallbackText": "I put away my toys.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_4_q": {
+      "src": "",
+      "fallbackText": "Answer the question:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_fb_4_full": {
+      "src": "",
+      "fallbackText": "Yes, I do!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q1_prompt": {
+      "src": "",
+      "fallbackText": "Do you help at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q1_example": {
+      "src": "",
+      "fallbackText": "Yes, I do!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q1_fb": {
+      "src": "",
+      "fallbackText": "Yes, I do! That's awesome!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q2_prompt": {
+      "src": "",
+      "fallbackText": "Look at the bedroom! How do you help?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q2_example": {
+      "src": "",
+      "fallbackText": "I make my bed.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q2_fb": {
+      "src": "",
+      "fallbackText": "Great job! Your room looks super neat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q3_prompt": {
+      "src": "",
+      "fallbackText": "Look at the plants! How do you help at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q3_example": {
+      "src": "",
+      "fallbackText": "I water the plants.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q3_fb": {
+      "src": "",
+      "fallbackText": "Happy green plants! Awesome!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q4_prompt": {
+      "src": "",
+      "fallbackText": "Now tell Benny: How do YOU help at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q4_example": {
+      "src": "",
+      "fallbackText": "I feed my pet.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_q4_fb": {
+      "src": "",
+      "fallbackText": "You are an amazing helper at home! Thank you!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: Do you help at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_ab_target": {
+      "src": "",
+      "fallbackText": "Do you help at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_ab_done": {
+      "src": "",
+      "fallbackText": "High five, Home Helper! See you next mission!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_ab_ok": {
+      "src": "",
+      "fallbackText": "Great question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_ab_rep1": {
+      "src": "",
+      "fallbackText": "Yes, I do! I make my bed and I put away my toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m3_ab_rep2": {
+      "src": "",
+      "fallbackText": "Yes, I do! I water the plants and I feed my pet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to My Christmas Wishlist! Let's share things we want and fun activities we want to do!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_complete": {
+      "src": "",
+      "fallbackText": "What a wonderful Christmas wishlist! Great job!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_retry": {
+      "src": "",
+      "fallbackText": "Good try! Use I want a for a thing, or I want to for an activity!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny's Christmas wish! Does it match the picture? Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_done": {
+      "src": "",
+      "fallbackText": "Awesome! You can tell objects and activities apart!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_1": {
+      "src": "",
+      "fallbackText": "I want a book!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_1_ok": {
+      "src": "",
+      "fallbackText": "Yes! I want a book is an object!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_1_no": {
+      "src": "",
+      "fallbackText": "Look! It's a book: I want a book!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_2": {
+      "src": "",
+      "fallbackText": "I want to make cookies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_2_ok": {
+      "src": "",
+      "fallbackText": "Yes! I want to make cookies is an activity!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_2_no": {
+      "src": "",
+      "fallbackText": "Yum! Look at the cookies: I want to make cookies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_3": {
+      "src": "",
+      "fallbackText": "I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_3_ok": {
+      "src": "",
+      "fallbackText": "No! I want to decorate the tree!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_3_no": {
+      "src": "",
+      "fallbackText": "Look at the tree! That's not a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_4": {
+      "src": "",
+      "fallbackText": "I want to drink hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_4_ok": {
+      "src": "",
+      "fallbackText": "No! That's a robot: I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_yn_4_no": {
+      "src": "",
+      "fallbackText": "Beep boop! That's a robot, not hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_prompt": {
+      "src": "",
+      "fallbackText": "Choose the right word: I want a... for things, or I want to... for actions!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_done": {
+      "src": "",
+      "fallbackText": "Brilliant! You mastered I want a and I want to!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_1_q": {
+      "src": "",
+      "fallbackText": "An object wish:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_1_full": {
+      "src": "",
+      "fallbackText": "I want a book.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_2_q": {
+      "src": "",
+      "fallbackText": "An activity wish:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_2_full": {
+      "src": "",
+      "fallbackText": "I want to make cookies.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_3_q": {
+      "src": "",
+      "fallbackText": "An object wish:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_3_full": {
+      "src": "",
+      "fallbackText": "I want a train.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_4_q": {
+      "src": "",
+      "fallbackText": "An activity wish:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_fb_4_full": {
+      "src": "",
+      "fallbackText": "I want to watch a Christmas movie.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q1_prompt": {
+      "src": "",
+      "fallbackText": "What do you want for Christmas? Say an object!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q1_example": {
+      "src": "",
+      "fallbackText": "I want a book.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q1_fb": {
+      "src": "",
+      "fallbackText": "Great object wish! Added to your list!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q2_prompt": {
+      "src": "",
+      "fallbackText": "What do you want to do for Christmas? Say an activity!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q2_example": {
+      "src": "",
+      "fallbackText": "I want to make cookies.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q2_fb": {
+      "src": "",
+      "fallbackText": "That sounds like so much fun!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q3_prompt": {
+      "src": "",
+      "fallbackText": "Choose another Christmas activity! What do you want to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q3_example": {
+      "src": "",
+      "fallbackText": "I want to drink hot chocolate.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q3_fb": {
+      "src": "",
+      "fallbackText": "Yum! What a cozy Christmas plan!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q4_prompt": {
+      "src": "",
+      "fallbackText": "Recycle I like! What do you like about Christmas?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q4_example": {
+      "src": "",
+      "fallbackText": "I like cookies and movies.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_q4_fb": {
+      "src": "",
+      "fallbackText": "Me too! Thank you for sharing your wishlist!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: What do you want to do? Or What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_ab_target": {
+      "src": "",
+      "fallbackText": "What do you want to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_ab_done": {
+      "src": "",
+      "fallbackText": "Wonderful wishlist! Ready for our Christmas Party next!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_ab_ok": {
+      "src": "",
+      "fallbackText": "Awesome question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_ab_rep1": {
+      "src": "",
+      "fallbackText": "I want to make Christmas cookies and drink hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m4_ab_rep2": {
+      "src": "",
+      "fallbackText": "And I want a big storybook to read with my friends!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_welcome": {
+      "src": "",
+      "fallbackText": "Let's plan Our Christmas Party together! You can say Yes, I do! or No, I don't!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_complete": {
+      "src": "",
+      "fallbackText": "Woohoo! Our Christmas Party is going to be amazing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_retry": {
+      "src": "",
+      "fallbackText": "Good try! You can answer Yes, I do! or No, I don't!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_prompt": {
+      "src": "",
+      "fallbackText": "Listen to each Christmas party activity and tap the picture!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_retry": {
+      "src": "",
+      "fallbackText": "Listen carefully to the activity and tap again!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_done": {
+      "src": "",
+      "fallbackText": "Awesome! You know all six Christmas party activities!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_1": {
+      "src": "",
+      "fallbackText": "Let's make Christmas cookies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_1_ok": {
+      "src": "",
+      "fallbackText": "Yum! Make Christmas cookies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_2": {
+      "src": "",
+      "fallbackText": "Let's decorate the tree!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_2_ok": {
+      "src": "",
+      "fallbackText": "Sparkly! Decorate the tree!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_3": {
+      "src": "",
+      "fallbackText": "Let's wrap presents!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_3_ok": {
+      "src": "",
+      "fallbackText": "Colorful! Wrap presents!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_4": {
+      "src": "",
+      "fallbackText": "Let's exchange gifts!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_4_ok": {
+      "src": "",
+      "fallbackText": "How kind! Exchange gifts!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_5": {
+      "src": "",
+      "fallbackText": "Let's drink hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_5_ok": {
+      "src": "",
+      "fallbackText": "Cozy! Drink hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_6": {
+      "src": "",
+      "fallbackText": "Let's watch a Christmas movie!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_lm_6_ok": {
+      "src": "",
+      "fallbackText": "Popcorn time! Watch a Christmas movie!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_rb_prompt": {
+      "src": "",
+      "fallbackText": "Choose three or four activities for Our Christmas Party!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_rb_1": {
+      "src": "",
+      "fallbackText": "Let's make Christmas cookies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_rb_2": {
+      "src": "",
+      "fallbackText": "Let's decorate the tree!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_rb_3": {
+      "src": "",
+      "fallbackText": "Let's wrap presents!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_rb_4": {
+      "src": "",
+      "fallbackText": "Let's exchange gifts!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_rb_5": {
+      "src": "",
+      "fallbackText": "Let's drink hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_rb_6": {
+      "src": "",
+      "fallbackText": "Let's watch a Christmas movie!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_prompt": {
+      "src": "",
+      "fallbackText": "Complete each question to invite your friends!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_done": {
+      "src": "",
+      "fallbackText": "Great! Now you can build party invitations!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_1_q": {
+      "src": "",
+      "fallbackText": "Build the invitation:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_1_full": {
+      "src": "",
+      "fallbackText": "Do you want to make Christmas cookies?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_2_q": {
+      "src": "",
+      "fallbackText": "Build the invitation:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_2_full": {
+      "src": "",
+      "fallbackText": "Do you want to decorate the tree?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_3_q": {
+      "src": "",
+      "fallbackText": "Build the invitation:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_3_full": {
+      "src": "",
+      "fallbackText": "Do you want to watch a Christmas movie?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_4_q": {
+      "src": "",
+      "fallbackText": "Pick a party plan:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_fb_4_full": {
+      "src": "",
+      "fallbackText": "Let's drink hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q1_prompt": {
+      "src": "",
+      "fallbackText": "Do you want to make Christmas cookies? Answer honestly!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q1_example": {
+      "src": "",
+      "fallbackText": "Yes, I do! (or No, I don't.)",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q1_fb_yes": {
+      "src": "",
+      "fallbackText": "Yes, I do! Awesome, let's bake cookies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q1_fb_no": {
+      "src": "",
+      "fallbackText": "No problem! Thanks for telling me honestly!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q2_prompt": {
+      "src": "",
+      "fallbackText": "Do you want to decorate the tree?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q2_example": {
+      "src": "",
+      "fallbackText": "Yes, I do! (or No, I don't.)",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q2_fb_yes": {
+      "src": "",
+      "fallbackText": "Yay! Let's put lights on the tree!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q2_fb_no": {
+      "src": "",
+      "fallbackText": "That's totally okay! We have more party ideas!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q3_prompt": {
+      "src": "",
+      "fallbackText": "Do you want to wrap presents?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q3_example": {
+      "src": "",
+      "fallbackText": "No, I don't. (or Yes, I do!)",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q3_fb_yes": {
+      "src": "",
+      "fallbackText": "Awesome! Let's use colorful paper!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q3_fb_no": {
+      "src": "",
+      "fallbackText": "Great answer! You said No, I don't clearly!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q4_prompt": {
+      "src": "",
+      "fallbackText": "Do you want to watch a Christmas movie?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q4_example": {
+      "src": "",
+      "fallbackText": "Yes, I do!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q4_fb_yes": {
+      "src": "",
+      "fallbackText": "Movie night! Let's drink hot chocolate too!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q4_fb_no": {
+      "src": "",
+      "fallbackText": "Got it! Let's pick another fun game instead!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q5_prompt": {
+      "src": "",
+      "fallbackText": "Propose a party activity using Let's... or I want to...!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q5_example": {
+      "src": "",
+      "fallbackText": "Let's exchange gifts!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_q5_fb": {
+      "src": "",
+      "fallbackText": "Best party plan ever! Let's do it!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_ab_prompt": {
+      "src": "",
+      "fallbackText": "Invite Benny! Ask: Do you want to make cookies? Or choose any party activity!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_ab_target": {
+      "src": "",
+      "fallbackText": "Do you want to make Christmas cookies?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_ab_done": {
+      "src": "",
+      "fallbackText": "Our Christmas Party is ready! Awesome speaking!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_ab_ok": {
+      "src": "",
+      "fallbackText": "Awesome invitation!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_ab_rep1": {
+      "src": "",
+      "fallbackText": "Yes, I do! Let's make Christmas cookies and drink hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "pexp_m5_ab_rep2": {
+      "src": "",
+      "fallbackText": "No, I don't want to wrap presents yet, let's watch a Christmas movie first!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_welcome": {
+      "src": "",
+      "fallbackText": "Hi! Welcome to Benny's Closet! Let's talk about clothes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_complete": {
+      "src": "",
+      "fallbackText": "I have finished! Awesome job at Benny's Closet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_retry": {
+      "src": "",
+      "fallbackText": "Good try! Listen and say: I'm wearing a t-shirt!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny and tap the clothes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_retry": {
+      "src": "",
+      "fallbackText": "Oops! Listen again and tap the clothes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_done": {
+      "src": "",
+      "fallbackText": "Yay! You found all the clothes in Benny's Closet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_tshirt": {
+      "src": "",
+      "fallbackText": "I'm wearing a blue t-shirt!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_tshirt_ok": {
+      "src": "",
+      "fallbackText": "Yes! I'm wearing a blue t-shirt!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_pants": {
+      "src": "",
+      "fallbackText": "I'm wearing pants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_pants_ok": {
+      "src": "",
+      "fallbackText": "Great! I'm wearing pants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_shoes": {
+      "src": "",
+      "fallbackText": "I'm wearing red shoes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_shoes_ok": {
+      "src": "",
+      "fallbackText": "Awesome! I'm wearing red shoes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_hat": {
+      "src": "",
+      "fallbackText": "I'm wearing a yellow hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_hat_ok": {
+      "src": "",
+      "fallbackText": "Super! I'm wearing a yellow hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_jacket": {
+      "src": "",
+      "fallbackText": "I'm wearing a green jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_jacket_ok": {
+      "src": "",
+      "fallbackText": "Yes! I'm wearing a green jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_dress": {
+      "src": "",
+      "fallbackText": "I'm wearing a pink dress!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_lm_dress_ok": {
+      "src": "",
+      "fallbackText": "Beautiful! I'm wearing a pink dress!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_rb_prompt": {
+      "src": "",
+      "fallbackText": "Help Benny choose an outfit! Tap three clothes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_rb_tshirt": {
+      "src": "",
+      "fallbackText": "I'm wearing a t-shirt.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_rb_shorts": {
+      "src": "",
+      "fallbackText": "I'm wearing shorts.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_rb_socks": {
+      "src": "",
+      "fallbackText": "I'm wearing socks.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_rb_shoes": {
+      "src": "",
+      "fallbackText": "I'm wearing shoes.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_rb_hat": {
+      "src": "",
+      "fallbackText": "I'm wearing a hat.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_rb_jacket": {
+      "src": "",
+      "fallbackText": "I'm wearing a jacket.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q1_prompt": {
+      "src": "",
+      "fallbackText": "Look! What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q1_example": {
+      "src": "",
+      "fallbackText": "I'm wearing a t-shirt.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q1_fb": {
+      "src": "",
+      "fallbackText": "Awesome! I love your outfit!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q2_prompt": {
+      "src": "",
+      "fallbackText": "What are you wearing on your feet?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q2_example": {
+      "src": "",
+      "fallbackText": "I'm wearing shoes.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q2_fb": {
+      "src": "",
+      "fallbackText": "Cool! Great shoes and socks!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q3_prompt": {
+      "src": "",
+      "fallbackText": "What are you wearing today? Say a color too!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q3_example": {
+      "src": "",
+      "fallbackText": "I'm wearing blue pants.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q3_fb": {
+      "src": "",
+      "fallbackText": "You look super cool today! Thank you!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q4_prompt": {
+      "src": "",
+      "fallbackText": "Which clothes do you like? Say: I like...",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q4_example": {
+      "src": "",
+      "fallbackText": "I like the yellow hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_q4_fb": {
+      "src": "",
+      "fallbackText": "Me too! I like it! I have finished!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_ab_target": {
+      "src": "",
+      "fallbackText": "What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_ab_done": {
+      "src": "",
+      "fallbackText": "Yay! You asked Benny! See you in the next mission!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_ab_ok": {
+      "src": "",
+      "fallbackText": "Great question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_ab_rep1": {
+      "src": "",
+      "fallbackText": "I'm wearing a yellow t-shirt and blue shorts!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m1_ab_rep2": {
+      "src": "",
+      "fallbackText": "I'm wearing a green jacket and red shoes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_welcome": {
+      "src": "",
+      "fallbackText": "Can you help me? Let's look at the weather and get ready!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_complete": {
+      "src": "",
+      "fallbackText": "Thank you! Benny is ready for any weather!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_retry": {
+      "src": "",
+      "fallbackText": "Good try! Listen and say: It's sunny! I need a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_prompt": {
+      "src": "",
+      "fallbackText": "Look outside! Can you help me get ready?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_done": {
+      "src": "",
+      "fallbackText": "Thank you! You helped Benny get ready for every weather!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r1_p": {
+      "src": "",
+      "fallbackText": "It's sunny! I need a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Thank you! It's sunny! I'm wearing my hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r1_no": {
+      "src": "",
+      "fallbackText": "Oops! It's sunny! I need a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r1_c1": {
+      "src": "",
+      "fallbackText": "I need a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r2_p": {
+      "src": "",
+      "fallbackText": "It's rainy! I need an umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Yay! It's rainy! Thank you for the umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r2_no": {
+      "src": "",
+      "fallbackText": "Brr, it's wet! It's rainy! I need an umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r2_c2": {
+      "src": "",
+      "fallbackText": "I need an umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r3_p": {
+      "src": "",
+      "fallbackText": "It's cold! I need a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "Warm and cozy! It's cold and I'm wearing my jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r3_no": {
+      "src": "",
+      "fallbackText": "Brrr! It's cold! I need a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r3_c1": {
+      "src": "",
+      "fallbackText": "I need a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r4_p": {
+      "src": "",
+      "fallbackText": "It's cloudy! I want pants and shoes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r4_ok": {
+      "src": "",
+      "fallbackText": "Awesome! It's cloudy and Benny is ready!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r4_no": {
+      "src": "",
+      "fallbackText": "Look! It's cloudy! I want pants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_hb_r4_c1": {
+      "src": "",
+      "fallbackText": "I want pants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_prompt": {
+      "src": "",
+      "fallbackText": "Look at the picture and listen! Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_done": {
+      "src": "",
+      "fallbackText": "Super weather detective!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_1": {
+      "src": "",
+      "fallbackText": "It's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_1_ok": {
+      "src": "",
+      "fallbackText": "Yes! It's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_1_no": {
+      "src": "",
+      "fallbackText": "Look at the bright sun! Yes, it's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_2": {
+      "src": "",
+      "fallbackText": "It's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_2_ok": {
+      "src": "",
+      "fallbackText": "No! It's rainy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_2_no": {
+      "src": "",
+      "fallbackText": "Look at the rain! No, it's rainy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_3": {
+      "src": "",
+      "fallbackText": "It's cold!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_3_ok": {
+      "src": "",
+      "fallbackText": "Yes! Brrr, it's cold!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_3_no": {
+      "src": "",
+      "fallbackText": "Look at the snow! Yes, it's cold!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_4": {
+      "src": "",
+      "fallbackText": "It's rainy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_4_ok": {
+      "src": "",
+      "fallbackText": "No! It's cloudy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_yn_4_no": {
+      "src": "",
+      "fallbackText": "No rain today! It's cloudy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q1_prompt": {
+      "src": "",
+      "fallbackText": "Look at the sun! What's the weather like?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q1_example": {
+      "src": "",
+      "fallbackText": "It's sunny.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q1_fb": {
+      "src": "",
+      "fallbackText": "Yes! It's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q2_prompt": {
+      "src": "",
+      "fallbackText": "Brrr! It's cold! What do you need?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q2_example": {
+      "src": "",
+      "fallbackText": "I need a jacket.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q2_fb": {
+      "src": "",
+      "fallbackText": "Smart! I need a jacket when it's cold!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q3_prompt": {
+      "src": "",
+      "fallbackText": "It's rainy! What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q3_example": {
+      "src": "",
+      "fallbackText": "I want an umbrella.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q3_fb": {
+      "src": "",
+      "fallbackText": "Awesome! You are ready for the rain!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q4_prompt": {
+      "src": "",
+      "fallbackText": "Now tell Benny: What are you wearing today?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q4_example": {
+      "src": "",
+      "fallbackText": "I'm wearing a jacket.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_q4_fb": {
+      "src": "",
+      "fallbackText": "Super! You are ready to go!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: What's the weather like?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_ab_target": {
+      "src": "",
+      "fallbackText": "What's the weather like?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_ab_done": {
+      "src": "",
+      "fallbackText": "Yay! Thank you for helping Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_ab_ok": {
+      "src": "",
+      "fallbackText": "Great question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_ab_rep1": {
+      "src": "",
+      "fallbackText": "It's sunny! I need my hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m2_ab_rep2": {
+      "src": "",
+      "fallbackText": "It's cold! I'm wearing my jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_welcome": {
+      "src": "",
+      "fallbackText": "Good morning! Let's get ready for school with Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_complete": {
+      "src": "",
+      "fallbackText": "I have finished! You are ready for school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_retry": {
+      "src": "",
+      "fallbackText": "Good try! Listen and say: I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny's morning and tap the picture!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_retry": {
+      "src": "",
+      "fallbackText": "Listen carefully and tap the morning picture!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_done": {
+      "src": "",
+      "fallbackText": "Awesome! You know all four morning actions!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_wake": {
+      "src": "",
+      "fallbackText": "I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_wake_ok": {
+      "src": "",
+      "fallbackText": "Good morning! I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_brush": {
+      "src": "",
+      "fallbackText": "I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_brush_ok": {
+      "src": "",
+      "fallbackText": "Sparkling clean! I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_dressed": {
+      "src": "",
+      "fallbackText": "I get dressed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_dressed_ok": {
+      "src": "",
+      "fallbackText": "Great! I get dressed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_school": {
+      "src": "",
+      "fallbackText": "I go to school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_lm_school_ok": {
+      "src": "",
+      "fallbackText": "Let's go! I go to school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_rb_prompt": {
+      "src": "",
+      "fallbackText": "What do you do in the morning? Build your routine!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_rb_wake": {
+      "src": "",
+      "fallbackText": "I wake up.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_rb_brush": {
+      "src": "",
+      "fallbackText": "I brush my teeth.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_rb_dressed": {
+      "src": "",
+      "fallbackText": "I get dressed.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_rb_school": {
+      "src": "",
+      "fallbackText": "I go to school.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q1_prompt": {
+      "src": "",
+      "fallbackText": "Good morning! What do you do first?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q1_example": {
+      "src": "",
+      "fallbackText": "I wake up.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q1_fb": {
+      "src": "",
+      "fallbackText": "Good morning! I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q2_prompt": {
+      "src": "",
+      "fallbackText": "What do you do in the morning?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q2_example": {
+      "src": "",
+      "fallbackText": "I brush my teeth.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q2_fb": {
+      "src": "",
+      "fallbackText": "Clean and shiny! I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q3_prompt": {
+      "src": "",
+      "fallbackText": "What do you do next in the morning?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q3_example": {
+      "src": "",
+      "fallbackText": "I get dressed.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q3_fb": {
+      "src": "",
+      "fallbackText": "Super! I get dressed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q4_prompt": {
+      "src": "",
+      "fallbackText": "Grab your backpack! What do you do in the morning?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q4_example": {
+      "src": "",
+      "fallbackText": "I go to school.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_q4_fb": {
+      "src": "",
+      "fallbackText": "Yay! I go to school! Ready for Happy English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: What do you do in the morning?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_ab_target": {
+      "src": "",
+      "fallbackText": "What do you do in the morning?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_ab_done": {
+      "src": "",
+      "fallbackText": "Great morning routine! See you at school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_ab_ok": {
+      "src": "",
+      "fallbackText": "Awesome question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_ab_rep1": {
+      "src": "",
+      "fallbackText": "I wake up and I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_ab_rep2": {
+      "src": "",
+      "fallbackText": "I get dressed and I go to school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to Benny's Toy Shop! Let's share our Christmas wishes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_complete": {
+      "src": "",
+      "fallbackText": "Thank you! What a wonderful Christmas wish!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_retry": {
+      "src": "",
+      "fallbackText": "Good try! Listen and say: I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny's wish and tap the toy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_done": {
+      "src": "",
+      "fallbackText": "Yay! You found all the toys in Benny's Toy Shop!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r1_p": {
+      "src": "",
+      "fallbackText": "I want a robot, please!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Beep boop! Thank you! I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r1_no": {
+      "src": "",
+      "fallbackText": "Oops! Listen again: I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r1_c1": {
+      "src": "",
+      "fallbackText": "I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r2_p": {
+      "src": "",
+      "fallbackText": "I want a train, please!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Choo choo! Thank you! I want a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r2_no": {
+      "src": "",
+      "fallbackText": "Try again! I want a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r2_c2": {
+      "src": "",
+      "fallbackText": "I want a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r3_p": {
+      "src": "",
+      "fallbackText": "I want a teddy bear, please!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "So soft! Thank you! I want a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r3_no": {
+      "src": "",
+      "fallbackText": "Listen again! I want a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r3_c3": {
+      "src": "",
+      "fallbackText": "I want a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r4_p": {
+      "src": "",
+      "fallbackText": "I want a toy car, please!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r4_ok": {
+      "src": "",
+      "fallbackText": "Vroom! Thank you! I want a toy car!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r4_no": {
+      "src": "",
+      "fallbackText": "Try again! I want a toy car!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_hb_r4_c1": {
+      "src": "",
+      "fallbackText": "I want a toy car!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_mem_prompt": {
+      "src": "",
+      "fallbackText": "Flip the cards and find the matching toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_mem_match": {
+      "src": "",
+      "fallbackText": "Yay! A toy match!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_mem_done": {
+      "src": "",
+      "fallbackText": "Awesome! You matched all the toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_mem_ball": {
+      "src": "",
+      "fallbackText": "I want a ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_mem_doll": {
+      "src": "",
+      "fallbackText": "I want a doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_mem_train": {
+      "src": "",
+      "fallbackText": "I want a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_mem_blocks": {
+      "src": "",
+      "fallbackText": "I want blocks!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q1_prompt": {
+      "src": "",
+      "fallbackText": "What do you want for Christmas?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q1_example": {
+      "src": "",
+      "fallbackText": "I want a robot.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q1_fb": {
+      "src": "",
+      "fallbackText": "Oh, nice Christmas wish!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q2_prompt": {
+      "src": "",
+      "fallbackText": "Choose another toy! What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q2_example": {
+      "src": "",
+      "fallbackText": "I want a train.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q2_fb": {
+      "src": "",
+      "fallbackText": "Super! I put it on your wishlist!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q3_prompt": {
+      "src": "",
+      "fallbackText": "Which toy do you like? Say: I like...",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q3_example": {
+      "src": "",
+      "fallbackText": "I like the ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q3_fb": {
+      "src": "",
+      "fallbackText": "Yay! That toy is so fun!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q4_prompt": {
+      "src": "",
+      "fallbackText": "What toy do you already have at home? Say: I have...",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q4_example": {
+      "src": "",
+      "fallbackText": "I have a teddy bear.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_q4_fb": {
+      "src": "",
+      "fallbackText": "Cool! Thank you for sharing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_ab_target": {
+      "src": "",
+      "fallbackText": "What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_ab_done": {
+      "src": "",
+      "fallbackText": "Yay! Merry wishes from Benny's Toy Shop!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_ab_ok": {
+      "src": "",
+      "fallbackText": "Great question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_ab_rep1": {
+      "src": "",
+      "fallbackText": "I want a shiny red train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m4_ab_rep2": {
+      "src": "",
+      "fallbackText": "I want a big teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to Benny's Mystery Toy Workshop! Can you help me find the toys?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_complete": {
+      "src": "",
+      "fallbackText": "Woohoo! You solved every mystery in Benny's Toy Workshop!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_retry": {
+      "src": "",
+      "fallbackText": "Good try! Ask Benny: Is it a robot? Or say: Yes, it is!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_prompt": {
+      "src": "",
+      "fallbackText": "Toy Detective! Listen and tap the right toy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_retry": {
+      "src": "",
+      "fallbackText": "Look closely, detective! Listen and tap again!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_done": {
+      "src": "",
+      "fallbackText": "Awesome Toy Detective! You know every toy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_robot": {
+      "src": "",
+      "fallbackText": "It's a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_robot_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_train": {
+      "src": "",
+      "fallbackText": "It's a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_train_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_teddy": {
+      "src": "",
+      "fallbackText": "It's a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_teddy_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_ball": {
+      "src": "",
+      "fallbackText": "It's a ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_ball_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_doll": {
+      "src": "",
+      "fallbackText": "It's a doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_doll_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_car": {
+      "src": "",
+      "fallbackText": "It's a toy car!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_lm_car_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a toy car!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_prompt": {
+      "src": "",
+      "fallbackText": "Oh no, missing toys! Where is the toy?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_done": {
+      "src": "",
+      "fallbackText": "Thank you! You found all the missing toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r1_p": {
+      "src": "",
+      "fallbackText": "Where is the teddy bear? It's in the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Yes! The teddy bear is IN the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r1_no": {
+      "src": "",
+      "fallbackText": "Look inside! It's IN the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r1_c1": {
+      "src": "",
+      "fallbackText": "It's in the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r2_p": {
+      "src": "",
+      "fallbackText": "Where is the ball? It's on the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Great! The ball is ON the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r2_no": {
+      "src": "",
+      "fallbackText": "Look on top! It's ON the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r2_c2": {
+      "src": "",
+      "fallbackText": "It's on the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r3_p": {
+      "src": "",
+      "fallbackText": "Where is the toy car? It's under the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "You found it! The toy car is UNDER the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r3_no": {
+      "src": "",
+      "fallbackText": "Look underneath! It's UNDER the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_hb_r3_c3": {
+      "src": "",
+      "fallbackText": "It's under the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_prompt": {
+      "src": "",
+      "fallbackText": "Guess My Toy! Listen to Benny and answer Yes, it is or No, it isn't!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_done": {
+      "src": "",
+      "fallbackText": "Bravo! You answered Yes, it is and No, it isn't!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_1": {
+      "src": "",
+      "fallbackText": "Is it a robot?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_1_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_1_no": {
+      "src": "",
+      "fallbackText": "Look! Yes, it is a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_2": {
+      "src": "",
+      "fallbackText": "Is it a ball?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_2_ok": {
+      "src": "",
+      "fallbackText": "No, it isn't! It's a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_2_no": {
+      "src": "",
+      "fallbackText": "Choo choo! No, it isn't! It's a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_3": {
+      "src": "",
+      "fallbackText": "Is it a teddy bear?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_3_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_3_no": {
+      "src": "",
+      "fallbackText": "Look at the bear! Yes, it is!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_4": {
+      "src": "",
+      "fallbackText": "Is it a toy car?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_4_ok": {
+      "src": "",
+      "fallbackText": "No, it isn't! It's a doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_yn_4_no": {
+      "src": "",
+      "fallbackText": "Look closely! No, it isn't! It's a doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_prompt": {
+      "src": "",
+      "fallbackText": "What is inside the mystery box? Ask: Is it a...?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_done": {
+      "src": "",
+      "fallbackText": "Amazing! You guessed every hidden toy in the Mystery Box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r1_clue": {
+      "src": "",
+      "fallbackText": "Beep boop! It walks and says beep! Ask: Is it a robot?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r1_target": {
+      "src": "",
+      "fallbackText": "Is it a robot?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r1_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r1_wrong": {
+      "src": "",
+      "fallbackText": "No, it isn't! Listen to the clue: beep boop! Try again!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r2_clue": {
+      "src": "",
+      "fallbackText": "Choo choo! It rides on tracks! Ask: Is it a train?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r2_target": {
+      "src": "",
+      "fallbackText": "Is it a train?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r2_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a train!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r2_wrong": {
+      "src": "",
+      "fallbackText": "No, it isn't! Listen: choo choo! Ask again!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r3_clue": {
+      "src": "",
+      "fallbackText": "It's brown and super soft to hug! Ask: Is it a teddy bear?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r3_target": {
+      "src": "",
+      "fallbackText": "Is it a teddy bear?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r3_ok": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_mb_r3_wrong": {
+      "src": "",
+      "fallbackText": "No, it isn't! It's soft and cuddly! Try again!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q1_prompt": {
+      "src": "",
+      "fallbackText": "Look at the picture! Is it a robot?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q1_example": {
+      "src": "",
+      "fallbackText": "Yes, it is!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q1_fb": {
+      "src": "",
+      "fallbackText": "Yes, it is! Great job!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q2_prompt": {
+      "src": "",
+      "fallbackText": "Look carefully! Is it a train?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q2_example": {
+      "src": "",
+      "fallbackText": "No, it isn't!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q2_fb": {
+      "src": "",
+      "fallbackText": "Right! No, it isn't! It's a ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q3_prompt": {
+      "src": "",
+      "fallbackText": "Where is the teddy bear?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q3_example": {
+      "src": "",
+      "fallbackText": "It's in the box.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q3_fb": {
+      "src": "",
+      "fallbackText": "Yes! It's in the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q4_prompt": {
+      "src": "",
+      "fallbackText": "Where is the ball?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q4_example": {
+      "src": "",
+      "fallbackText": "It's on the box.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_q4_fb": {
+      "src": "",
+      "fallbackText": "Awesome! It's on the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: Is it a robot? Or Is it a ball?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_ab_target": {
+      "src": "",
+      "fallbackText": "Is it a robot?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_ab_done": {
+      "src": "",
+      "fallbackText": "Awesome work at Benny's Mystery Toy Workshop!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_ab_ok": {
+      "src": "",
+      "fallbackText": "Great detective question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_ab_rep1": {
+      "src": "",
+      "fallbackText": "Yes, it is! It's a cool robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m5_ab_rep2": {
+      "src": "",
+      "fallbackText": "No, it isn't! It's a toy car under the box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to the Outfit Challenge! Listen to the style clues, match the outfits, and describe your own look.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_complete": {
+      "src": "",
+      "fallbackText": "Awesome work! You completed the Outfit Challenge!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_retry": {
+      "src": "",
+      "fallbackText": "Nice attempt! Try a full sentence like: I'm wearing a blue t-shirt and black pants.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_prompt": {
+      "src": "",
+      "fallbackText": "Listen to each suspect's style clue and pick the matching item!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_retry": {
+      "src": "",
+      "fallbackText": "Check the clue again! Listen for the exact item and color.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_done": {
+      "src": "",
+      "fallbackText": "Nice detective work! You matched every clue!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_1": {
+      "src": "",
+      "fallbackText": "Clue one: I'm wearing a green jacket for the chilly afternoon.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_1_ok": {
+      "src": "",
+      "fallbackText": "Matched! A green jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_2": {
+      "src": "",
+      "fallbackText": "Clue two: I'm wearing red shoes for basketball practice.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_2_ok": {
+      "src": "",
+      "fallbackText": "Matched! Red shoes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_3": {
+      "src": "",
+      "fallbackText": "Clue three: I'm wearing a yellow hat to the skate park.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_3_ok": {
+      "src": "",
+      "fallbackText": "Matched! A yellow hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_4": {
+      "src": "",
+      "fallbackText": "Clue four: I'm wearing a casual blue t-shirt and jeans.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_4_ok": {
+      "src": "",
+      "fallbackText": "Matched! A blue t-shirt!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_5": {
+      "src": "",
+      "fallbackText": "Clue five: I'm wearing comfortable blue pants today.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_lm_5_ok": {
+      "src": "",
+      "fallbackText": "Case solved! Blue pants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_fb_prompt": {
+      "src": "",
+      "fallbackText": "Complete the detective notes with the missing words!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_fb_done": {
+      "src": "",
+      "fallbackText": "Case notes complete! Ready to report live!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_fb_1_q": {
+      "src": "",
+      "fallbackText": "Complete the report:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_fb_1_full": {
+      "src": "",
+      "fallbackText": "I'm wearing a green jacket and blue pants.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_fb_2_q": {
+      "src": "",
+      "fallbackText": "Ask your teammate:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_fb_2_full": {
+      "src": "",
+      "fallbackText": "What are you wearing today?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_fb_3_q": {
+      "src": "",
+      "fallbackText": "Describe your style:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_fb_3_full": {
+      "src": "",
+      "fallbackText": "I'm wearing pants and a t-shirt.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q1_prompt": {
+      "src": "",
+      "fallbackText": "Detective check-in! What are you wearing right now? Mention at least two items.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q1_example": {
+      "src": "",
+      "fallbackText": "I'm wearing a blue t-shirt and pants.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q1_fb": {
+      "src": "",
+      "fallbackText": "Solid style report! Clear and natural.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q2_prompt": {
+      "src": "",
+      "fallbackText": "Imagine you are going to a cool evening concert. What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q2_example": {
+      "src": "",
+      "fallbackText": "I'm wearing a green jacket and dark pants.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q2_fb": {
+      "src": "",
+      "fallbackText": "Great concert outfit! Totally fits the vibe.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q3_prompt": {
+      "src": "",
+      "fallbackText": "What kind of clothes do you like wearing with friends?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q3_example": {
+      "src": "",
+      "fallbackText": "I like wearing a hoodie and sneakers.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_q3_fb": {
+      "src": "",
+      "fallbackText": "Awesome! Comfortable and stylish.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_ab_prompt": {
+      "src": "",
+      "fallbackText": "Interview Benny! Ask: What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_ab_target": {
+      "src": "",
+      "fallbackText": "What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_ab_done": {
+      "src": "",
+      "fallbackText": "Outfit Detective mission complete!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_ab_ok": {
+      "src": "",
+      "fallbackText": "Sharp detective question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_ab_rep1": {
+      "src": "",
+      "fallbackText": "I'm wearing a green jacket, blue pants, and red shoes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m1_ab_rep2": {
+      "src": "",
+      "fallbackText": "Today I'm wearing a casual blue t-shirt and a yellow hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to Daily Chores! Let's talk about everyday responsibilities at home.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_complete": {
+      "src": "",
+      "fallbackText": "I have finished! Awesome job talking about daily chores!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_retry": {
+      "src": "",
+      "fallbackText": "Good try! Use a clear phrase like: I clean my room or I wash the dishes.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_prompt": {
+      "src": "",
+      "fallbackText": "Listen to each daily chore and tap the matching card!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_retry": {
+      "src": "",
+      "fallbackText": "Listen again to the chore and choose the right card.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_done": {
+      "src": "",
+      "fallbackText": "Great listening! You know all four daily chores!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_1": {
+      "src": "",
+      "fallbackText": "Every morning I make my bed before breakfast.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_1_ok": {
+      "src": "",
+      "fallbackText": "Correct! I make my bed.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_2": {
+      "src": "",
+      "fallbackText": "On weekends I clean my room and organize my desk.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_2_ok": {
+      "src": "",
+      "fallbackText": "Nice! I clean my room.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_3": {
+      "src": "",
+      "fallbackText": "After dinner I wash the dishes in the kitchen.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_3_ok": {
+      "src": "",
+      "fallbackText": "Awesome! I wash the dishes.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_4": {
+      "src": "",
+      "fallbackText": "In the evening I take out the trash.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_lm_4_ok": {
+      "src": "",
+      "fallbackText": "Spot on! I take out the trash.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_prompt": {
+      "src": "",
+      "fallbackText": "Complete each daily chore sentence!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_done": {
+      "src": "",
+      "fallbackText": "Clean sweep! Every chore sentence is complete!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_1_q": {
+      "src": "",
+      "fallbackText": "Complete the chore:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_1_full": {
+      "src": "",
+      "fallbackText": "I make my bed in the morning.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_2_q": {
+      "src": "",
+      "fallbackText": "Complete the chore:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_2_full": {
+      "src": "",
+      "fallbackText": "I clean my room on Saturday.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_3_q": {
+      "src": "",
+      "fallbackText": "Complete the chore:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_3_full": {
+      "src": "",
+      "fallbackText": "I wash the dishes after dinner.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_4_q": {
+      "src": "",
+      "fallbackText": "Complete the chore:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_fb_4_full": {
+      "src": "",
+      "fallbackText": "I take out the trash.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q1_prompt": {
+      "src": "",
+      "fallbackText": "What chores do you do at home? Mention one or two!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q1_example": {
+      "src": "",
+      "fallbackText": "I make my bed and clean my room.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q1_fb": {
+      "src": "",
+      "fallbackText": "Responsible! Great job expressing your daily chores!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q2_prompt": {
+      "src": "",
+      "fallbackText": "Look at the kitchen! What chore is this?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q2_example": {
+      "src": "",
+      "fallbackText": "I wash the dishes.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q2_fb": {
+      "src": "",
+      "fallbackText": "Spotless! I wash the dishes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q3_prompt": {
+      "src": "",
+      "fallbackText": "Look at the trash bag! Say the full sentence.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q3_example": {
+      "src": "",
+      "fallbackText": "I take out the trash.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q3_fb": {
+      "src": "",
+      "fallbackText": "Great! I take out the trash!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q4_prompt": {
+      "src": "",
+      "fallbackText": "Do you help at home? Answer and add one chore you do!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q4_example": {
+      "src": "",
+      "fallbackText": "Yes, I do! I clean my room.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_q4_fb": {
+      "src": "",
+      "fallbackText": "Awesome teamwork at home!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: Do you help at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_ab_target": {
+      "src": "",
+      "fallbackText": "Do you help at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_ab_done": {
+      "src": "",
+      "fallbackText": "Daily Chores mission complete!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_ab_ok": {
+      "src": "",
+      "fallbackText": "Great question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_ab_rep1": {
+      "src": "",
+      "fallbackText": "Yes, I do! I clean my room and I wash the dishes after dinner.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m2_ab_rep2": {
+      "src": "",
+      "fallbackText": "Yes, I do! I make my bed every day and take out the trash!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to Find a Free Day! Check the weekend calendar and let's make plans together.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_complete": {
+      "src": "",
+      "fallbackText": "That sounds great! We found a free day and made awesome plans!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_retry": {
+      "src": "",
+      "fallbackText": "Try again! Ask: Are you free on Saturday? or How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_prompt": {
+      "src": "",
+      "fallbackText": "Check Benny's weekend calendar and pick the best reply!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_done": {
+      "src": "",
+      "fallbackText": "Awesome scheduling! You found the free day every time!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r1_p": {
+      "src": "",
+      "fallbackText": "Look at my calendar! Saturday is FREE. Are you free on Saturday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Yes, I'm free on Saturday! Let's watch a movie!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r1_no": {
+      "src": "",
+      "fallbackText": "Check the green SAT box! Saturday is free!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r1_c1": {
+      "src": "",
+      "fallbackText": "Yes, I'm free!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r2_p": {
+      "src": "",
+      "fallbackText": "Look at Saturday — it's BUSY! Only Sunday is FREE. What should you ask next?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Smart! Sunday is free! Let's hang out on Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r2_no": {
+      "src": "",
+      "fallbackText": "Saturday is busy on this calendar! Try proposing Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r2_c1": {
+      "src": "",
+      "fallbackText": "How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r3_p": {
+      "src": "",
+      "fallbackText": "Sunday works! Let's watch a movie! How do you agree enthusiastically?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "That sounds great! See you on Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r3_no": {
+      "src": "",
+      "fallbackText": "You both want to watch a movie! Pick: That sounds great!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_hb_r3_c1": {
+      "src": "",
+      "fallbackText": "That sounds great!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_prompt": {
+      "src": "",
+      "fallbackText": "Complete each planning expression!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_done": {
+      "src": "",
+      "fallbackText": "Awesome! Now you are ready to negotiate plans by voice!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_1_q": {
+      "src": "",
+      "fallbackText": "Ask about Saturday:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_1_full": {
+      "src": "",
+      "fallbackText": "Are you free on Saturday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_2_q": {
+      "src": "",
+      "fallbackText": "Say you can't make it:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_2_full": {
+      "src": "",
+      "fallbackText": "Sorry, I'm busy.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_3_q": {
+      "src": "",
+      "fallbackText": "Suggest another day:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_3_full": {
+      "src": "",
+      "fallbackText": "How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_4_q": {
+      "src": "",
+      "fallbackText": "Accept the plan:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_fb_4_full": {
+      "src": "",
+      "fallbackText": "That sounds great!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q1_prompt": {
+      "src": "",
+      "fallbackText": "Hey! Are you free on Saturday? Look at your green calendar — answer Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q1_example": {
+      "src": "",
+      "fallbackText": "Yes, I'm free!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q1_fb_free": {
+      "src": "",
+      "fallbackText": "Awesome! Yes, I'm free!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q1_fb_busy": {
+      "src": "",
+      "fallbackText": "No problem! Thanks for letting me know!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q2_prompt": {
+      "src": "",
+      "fallbackText": "Sorry, I'm busy on Saturday! Can you suggest another day?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q2_example": {
+      "src": "",
+      "fallbackText": "How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q2_fb": {
+      "src": "",
+      "fallbackText": "Yes! I'm free on Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q3_prompt": {
+      "src": "",
+      "fallbackText": "Awesome! Sunday is free. Suggest an activity with Let's...!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q3_example": {
+      "src": "",
+      "fallbackText": "Let's watch a movie!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q3_fb": {
+      "src": "",
+      "fallbackText": "That sounds great! I'll bring popcorn!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q4_prompt": {
+      "src": "",
+      "fallbackText": "Let's watch a movie on Sunday at 4 o'clock! What do you say?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q4_example": {
+      "src": "",
+      "fallbackText": "That sounds great!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_q4_fb": {
+      "src": "",
+      "fallbackText": "Awesome! See you on Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_ab_prompt": {
+      "src": "",
+      "fallbackText": "Check Benny's schedule! Ask: Are you free on Saturday? or How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_ab_target": {
+      "src": "",
+      "fallbackText": "Are you free on Saturday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_ab_done": {
+      "src": "",
+      "fallbackText": "Plans locked in! Great weekend negotiation!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_ab_ok": {
+      "src": "",
+      "fallbackText": "Let me check my calendar!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_ab_rep1": {
+      "src": "",
+      "fallbackText": "Sorry, I'm busy on Saturday! How about Sunday? I'm free then!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m3_ab_rep2": {
+      "src": "",
+      "fallbackText": "Yes, I'm free! Let's watch a movie! That sounds great!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to your Christmas Wishlist! Let's talk about what you want, what you want to do, and what you can do!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_complete": {
+      "src": "",
+      "fallbackText": "Awesome wishlist! You used I want a, I want to, and I can like a pro!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_retry": {
+      "src": "",
+      "fallbackText": "Good try! Use I want a... for things, I want to... for activities, or I can... for skills.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny's Christmas notes! Does the audio match the card? Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_done": {
+      "src": "",
+      "fallbackText": "Sharp comprehension! Ready to build sentences!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_1": {
+      "src": "",
+      "fallbackText": "I can make Christmas cookies! I want to bake with my friends.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_1_ok": {
+      "src": "",
+      "fallbackText": "Yes! Baking Christmas cookies matches!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_1_no": {
+      "src": "",
+      "fallbackText": "Look at the cookies! Yes, that matches!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_2": {
+      "src": "",
+      "fallbackText": "I want a new mystery book for the holidays.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_2_ok": {
+      "src": "",
+      "fallbackText": "Yes! I want a book!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_2_no": {
+      "src": "",
+      "fallbackText": "That's a book right there! Yes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_3": {
+      "src": "",
+      "fallbackText": "I want a skateboard.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_3_ok": {
+      "src": "",
+      "fallbackText": "No! The card shows watching a movie!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_3_no": {
+      "src": "",
+      "fallbackText": "Look closely — that's a movie night, not a skateboard!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_4": {
+      "src": "",
+      "fallbackText": "I want to drink hot chocolate after decorating the tree.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_4_ok": {
+      "src": "",
+      "fallbackText": "Yes! Hot chocolate time!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_yn_4_no": {
+      "src": "",
+      "fallbackText": "Look at the mug! Yes, it's hot chocolate!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_prompt": {
+      "src": "",
+      "fallbackText": "Complete each Christmas wishlist sentence!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_done": {
+      "src": "",
+      "fallbackText": "Nice! Your wishlist sentences are crystal clear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_1_q": {
+      "src": "",
+      "fallbackText": "Wish for an item:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_1_full": {
+      "src": "",
+      "fallbackText": "I want a new book.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_2_q": {
+      "src": "",
+      "fallbackText": "Wish for an activity:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_2_full": {
+      "src": "",
+      "fallbackText": "I want to watch a movie with friends.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_3_q": {
+      "src": "",
+      "fallbackText": "Share an ability:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_3_full": {
+      "src": "",
+      "fallbackText": "I can make Christmas cookies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_4_q": {
+      "src": "",
+      "fallbackText": "Ask a friend:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_fb_4_full": {
+      "src": "",
+      "fallbackText": "What do you want to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q1_prompt": {
+      "src": "",
+      "fallbackText": "What do you want for Christmas? Say an object using I want a...",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q1_example": {
+      "src": "",
+      "fallbackText": "I want a new book.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q1_fb": {
+      "src": "",
+      "fallbackText": "Cool gift idea! Added to your wishlist.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q2_prompt": {
+      "src": "",
+      "fallbackText": "What do you want to do over the Christmas break?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q2_example": {
+      "src": "",
+      "fallbackText": "I want to watch a movie and eat pizza.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q2_fb": {
+      "src": "",
+      "fallbackText": "Sounds like an awesome holiday break!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q3_prompt": {
+      "src": "",
+      "fallbackText": "Recycle I can and I can't! Can you make Christmas cookies or wrap presents?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q3_example": {
+      "src": "",
+      "fallbackText": "I can make cookies, or I can't wrap presents!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q3_fb_can": {
+      "src": "",
+      "fallbackText": "Nice skill! You can totally help at the party!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q3_fb_cant": {
+      "src": "",
+      "fallbackText": "Totally fair! We can learn together!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q4_prompt": {
+      "src": "",
+      "fallbackText": "Recycle I like! What holiday food, music, or activity do you like?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q4_example": {
+      "src": "",
+      "fallbackText": "I like hot chocolate and music.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_q4_fb": {
+      "src": "",
+      "fallbackText": "Awesome taste! Thanks for sharing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_ab_prompt": {
+      "src": "",
+      "fallbackText": "Ask Benny: What do you want? or What do you want to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_ab_target": {
+      "src": "",
+      "fallbackText": "What do you want to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_ab_done": {
+      "src": "",
+      "fallbackText": "Wishlist complete! Next up: Christmas with Friends!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_ab_ok": {
+      "src": "",
+      "fallbackText": "Great question!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_ab_rep1": {
+      "src": "",
+      "fallbackText": "I want to hang out with friends, eat pizza, and watch a movie!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m4_ab_rep2": {
+      "src": "",
+      "fallbackText": "I want a cool board game we can play together!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to The Christmas Friendship Mission! Read the group chat, send invitations, and plan an awesome hangout!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_complete": {
+      "src": "",
+      "fallbackText": "Mission accomplished! See you at the Christmas hangout!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_retry": {
+      "src": "",
+      "fallbackText": "Good try! Use Would you like to...?, Yes, I'd love to!, Sure!, or Sorry, I can't.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_prompt": {
+      "src": "",
+      "fallbackText": "Listen to the friends' invitations and tap the matching activity!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_retry": {
+      "src": "",
+      "fallbackText": "Listen again to the activity they invite you to!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_done": {
+      "src": "",
+      "fallbackText": "Awesome! You understood every friend invitation!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_1": {
+      "src": "",
+      "fallbackText": "Would you like to watch a movie on Saturday night?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_1_ok": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to watch a movie!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_2": {
+      "src": "",
+      "fallbackText": "Would you like to make Christmas cookies at my house?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_2_ok": {
+      "src": "",
+      "fallbackText": "Sure! Let's make Christmas cookies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_3": {
+      "src": "",
+      "fallbackText": "Would you like to decorate the tree and listen to music?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_3_ok": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to decorate the tree!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_4": {
+      "src": "",
+      "fallbackText": "Would you like to drink hot chocolate after we play video games?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_4_ok": {
+      "src": "",
+      "fallbackText": "Sure! Hot chocolate and video games!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_5": {
+      "src": "",
+      "fallbackText": "Let's eat pizza and wrap presents together!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_5_ok": {
+      "src": "",
+      "fallbackText": "That sounds great! Pizza and presents!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_6": {
+      "src": "",
+      "fallbackText": "Would you like to exchange gifts with our friend group on Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_lm_6_ok": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to exchange gifts!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_prompt": {
+      "src": "",
+      "fallbackText": "Check the Holiday Squad group chat and pick the smartest reply!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_done": {
+      "src": "",
+      "fallbackText": "Group chat mastered! Everyone agreed on the plan!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r1_p": {
+      "src": "",
+      "fallbackText": "In the group chat, Mia says: Saturday I'm busy! How about Sunday? Leo says: Sure! Would you like to watch a movie? When is the hangout?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Right! Everyone is free on Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r1_no": {
+      "src": "",
+      "fallbackText": "Re-read Mia's message: Saturday is busy, Sunday works!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r1_c1": {
+      "src": "",
+      "fallbackText": "Sunday! How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r2_p": {
+      "src": "",
+      "fallbackText": "Leo texts: Would you like to watch a movie and eat pizza on Sunday? Pick a polite positive reply!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to! Movie and pizza on Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r2_no": {
+      "src": "",
+      "fallbackText": "You want to go! Choose the positive reply: Yes, I'd love to!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r2_c1": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r3_p": {
+      "src": "",
+      "fallbackText": "Benny texts: Would you like to play video games on Saturday morning? Your Saturday is BUSY! What do you reply?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "Polite and clear! Sorry, I can't. How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r3_no": {
+      "src": "",
+      "fallbackText": "Remember your Saturday is busy! Reply politely with Sorry, I can't.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_hb_r3_c1": {
+      "src": "",
+      "fallbackText": "Sorry, I can't. How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_prompt": {
+      "src": "",
+      "fallbackText": "Complete the polite invitations and replies!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_done": {
+      "src": "",
+      "fallbackText": "Awesome! Now let's have the full conversation with Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_1_q": {
+      "src": "",
+      "fallbackText": "Make a polite invitation:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_1_full": {
+      "src": "",
+      "fallbackText": "Would you like to watch a movie?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_2_q": {
+      "src": "",
+      "fallbackText": "Accept enthusiastically:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_2_full": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_3_q": {
+      "src": "",
+      "fallbackText": "Decline politely:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_3_full": {
+      "src": "",
+      "fallbackText": "Sorry, I can't.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_4_q": {
+      "src": "",
+      "fallbackText": "Invite a friend to an activity:",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_fb_4_full": {
+      "src": "",
+      "fallbackText": "Would you like to eat pizza?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q1_prompt": {
+      "src": "",
+      "fallbackText": "Start the conversation! Ask Benny if he is free on Saturday.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q1_example": {
+      "src": "",
+      "fallbackText": "Are you free on Saturday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q1_fb": {
+      "src": "",
+      "fallbackText": "Sorry, I'm busy on Saturday! Let's find another day!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q2_prompt": {
+      "src": "",
+      "fallbackText": "Benny is busy on Saturday! Propose Sunday instead.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q2_example": {
+      "src": "",
+      "fallbackText": "How about Sunday?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q2_fb": {
+      "src": "",
+      "fallbackText": "Yes, I'm free on Sunday! What would you like to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q3_prompt": {
+      "src": "",
+      "fallbackText": "Great! Sunday works! Invite Benny using Would you like to...?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q3_example": {
+      "src": "",
+      "fallbackText": "Would you like to watch a movie?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q3_fb": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to! That sounds great!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q4_prompt": {
+      "src": "",
+      "fallbackText": "Now Benny invites YOU: Would you like to drink hot chocolate and listen to music? Answer honestly!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q4_example": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to! / Sure! / Sorry, I can't.",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q4_fb_yes": {
+      "src": "",
+      "fallbackText": "Awesome! Hot chocolate and music it is!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q4_fb_no": {
+      "src": "",
+      "fallbackText": "No worries at all! Super polite answer!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q5_prompt": {
+      "src": "",
+      "fallbackText": "Close the conversation and confirm the day! Say: Great! See you on Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q5_example": {
+      "src": "",
+      "fallbackText": "Great! See you on Sunday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_q5_fb": {
+      "src": "",
+      "fallbackText": "See you on Sunday! Can't wait!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_ab_prompt": {
+      "src": "",
+      "fallbackText": "Send Benny one last invitation: Would you like to...?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_ab_target": {
+      "src": "",
+      "fallbackText": "Would you like to watch a movie?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_ab_done": {
+      "src": "",
+      "fallbackText": "You completed The Christmas Friendship Mission! Amazing English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_ab_ok": {
+      "src": "",
+      "fallbackText": "Awesome invitation!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_ab_rep1": {
+      "src": "",
+      "fallbackText": "Yes, I'd love to! Let's eat pizza and watch a movie on Saturday!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "proy_m5_ab_rep2": {
+      "src": "",
+      "fallbackText": "Sorry, I can't on Saturday — I'm busy! How about Sunday? I'd love to then!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_prompt": {
+      "src": "",
+      "fallbackText": "Help Benny get ready for school! Listen and tap the right action!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_done": {
+      "src": "",
+      "fallbackText": "Yay! Benny is ready for school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r1_p": {
+      "src": "",
+      "fallbackText": "Good morning! First, I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Good morning! I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r1_no": {
+      "src": "",
+      "fallbackText": "It's early morning! Tap: I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r1_c1": {
+      "src": "",
+      "fallbackText": "I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r2_p": {
+      "src": "",
+      "fallbackText": "Now my teeth! I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Clean and bright! I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r2_no": {
+      "src": "",
+      "fallbackText": "Look at the toothbrush! Tap: I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r2_c2": {
+      "src": "",
+      "fallbackText": "I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r3_p": {
+      "src": "",
+      "fallbackText": "I get dressed, grab my backpack, and I go to school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "Let's go! I go to school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r3_no": {
+      "src": "",
+      "fallbackText": "Grab the backpack! Tap: I go to school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "phb_m3_hb_r3_c2": {
+      "src": "",
+      "fallbackText": "I go to school!",
+      "lang": "en-US",
+      "pendingMp3": true
     }
   }
 }

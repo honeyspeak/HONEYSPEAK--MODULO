@@ -132,30 +132,39 @@ export function AskBennyStage({
     );
   };
 
+  const getReplyText = (reply: AskBennyReply | null | undefined) =>
+    reply?.replyText || reply?.text || 'Great question!';
+  const getReplyAudioId = (reply: AskBennyReply | null | undefined) =>
+    reply?.replyAudioId || reply?.audioId || config.doneAudioId;
+  const getReplyLabel = (reply: AskBennyReply | null | undefined) =>
+    reply?.visualLabel || reply?.badgeEs || getReplyText(reply);
+
   const revealBennyReply = useCallback(
     async (tierLabelEs?: string) => {
       if (config.bennyReplies.length === 0) return;
       const nextIdx =
         replyIndex === null ? 0 : (replyIndex + 1) % config.bennyReplies.length;
       const chosen = config.bennyReplies[nextIdx];
+      const text = chosen.replyText || chosen.text || 'Great question!';
+      const audioId = chosen.replyAudioId || chosen.audioId || config.doneAudioId;
       setReplyIndex(nextIdx);
       setAskedCount((c) => c + 1);
       setLastResult({
         matched: true,
-        feedbackText: chosen.replyText,
-        feedbackAudioId: chosen.replyAudioId,
+        feedbackText: text,
+        feedbackAudioId: audioId,
         tierLabelEs: tierLabelEs || '¡Gran pregunta en inglés!',
         normalizedText: config.targetQuestionText.toLowerCase(),
         rawText: config.targetQuestionText,
       });
       setMascotMood('celebrating');
       audioPlayer.playChime('celebrate');
-      await onSpeakClip(chosen.replyAudioId, chosen.replyText, 'happy');
+      await onSpeakClip(audioId, text, 'happy');
       if (mountedRef.current) {
         setMascotMood('happy');
       }
     },
-    [config.bennyReplies, config.targetQuestionText, onSpeakClip, replyIndex],
+    [config.bennyReplies, config.doneAudioId, config.targetQuestionText, onSpeakClip, replyIndex],
   );
 
   const handleAskAgain = () => {
@@ -340,7 +349,7 @@ export function AskBennyStage({
               onClick={() => {
                 if (currentReply) {
                   audioPlayer.unlock();
-                  void onSpeakClip(currentReply.replyAudioId, currentReply.replyText, 'happy');
+                  void onSpeakClip(getReplyAudioId(currentReply), getReplyText(currentReply), 'happy');
                 } else {
                   handleHearTargetQuestion();
                 }
@@ -362,11 +371,11 @@ export function AskBennyStage({
                 <div className="flex items-center gap-3.5 bg-white rounded-2xl border-2 border-[#FFD600] p-3 shadow-xs">
                   <QuestionVisualCard
                     visualType={currentReply.visualType}
-                    label={currentReply.visualLabel}
+                    label={getReplyLabel(currentReply)}
                     size="sm"
                   />
                   <p className="font-display text-xl sm:text-2xl font-extrabold text-[#2A1442] text-left leading-snug">
-                    “{currentReply.replyText}”
+                    “{getReplyText(currentReply)}”
                   </p>
                 </div>
               </div>
@@ -481,8 +490,8 @@ export function AskBennyStage({
                 onCapturedAsk?.(
                   {
                     matched: true,
-                    feedbackText: config.bennyReplies[0]?.replyText || 'Great question!',
-                    feedbackAudioId: config.bennyReplies[0]?.replyAudioId || config.doneAudioId,
+                    feedbackText: getReplyText(config.bennyReplies[0]),
+                    feedbackAudioId: getReplyAudioId(config.bennyReplies[0]),
                     normalizedText: config.targetQuestionText.toLowerCase(),
                     rawText: config.targetQuestionText,
                   },
@@ -503,8 +512,8 @@ export function AskBennyStage({
                 onCapturedAsk?.(
                   {
                     matched: true,
-                    feedbackText: config.bennyReplies[0]?.replyText || 'Great question!',
-                    feedbackAudioId: config.bennyReplies[0]?.replyAudioId || config.doneAudioId,
+                    feedbackText: getReplyText(config.bennyReplies[0]),
+                    feedbackAudioId: getReplyAudioId(config.bennyReplies[0]),
                     normalizedText: config.targetQuestionText.toLowerCase(),
                     rawText: config.targetQuestionText,
                   },
