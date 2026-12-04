@@ -10,6 +10,11 @@ export type ActionIllustrationKind =
   | 'yes_no'
   | 'memory_cards'
   | 'build_outfit'
+  | 'help_benny'
+  | 'spot_it'
+  | 'connect_pairs'
+  | 'magic_box'
+  | 'ask_benny'
   | 'parent_help'
   | 'send_teacher';
 
@@ -299,6 +304,99 @@ export function ActionIllustration({
             stroke="#2A1442"
             strokeWidth="1.8"
           />
+        </svg>
+      )}
+
+      {kind === 'help_benny' && (
+        <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
+          <circle cx="40" cy="40" r="36" fill="#FFF7CC" stroke="#FFD600" strokeWidth="3" />
+          {/* Friendly heart-star shield */}
+          <path
+            d="M40 59 C40 59 19 46.5 19 32.5 C19 24.5 25 19 32 19 C36.2 19 38.8 21.2 40 23.8 C41.2 21.2 43.8 19 48 19 C55 19 61 24.5 61 32.5 C61 46.5 40 59 40 59 Z"
+            fill="#663399"
+            stroke="#2A1442"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M40 28 L42.8 34 L49.4 34.8 L44.5 39.2 L45.8 45.6 L40 42.4 L34.2 45.6 L35.5 39.2 L30.6 34.8 L37.2 34 Z"
+            fill="#FFD600"
+            stroke="#2A1442"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+
+      {kind === 'magic_box' && (
+        <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
+          <circle cx="40" cy="40" r="36" fill="#F3E8FF" stroke="#663399" strokeOpacity="0.3" strokeWidth="3" />
+          {/* Gift / Magic box base */}
+          <rect x="20" y="37" width="40" height="25" rx="6" fill="#663399" stroke="#2A1442" strokeWidth="2.8" />
+          <rect x="36" y="37" width="8" height="25" fill="#FFD600" />
+          {/* Slightly popped magic lid */}
+          <g transform="rotate(-10 40 32)">
+            <rect x="17" y="27" width="46" height="10" rx="4" fill="#FFD600" stroke="#2A1442" strokeWidth="2.8" />
+          </g>
+          {/* Floating stars popping out */}
+          <path
+            d="M40 12 L42.4 17.4 L48.2 18 L43.8 21.8 L45 27.4 L40 24.4 L35 27.4 L36.2 21.8 L31.8 18 L37.6 17.4 Z"
+            fill="#FFD600"
+            stroke="#2A1442"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <circle cx="57" cy="20" r="3.2" fill="#FF8AA8" stroke="#2A1442" strokeWidth="1.6" />
+        </svg>
+      )}
+
+      {kind === 'ask_benny' && (
+        <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
+          <circle cx="40" cy="40" r="36" fill="#FFF7CC" stroke="#FFD600" strokeWidth="3" />
+          {/* Kid question bubble */}
+          <rect x="15" y="18" width="34" height="26" rx="10" fill="#663399" stroke="#2A1442" strokeWidth="2.6" />
+          <path d="M24 44 L20 52 L31 44 Z" fill="#663399" stroke="#2A1442" strokeWidth="2.4" strokeLinejoin="round" />
+          <text x="32" y="37" textAnchor="middle" fill="#FFD600" fontSize="19" fontWeight="900" fontFamily="sans-serif">
+            ?
+          </text>
+          {/* Benny reply bubble */}
+          <rect x="34" y="37" width="31" height="22" rx="9" fill="#FFFFFF" stroke="#2A1442" strokeWidth="2.6" />
+          <path d="M55 59 L60 65 L49 59 Z" fill="#FFFFFF" stroke="#2A1442" strokeWidth="2.4" strokeLinejoin="round" />
+          <text x="49.5" y="53" textAnchor="middle" fill="#663399" fontSize="16" fontWeight="900" fontFamily="sans-serif">
+            !
+          </text>
+        </svg>
+      )}
+
+      {kind === 'spot_it' && (
+        <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
+          <circle cx="40" cy="40" r="36" fill="#FFF7CC" stroke="#FFD600" strokeWidth="3" />
+          {/* Storybook magnifying glass finding a glowing star */}
+          <circle cx="35" cy="34" r="16" fill="#FFFFFF" stroke="#663399" strokeWidth="4" />
+          <path
+            d="M35 24 L37.7 30 L44.2 30.8 L39.4 35.1 L40.7 41.5 L35 38.3 L29.3 41.5 L30.6 35.1 L25.8 30.8 L32.3 30 Z"
+            fill="#FFD600"
+            stroke="#2A1442"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <line x1="47" y1="46" x2="60" y2="59" stroke="#2A1442" strokeWidth="6" strokeLinecap="round" />
+          <line x1="47" y1="46" x2="60" y2="59" stroke="#FFD600" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      )}
+
+      {kind === 'connect_pairs' && (
+        <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
+          <circle cx="40" cy="40" r="36" fill="#F3E8FF" stroke="#663399" strokeOpacity="0.3" strokeWidth="3" />
+          {/* Left dots */}
+          <circle cx="21" cy="27" r="7" fill="#FFD600" stroke="#2A1442" strokeWidth="2.5" />
+          <circle cx="21" cy="53" r="7" fill="#FF8AA8" stroke="#2A1442" strokeWidth="2.5" />
+          {/* Right dots */}
+          <circle cx="59" cy="27" r="7" fill="#5CC8FF" stroke="#2A1442" strokeWidth="2.5" />
+          <circle cx="59" cy="53" r="7" fill="#FFD600" stroke="#2A1442" strokeWidth="2.5" />
+          {/* Glowing connecting lines */}
+          <path d="M28 28 C38 30 42 50 52 52" stroke="#663399" strokeWidth="4" strokeLinecap="round" />
+          <path d="M28 52 C38 50 42 30 52 28" stroke="#10B981" strokeWidth="4" strokeLinecap="round" />
         </svg>
       )}
 

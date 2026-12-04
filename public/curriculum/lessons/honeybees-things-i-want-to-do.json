@@ -1,0 +1,588 @@
+{
+  "id": "honeybees-things-i-want-to-do",
+  "moduleId": "honeybees-module-1",
+  "week": 10,
+  "title": "HoneyBees — Things I Want to Do",
+  "subtitle": "Happy English · Move, play, and say what you want to do!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Expresar actividades que desea realizar y acciones que puede hacer usando I want to... y I can...",
+  "mainChunks": [
+    "I want to...",
+    "I can..."
+  ],
+  "priorKnowledgeRecycled": [
+    "I can...",
+    "I can't...",
+    "I want...",
+    "Acciones (jump, play)"
+  ],
+  "presencialSequenceHintEs": "Ideal después de hacer mímica y juegos de movimiento (TPR) en el salón.",
+  "onlineSequenceHintEs": "Anima al peque a levantarse y hacer la acción frente a la cámara mientras dice I want to... / I can...",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "m10_welcome",
+  "welcomeText": "Let's move and have fun! Today we practice I want to and I can!",
+  "completionAudioId": "m10_complete",
+  "completionText": "Woohoo! You can do so many cool things! Great job saying I want to and I can!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "yesNoGame": {
+    "title": "Action Check: Yes or No?",
+    "subtitleEs": "Mira el dibujo de la acción y escucha a Benny. ¿Coincide con el dibujo?",
+    "promptAudioId": "m10_yn_prompt",
+    "promptText": "Look at the action picture! Yes or No?",
+    "doneAudioId": "m10_yn_done",
+    "doneText": "Super action hero! You got them all!",
+    "rounds": [
+      {
+        "id": "m10_yn_1",
+        "visualType": "action_dance",
+        "visualLabel": "Dance",
+        "spokenSentence": "I want to dance!",
+        "audioId": "m10_item_dance",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! Look at the music notes — dance!",
+        "correctFeedbackAudioId": "m10_ok_dance",
+        "wrongFeedbackText": "Look at the music! That is dance!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m10_yn_2",
+        "visualType": "action_swim",
+        "visualLabel": "Swim",
+        "spokenSentence": "I can run!",
+        "audioId": "m10_item_run",
+        "isTrue": false,
+        "correctFeedbackText": "Good catch! Look at the water — swim!",
+        "correctFeedbackAudioId": "m10_ok_swim",
+        "wrongFeedbackText": "Look at the blue water! That is swim!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m10_yn_3",
+        "visualType": "action_sing",
+        "visualLabel": "Sing",
+        "spokenSentence": "I can sing!",
+        "audioId": "m10_item_sing",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! Look at the microphone — sing!",
+        "correctFeedbackAudioId": "m10_ok_sing",
+        "wrongFeedbackText": "There is a microphone! That is sing!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m10_yn_4",
+        "visualType": "action_run",
+        "visualLabel": "Run",
+        "spokenSentence": "I want to swim!",
+        "audioId": "m10_item_swim",
+        "isTrue": false,
+        "correctFeedbackText": "Awesome! Look how fast — run!",
+        "correctFeedbackAudioId": "m10_ok_run",
+        "wrongFeedbackText": "Look at the speed lines! That is run!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m10_q1_want_play",
+      "order": 1,
+      "visualType": "action_play",
+      "promptText": "What do you want to do today?",
+      "promptAudioId": "m10_q1_prompt",
+      "exampleText": "I want to play!",
+      "exampleAudioId": "m10_item_play",
+      "parentTipEs": "Anima a tu peque a decir \"I want to play!\", \"I want to jump!\", \"I want to dance!\" o la acción sola (play, jump, dance, run, swim, sing).",
+      "quickChoices": [
+        {
+          "label": "I want to play!",
+          "spokenValue": "I want to play",
+          "icon": "star"
+        },
+        {
+          "label": "I want to dance!",
+          "spokenValue": "I want to dance",
+          "icon": "smile"
+        },
+        {
+          "label": "I want to jump!",
+          "spokenValue": "I want to jump",
+          "icon": "jump"
+        },
+        {
+          "label": "I want to swim!",
+          "spokenValue": "I want to swim",
+          "icon": "water"
+        }
+      ],
+      "rules": [
+        {
+          "id": "action_want_1",
+          "keywords": [
+            "play",
+            "jump",
+            "dance",
+            "run",
+            "swim",
+            "sing",
+            "draw",
+            "paint",
+            "read",
+            "sleep",
+            "eat"
+          ],
+          "patterns": [
+            "\\bi want to [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi want to (play|jump|dance|run|swim|sing|draw|paint|read)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant to [a-z]+"
+          ],
+          "feedbackText": "Woohoo! That sounds like so much fun!",
+          "feedbackAudioId": "m10_ok_play"
+        }
+      ]
+    },
+    {
+      "id": "m10_q2_can_dance",
+      "order": 2,
+      "visualType": "action_dance",
+      "promptText": "Can you dance?",
+      "promptAudioId": "m10_q2_prompt",
+      "exampleText": "Yes, I can dance!",
+      "exampleAudioId": "m10_q2_example",
+      "parentTipEs": "¡Puede dar un pasito de baile mientras responde \"Yes, I can!\", \"I can dance!\", \"I want to dance!\" o \"No, I can't\"!",
+      "quickChoices": [
+        {
+          "label": "Yes, I can dance!",
+          "spokenValue": "Yes I can dance",
+          "icon": "star"
+        },
+        {
+          "label": "I can dance!",
+          "spokenValue": "I can dance",
+          "icon": "smile"
+        },
+        {
+          "label": "No, I can't",
+          "spokenValue": "No I can't",
+          "icon": "wave"
+        }
+      ],
+      "rules": [
+        {
+          "id": "dance_yes",
+          "keywords": [
+            "yes",
+            "yeah",
+            "yep",
+            "dance",
+            "i can",
+            "i can dance",
+            "yes i can",
+            "want to dance"
+          ],
+          "patterns": [
+            "\\b(yes )?(i can|i want to) dance\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(yes )?(i can|i want to) dance\\b",
+            "\\byes i can\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(can|want to) dance\\b"
+          ],
+          "feedbackText": "Awesome moves! Great job!",
+          "feedbackAudioId": "m10_ok_dance"
+        },
+        {
+          "id": "dance_no",
+          "keywords": [
+            "no",
+            "nope",
+            "cannot",
+            "can not",
+            "no i cannot"
+          ],
+          "patterns": [
+            "\\b(no )?i cannot( dance)?\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bno i cannot( dance)?\\b"
+          ],
+          "feedbackText": "That's okay! Great job answering in English!",
+          "feedbackAudioId": "fb_q6_no"
+        }
+      ]
+    },
+    {
+      "id": "m10_q3_can_run",
+      "order": 3,
+      "visualType": "action_run",
+      "promptText": "Look how fast! What can you do?",
+      "promptAudioId": "m10_q3_prompt",
+      "exampleText": "I can run!",
+      "exampleAudioId": "m10_item_run",
+      "parentTipEs": "Puede decir \"I can run!\", \"I can jump!\", \"I can play!\" o la acción sola.",
+      "quickChoices": [
+        {
+          "label": "I can run!",
+          "spokenValue": "I can run",
+          "icon": "star"
+        },
+        {
+          "label": "I can jump!",
+          "spokenValue": "I can jump",
+          "icon": "jump"
+        },
+        {
+          "label": "I can play!",
+          "spokenValue": "I can play",
+          "icon": "smile"
+        }
+      ],
+      "rules": [
+        {
+          "id": "action_can_run",
+          "keywords": [
+            "run",
+            "jump",
+            "play",
+            "dance",
+            "swim",
+            "sing",
+            "fast"
+          ],
+          "patterns": [
+            "\\bi can [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi can (run|jump|play|dance|swim|sing)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bcan (run|jump|play|dance|swim|sing)\\b"
+          ],
+          "feedbackText": "Zoom! You are so fast! Super English!",
+          "feedbackAudioId": "m10_ok_run"
+        }
+      ]
+    },
+    {
+      "id": "m10_q4_swim_or_sing",
+      "order": 4,
+      "visualType": "action_swim",
+      "promptText": "Can you swim or sing?",
+      "promptAudioId": "m10_q4_prompt",
+      "exampleText": "I can swim!",
+      "exampleAudioId": "m10_q4_example",
+      "parentTipEs": "Acepta \"I can swim!\", \"I can sing!\", \"I want to swim!\", \"I can't swim\" o la palabra sola (swim / sing).",
+      "quickChoices": [
+        {
+          "label": "I can swim!",
+          "spokenValue": "I can swim",
+          "icon": "water"
+        },
+        {
+          "label": "I can sing!",
+          "spokenValue": "I can sing",
+          "icon": "smile"
+        },
+        {
+          "label": "I want to swim!",
+          "spokenValue": "I want to swim",
+          "icon": "star"
+        },
+        {
+          "label": "I can't swim",
+          "spokenValue": "I can't swim",
+          "icon": "wave"
+        }
+      ],
+      "rules": [
+        {
+          "id": "swim_sing_rule",
+          "keywords": [
+            "swim",
+            "sing",
+            "both",
+            "yes",
+            "no",
+            "cannot",
+            "can not",
+            "dance",
+            "play"
+          ],
+          "patterns": [
+            "\\bi (can|cannot|want to) (swim|sing)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi (can|cannot|want to) (swim|sing)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(can|want to) (swim|sing)\\b"
+          ],
+          "feedbackText": "Splash and sing! You are amazing!",
+          "feedbackAudioId": "m10_ok_swim"
+        }
+      ]
+    },
+    {
+      "id": "m10_q5_want_to_free",
+      "order": 5,
+      "visualType": "actions_group",
+      "promptText": "Tell Benny: what do you want to do right now?",
+      "promptAudioId": "m10_q5_prompt",
+      "exampleText": "I want to sing!",
+      "exampleAudioId": "m10_q5_example",
+      "parentTipEs": "Pregunta abierta para practicar \"I want to...\" con cualquier acción: play, jump, dance, run, swim, sing, eat, sleep.",
+      "quickChoices": [
+        {
+          "label": "I want to sing!",
+          "spokenValue": "I want to sing",
+          "icon": "smile"
+        },
+        {
+          "label": "I want to play!",
+          "spokenValue": "I want to play",
+          "icon": "star"
+        },
+        {
+          "label": "I want to run!",
+          "spokenValue": "I want to run",
+          "icon": "jump"
+        },
+        {
+          "label": "I want to dance!",
+          "spokenValue": "I want to dance",
+          "icon": "heart"
+        }
+      ],
+      "rules": [
+        {
+          "id": "action_free_want",
+          "keywords": [
+            "play",
+            "jump",
+            "dance",
+            "run",
+            "swim",
+            "sing",
+            "eat",
+            "sleep",
+            "draw",
+            "watch",
+            "read"
+          ],
+          "patterns": [
+            "\\bi (want to|can|like to) [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi want to (play|jump|dance|run|swim|sing|eat|sleep|draw|read)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant to [a-z]+"
+          ],
+          "feedbackText": "Yay! Let's do it! Fantastic English!",
+          "feedbackAudioId": "m10_ok_sing"
+        }
+      ]
+    }
+  ],
+  "helpBennyGame": {
+    "title": "Help Benny Choose the Action!",
+    "subtitleEs": "Escucha qué quiere hacer Benny y toca el dibujo de la acción correcta.",
+    "theme": "actions",
+    "promptAudioId": "m10_hb_prompt",
+    "promptText": "Listen to Benny and tap the action he wants to do!",
+    "doneAudioId": "m10_hb_done",
+    "doneText": "Let’s move! You helped Benny with every action!",
+    "rounds": [
+      {
+        "id": "m10_hb_1",
+        "sceneVisualType": "actions_group",
+        "sceneBadgeEs": "Acción 1",
+        "bennyPromptText": "I want to dance!",
+        "bennyPromptAudioId": "m10_hb_r1_p",
+        "helperTipEs": "Toca el dibujo de bailar (dance).",
+        "choices": [
+          {
+            "id": "a1_dan",
+            "label": "Dance",
+            "visualType": "action_dance",
+            "isCorrect": true
+          },
+          {
+            "id": "a1_swi",
+            "label": "Swim",
+            "visualType": "action_swim",
+            "isCorrect": false
+          },
+          {
+            "id": "a1_run",
+            "label": "Run",
+            "visualType": "action_run",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yay! I want to dance!",
+        "successAudioId": "m10_hb_r1_ok",
+        "retryText": "Try dance!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m10_hb_2",
+        "sceneVisualType": "weather_sunny",
+        "sceneBadgeEs": "Acción 2",
+        "bennyPromptText": "I want to swim!",
+        "bennyPromptAudioId": "m10_hb_r2_p",
+        "helperTipEs": "Toca el dibujo de nadar (swim).",
+        "choices": [
+          {
+            "id": "a2_sin",
+            "label": "Sing",
+            "visualType": "action_sing",
+            "isCorrect": false
+          },
+          {
+            "id": "a2_swi",
+            "label": "Swim",
+            "visualType": "action_swim",
+            "isCorrect": true
+          },
+          {
+            "id": "a2_pla",
+            "label": "Play",
+            "visualType": "action_play",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Splash! I want to swim!",
+        "successAudioId": "m10_hb_r2_ok",
+        "retryText": "Try swim!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m10_hb_3",
+        "sceneVisualType": "actions_group",
+        "sceneBadgeEs": "Acción 3",
+        "bennyPromptText": "I want to sing!",
+        "bennyPromptAudioId": "m10_hb_r3_p",
+        "helperTipEs": "Toca el dibujo de cantar (sing).",
+        "choices": [
+          {
+            "id": "a3_sin",
+            "label": "Sing",
+            "visualType": "action_sing",
+            "isCorrect": true
+          },
+          {
+            "id": "a3_run",
+            "label": "Run",
+            "visualType": "action_run",
+            "isCorrect": false
+          },
+          {
+            "id": "a3_dan",
+            "label": "Dance",
+            "visualType": "action_dance",
+            "isCorrect": false
+          }
+        ],
+        "successText": "La la la! I want to sing!",
+        "successAudioId": "m10_hb_r3_ok",
+        "retryText": "Try sing!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m10_hb_4",
+        "sceneVisualType": "actions_group",
+        "sceneBadgeEs": "Acción 4",
+        "bennyPromptText": "I want to run!",
+        "bennyPromptAudioId": "m10_hb_r4_p",
+        "helperTipEs": "Toca el dibujo de correr (run).",
+        "choices": [
+          {
+            "id": "a4_swi",
+            "label": "Swim",
+            "visualType": "action_swim",
+            "isCorrect": false
+          },
+          {
+            "id": "a4_pla",
+            "label": "Play",
+            "visualType": "action_play",
+            "isCorrect": false
+          },
+          {
+            "id": "a4_run",
+            "label": "Run",
+            "visualType": "action_run",
+            "isCorrect": true
+          }
+        ],
+        "successText": "Zoom! I want to run!",
+        "successAudioId": "m10_hb_r4_ok",
+        "retryText": "Try run!",
+        "retryAudioId": "retry_try_again"
+      }
+    ]
+  },
+  "askBenny": {
+    "title": "Ask Benny: What do you want to do?",
+    "subtitleEs": "Invita a Benny a jugar usando la pregunta en inglés.",
+    "promptAudioId": "m10_ask_prompt",
+    "promptText": "Your turn! Ask Benny: Do you want to play?",
+    "targetQuestionText": "Do you want to play?",
+    "targetQuestionAudioId": "m10_q1_prompt",
+    "parentTipEs": "Toca «Escuchar modelo» y dile a Benny: «Do you want to play?». También cuenta «Want to play?» o «Play».",
+    "visualType": "actions_group",
+    "rules": [
+      {
+        "id": "ask_m10_play",
+        "keywords": [
+          "do you want to play",
+          "want to play",
+          "you play",
+          "play",
+          "dance",
+          "swim"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bdo you want to play\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(want to play|do you want|you play)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "ask_great_question"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m10_ask_r1",
+        "text": "Yes! I want to dance!",
+        "audioId": "m10_ask_r1",
+        "visualType": "action_dance",
+        "badgeEs": "¡Bailar!"
+      },
+      {
+        "id": "m10_ask_r2",
+        "text": "Yes! I want to swim!",
+        "audioId": "m10_ask_r2",
+        "visualType": "action_swim",
+        "badgeEs": "¡Nadar!"
+      },
+      {
+        "id": "m10_ask_r3",
+        "text": "Yes! I want to sing!",
+        "audioId": "m10_ask_r3",
+        "visualType": "action_sing",
+        "badgeEs": "¡Cantar!"
+      }
+    ],
+    "doneAudioId": "m10_ask_done",
+    "doneText": "Amazing energy! Great asking!"
+  }
+}

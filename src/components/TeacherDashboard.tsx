@@ -5,6 +5,7 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
   Copy,
   Download,
@@ -57,6 +58,10 @@ import {
   updateClassGroup,
 } from '../services/classGroupsService';
 import {
+  subscribeAllStudentEvaluations,
+  subscribeAssignedStudentEvaluations,
+} from '../services/evaluationsService';
+import {
   subscribeAllStudentProgress,
   subscribeAssignedStudentProgress,
 } from '../services/studentProgressService';
@@ -82,8 +87,10 @@ import type {
   SubmissionAnswerDoc,
   TeacherReviewStatus,
 } from '../types/submissions';
+import type { StudentEvaluationDoc } from '../types/evaluations';
 import { LessonMediaHub } from './LessonVideoCard';
 import { TeacherClassesCatalogTab } from './TeacherClassesCatalogTab';
+import { TeacherEvaluationsTab } from './TeacherEvaluationsTab';
 import { TeacherGroupsTab } from './TeacherGroupsTab';
 import { TeacherLiveClassTab } from './TeacherLiveClassTab';
 import { TeacherProgressTab } from './TeacherProgressTab';
@@ -118,7 +125,7 @@ export function TeacherDashboard({
     isPrimaryAdmin || (invitedTeacherProfile?.canAccessLiveClass ?? true);
 
   const [activeTab, setActiveTab] = useState<
-    'classes' | 'groups' | 'live_class' | 'staff' | 'progress' | 'grades' | 'videos'
+    'classes' | 'groups' | 'evaluations' | 'live_class' | 'staff' | 'progress' | 'grades' | 'videos'
   >(isClassesOnlyTeacher ? 'classes' : 'groups');
 
   // Primary Admin customizable display name
@@ -139,6 +146,9 @@ export function TeacherDashboard({
 
   const [studentProgressItems, setStudentProgressItems] = useState<StudentProgressDoc[]>([]);
   const [loadingProgress, setLoadingProgress] = useState(false);
+
+  const [evaluationsList, setEvaluationsList] = useState<StudentEvaluationDoc[]>([]);
+  const [loadingEvaluations, setLoadingEvaluations] = useState(false);
 
   const [submissions, setSubmissions] = useState<StudentSubmissionDoc[]>([]);
   const [loadingList, setLoadingList] = useState(false);
@@ -259,9 +269,6 @@ export function TeacherDashboard({
       return;
     }
     if (!isPrimaryAdmin && (activeTab === 'staff' || activeTab === 'videos')) {
-      setActiveTab('groups');
-    }
-    if (isPrimaryAdmin && activeTab === 'classes') {
       setActiveTab('groups');
     }
   }, [isPrimaryAdmin, isClassesOnlyTeacher, canAccessLiveClass, activeTab]);
@@ -403,6 +410,37 @@ export function TeacherDashboard({
         );
 
     return () => unsubscribeProgress();
+  }, [authReady, user, isTeacher, isPrimaryAdmin, isClassesOnlyTeacher]);
+
+  useEffect(() => {
+    if (!authReady || !user || !isTeacher || isClassesOnlyTeacher) {
+      setEvaluationsList([]);
+      return;
+    }
+
+    setLoadingEvaluations(true);
+    const unsubscribeEvaluations = isPrimaryAdmin
+      ? subscribeAllStudentEvaluations(
+          (items) => {
+            setEvaluationsList(items);
+            setLoadingEvaluations(false);
+          },
+          () => {
+            setLoadingEvaluations(false);
+          },
+        )
+      : subscribeAssignedStudentEvaluations(
+          user.uid,
+          (items) => {
+            setEvaluationsList(items);
+            setLoadingEvaluations(false);
+          },
+          () => {
+            setLoadingEvaluations(false);
+          },
+        );
+
+    return () => unsubscribeEvaluations();
   }, [authReady, user, isTeacher, isPrimaryAdmin, isClassesOnlyTeacher]);
 
   useEffect(() => {
@@ -964,20 +1002,7 @@ export function TeacherDashboard({
 
       {/* Main Dashboard Section Tabs */}
       <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F2ECF8] rounded-2xl">
-        {isClassesOnlyTeacher ? (
-          <button
-            type="button"
-            onClick={() => setActiveTab('classes')}
-            className={`min-h-[42px] px-4 py-2 rounded-xl font-display text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap ${
-              activeTab === 'classes'
-                ? 'bg-white text-[#2A1442] shadow-xs'
-                : 'text-[#594372] hover:text-[#2A1442]'
-            }`}
-          >
-            <BookOpen className="w-4 h-4 text-[#663399]" aria-hidden="true" />
-            Clases y Actividades
-          </button>
-        ) : (
+        {!isClassesOnlyTeacher && (
           <button
             type="button"
             onClick={() => setActiveTab('groups')}
@@ -993,6 +1018,19 @@ export function TeacherDashboard({
               : `Mis Grupos (${classGroups.length})`}
           </button>
         )}
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('classes')}
+          className={`min-h-[42px] px-4 py-2 rounded-xl font-display text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap ${
+            activeTab === 'classes'
+              ? 'bg-white text-[#2A1442] shadow-xs'
+              : 'text-[#594372] hover:text-[#2A1442]'
+          }`}
+        >
+          <BookOpen className="w-4 h-4 text-[#663399]" aria-hidden="true" />
+          Lecciones y Actividades
+        </button>
 
         {canAccessLiveClass && (
           <button
@@ -1042,6 +1080,21 @@ export function TeacherDashboard({
         {!isClassesOnlyTeacher && (
           <button
             type="button"
+            onClick={() => setActiveTab('evaluations')}
+            className={`min-h-[42px] px-4 py-2 rounded-xl font-display text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap ${
+              activeTab === 'evaluations'
+                ? 'bg-white text-[#2A1442] shadow-xs'
+                : 'text-[#594372] hover:text-[#2A1442]'
+            }`}
+          >
+            <ClipboardCheck className="w-4 h-4 text-[#663399]" aria-hidden="true" />
+            Evaluaciones ({evaluationsList.length})
+          </button>
+        )}
+
+        {!isClassesOnlyTeacher && (
+          <button
+            type="button"
             onClick={() => setActiveTab('grades')}
             className={`min-h-[42px] px-4 py-2 rounded-xl font-display text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap ${
               activeTab === 'grades'
@@ -1070,12 +1123,16 @@ export function TeacherDashboard({
         )}
       </div>
 
-      {/* TAB 0 (Classes-Only Teachers): Authorized Classes & Activities Catalog */}
-      {isClassesOnlyTeacher && activeTab === 'classes' ? (
+      {/* TAB: Lessons & Activities Catalog (available to Primary Admin, group teachers, and classes-only teachers) */}
+      {activeTab === 'classes' ? (
         <TeacherClassesCatalogTab
-          teacherDisplayName={invitedTeacherProfile?.displayName || 'Maestra'}
+          teacherDisplayName={
+            isPrimaryAdmin ? adminDisplayName : invitedTeacherProfile?.displayName || 'Maestra'
+          }
           allowedPrograms={
-            invitedTeacherProfile?.allowedPrograms || ['honeybees', 'explorers', 'royals']
+            isPrimaryAdmin
+              ? ['honeybees', 'explorers', 'royals']
+              : invitedTeacherProfile?.allowedPrograms || ['honeybees', 'explorers', 'royals']
           }
           canAccessLiveClass={canAccessLiveClass}
           manifest={manifest}
@@ -1117,6 +1174,15 @@ export function TeacherDashboard({
           items={studentProgressItems}
           groups={classGroups}
           loading={loadingProgress}
+          canDelete={isPrimaryAdmin}
+        />
+      ) : activeTab === 'evaluations' && !isClassesOnlyTeacher ? (
+        <TeacherEvaluationsTab
+          evaluations={evaluationsList}
+          students={studentProgressItems}
+          groups={classGroups}
+          loading={loadingEvaluations}
+          defaultTeacherName={isPrimaryAdmin ? adminDisplayName : invitedTeacherProfile?.displayName}
           canDelete={isPrimaryAdmin}
         />
       ) : activeTab === 'videos' && isPrimaryAdmin ? (

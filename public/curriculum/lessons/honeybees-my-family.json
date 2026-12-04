@@ -1,0 +1,449 @@
+{
+  "id": "honeybees-my-family",
+  "moduleId": "honeybees-module-1",
+  "week": 5,
+  "title": "HoneyBees — My Family",
+  "subtitle": "Happy English · Meet and introduce your family with Benny!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Presentar integrantes de su familia mediante imágenes y expresión oral usando This is my...",
+  "mainChunks": [
+    "This is my..."
+  ],
+  "priorKnowledgeRecycled": [
+    "My name is...",
+    "I have...",
+    "I like..."
+  ],
+  "presencialSequenceHintEs": "Ideal después de mostrar una foto o dibujo familiar en el salón diciendo This is my...",
+  "onlineSequenceHintEs": "Perfecto como práctica previa o posterior al 'Show your family photo' en Online LIVE.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "m05_welcome",
+  "welcomeText": "Hello! Today let's meet your family and say This is my!",
+  "completionAudioId": "m05_complete",
+  "completionText": "Wonderful! Your family is so special. Great job saying This is my!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "listenMatch": {
+    "title": "Listen & Match: My Family!",
+    "subtitleEs": "Escucha a Benny presentar a cada familiar y toca el dibujo correcto.",
+    "promptAudioId": "m05_match_prompt",
+    "promptText": "Listen carefully and tap the family member!",
+    "retryAudioId": "retry_try_again",
+    "retryText": "Let's try again!",
+    "doneAudioId": "m05_match_done",
+    "doneText": "Yay! You matched the whole family!",
+    "items": [
+      {
+        "id": "m05_mom",
+        "label": "Mom",
+        "spokenSentence": "This is my mom!",
+        "audioId": "m05_item_mom",
+        "successAudioId": "m05_ok_mom",
+        "successText": "Yay! This is my mom!",
+        "visualType": "family_mom"
+      },
+      {
+        "id": "m05_dad",
+        "label": "Dad",
+        "spokenSentence": "This is my dad!",
+        "audioId": "m05_item_dad",
+        "successAudioId": "m05_ok_dad",
+        "successText": "Awesome! This is my dad!",
+        "visualType": "family_dad"
+      },
+      {
+        "id": "m05_brother",
+        "label": "Brother",
+        "spokenSentence": "This is my brother!",
+        "audioId": "m05_item_brother",
+        "successAudioId": "m05_ok_brother",
+        "successText": "Cool! This is my brother!",
+        "visualType": "family_brother"
+      },
+      {
+        "id": "m05_sister",
+        "label": "Sister",
+        "spokenSentence": "This is my sister!",
+        "audioId": "m05_item_sister",
+        "successAudioId": "m05_ok_sister",
+        "successText": "Sweet! This is my sister!",
+        "visualType": "family_sister"
+      },
+      {
+        "id": "m05_grandma",
+        "label": "Grandma",
+        "spokenSentence": "This is my grandma!",
+        "audioId": "m05_item_grandma",
+        "successAudioId": "m05_ok_grandma",
+        "successText": "Wonderful! This is my grandma!",
+        "visualType": "family_grandma"
+      },
+      {
+        "id": "m05_grandpa",
+        "label": "Grandpa",
+        "spokenSentence": "This is my grandpa!",
+        "audioId": "m05_item_grandpa",
+        "successAudioId": "m05_ok_grandpa",
+        "successText": "Super! This is my grandpa!",
+        "visualType": "family_grandpa"
+      }
+    ]
+  },
+  "memoryGame": {
+    "title": "Family Memory Match!",
+    "subtitleEs": "Voltea dos tarjetas iguales y escucha cómo se presenta cada integrante de la familia.",
+    "promptAudioId": "m05_mem_prompt",
+    "promptText": "Find the matching family pairs!",
+    "matchAudioId": "m05_mem_match",
+    "matchText": "Great match!",
+    "doneAudioId": "m05_mem_done",
+    "doneText": "Amazing memory! You found all the family pairs!",
+    "pairs": [
+      {
+        "id": "mem_mom",
+        "label": "Mom",
+        "spokenSentence": "This is my mom!",
+        "audioId": "m05_item_mom",
+        "visualType": "family_mom"
+      },
+      {
+        "id": "mem_dad",
+        "label": "Dad",
+        "spokenSentence": "This is my dad!",
+        "audioId": "m05_item_dad",
+        "visualType": "family_dad"
+      },
+      {
+        "id": "mem_brother",
+        "label": "Brother",
+        "spokenSentence": "This is my brother!",
+        "audioId": "m05_item_brother",
+        "visualType": "family_brother"
+      },
+      {
+        "id": "mem_grandma",
+        "label": "Grandma",
+        "spokenSentence": "This is my grandma!",
+        "audioId": "m05_item_grandma",
+        "visualType": "family_grandma"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m05_q1_mom",
+      "order": 1,
+      "visualType": "family_mom",
+      "promptText": "Look at the picture! Who is this?",
+      "promptAudioId": "m05_q1_prompt",
+      "exampleText": "This is my mom!",
+      "exampleAudioId": "m05_item_mom",
+      "parentTipEs": "Anima a tu peque a decir la frase completa \"This is my mom!\" o \"My mom\" / \"Mom\".",
+      "quickChoices": [
+        {
+          "label": "This is my mom!",
+          "spokenValue": "This is my mom",
+          "icon": "heart"
+        },
+        {
+          "label": "My mom",
+          "spokenValue": "My mom",
+          "icon": "smile"
+        },
+        {
+          "label": "Mom",
+          "spokenValue": "Mom",
+          "icon": "star"
+        }
+      ],
+      "rules": [
+        {
+          "id": "family_mom_rule",
+          "keywords": [
+            "mom",
+            "mommy",
+            "mum",
+            "mummy",
+            "mother",
+            "mama"
+          ],
+          "patterns": [
+            "\\bthis is my (mom|mommy|mum|mummy|mother)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bthis is my (mom|mommy|mum|mummy|mother)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(my|is my) (mom|mommy|mum|mother)\\b"
+          ],
+          "feedbackText": "Yay! Hello, Mom! Great job!",
+          "feedbackAudioId": "m05_fb_q1"
+        }
+      ]
+    },
+    {
+      "id": "m05_q2_dad",
+      "order": 2,
+      "visualType": "family_dad",
+      "promptText": "Look! Who is this?",
+      "promptAudioId": "m05_q2_prompt",
+      "exampleText": "This is my dad!",
+      "exampleAudioId": "m05_item_dad",
+      "parentTipEs": "Respuestas válidas: \"This is my dad!\", \"This is my daddy!\", \"My dad\" o \"Dad\".",
+      "quickChoices": [
+        {
+          "label": "This is my dad!",
+          "spokenValue": "This is my dad",
+          "icon": "star"
+        },
+        {
+          "label": "My dad",
+          "spokenValue": "My dad",
+          "icon": "smile"
+        },
+        {
+          "label": "Dad",
+          "spokenValue": "Dad",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "family_dad_rule",
+          "keywords": [
+            "dad",
+            "daddy",
+            "father",
+            "papa"
+          ],
+          "patterns": [
+            "\\bthis is my (dad|daddy|father)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bthis is my (dad|daddy|father)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(my|is my) (dad|daddy|father)\\b"
+          ],
+          "feedbackText": "Awesome! Hello, Dad!",
+          "feedbackAudioId": "m05_fb_q2"
+        }
+      ]
+    },
+    {
+      "id": "m05_q3_brother",
+      "order": 3,
+      "visualType": "family_brother",
+      "promptText": "Who is this boy?",
+      "promptAudioId": "m05_q3_prompt",
+      "exampleText": "This is my brother!",
+      "exampleAudioId": "m05_item_brother",
+      "parentTipEs": "Anima a tu peque a decir \"This is my brother!\" o \"Brother\".",
+      "quickChoices": [
+        {
+          "label": "This is my brother!",
+          "spokenValue": "This is my brother",
+          "icon": "star"
+        },
+        {
+          "label": "My brother",
+          "spokenValue": "My brother",
+          "icon": "smile"
+        },
+        {
+          "label": "Brother",
+          "spokenValue": "Brother",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "family_brother_rule",
+          "keywords": [
+            "brother",
+            "baby brother",
+            "big brother",
+            "little brother"
+          ],
+          "patterns": [
+            "\\bthis is my (big |little |baby )?brother\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bthis is my (big |little |baby )?brother\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bmy (big |little |baby )?brother\\b"
+          ],
+          "feedbackText": "Super! This is my brother!",
+          "feedbackAudioId": "m05_fb_q3"
+        }
+      ]
+    },
+    {
+      "id": "m05_q4_sister",
+      "order": 4,
+      "visualType": "family_sister",
+      "promptText": "Who is this girl?",
+      "promptAudioId": "m05_q4_prompt",
+      "exampleText": "This is my sister!",
+      "exampleAudioId": "m05_item_sister",
+      "parentTipEs": "Anima a tu peque a decir \"This is my sister!\" o \"Sister\".",
+      "quickChoices": [
+        {
+          "label": "This is my sister!",
+          "spokenValue": "This is my sister",
+          "icon": "heart"
+        },
+        {
+          "label": "My sister",
+          "spokenValue": "My sister",
+          "icon": "smile"
+        },
+        {
+          "label": "Sister",
+          "spokenValue": "Sister",
+          "icon": "star"
+        }
+      ],
+      "rules": [
+        {
+          "id": "family_sister_rule",
+          "keywords": [
+            "sister",
+            "baby sister",
+            "big sister",
+            "little sister"
+          ],
+          "patterns": [
+            "\\bthis is my (big |little |baby )?sister\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bthis is my (big |little |baby )?sister\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bmy (big |little |baby )?sister\\b"
+          ],
+          "feedbackText": "Sweet! This is my sister!",
+          "feedbackAudioId": "m05_fb_q4"
+        }
+      ]
+    },
+    {
+      "id": "m05_q5_grandparents_family",
+      "order": 5,
+      "visualType": "family_group",
+      "promptText": "Tell Benny about your family! Who do you have?",
+      "promptAudioId": "m05_q5_prompt",
+      "exampleText": "This is my grandma and my grandpa!",
+      "exampleAudioId": "m05_q5_example",
+      "parentTipEs": "Pregunta libre y significativa: puede presentar a cualquier persona de su familia real (\"This is my grandma\", \"This is my grandpa\", \"I have a mom\", \"This is my family\").",
+      "quickChoices": [
+        {
+          "label": "This is my grandma!",
+          "spokenValue": "This is my grandma",
+          "icon": "heart"
+        },
+        {
+          "label": "This is my grandpa!",
+          "spokenValue": "This is my grandpa",
+          "icon": "star"
+        },
+        {
+          "label": "This is my family!",
+          "spokenValue": "This is my family",
+          "icon": "smile"
+        },
+        {
+          "label": "I have a mom and dad!",
+          "spokenValue": "I have a mom and dad",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "family_open_rule",
+          "keywords": [
+            "grandma",
+            "grandmother",
+            "nana",
+            "grandpa",
+            "grandfather",
+            "family",
+            "mom",
+            "mommy",
+            "dad",
+            "daddy",
+            "brother",
+            "sister",
+            "baby"
+          ],
+          "patterns": [
+            "\\b(this is my|i have a|i have) [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(this is my|i have a|i have) (grandma|grandpa|grandmother|grandfather|family|mom|dad|brother|sister)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bmy (grandma|grandpa|family|mom|dad|brother|sister)\\b"
+          ],
+          "feedbackText": "I love your family! You spoke so beautifully!",
+          "feedbackAudioId": "m05_fb_q5"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny: Who is this?",
+    "subtitleEs": "¡Ahora tú le preguntas a Benny quién aparece en su foto familiar!",
+    "promptAudioId": "m05_ask_prompt",
+    "promptText": "Your turn! Ask Benny: Who is this?",
+    "targetQuestionText": "Who is this?",
+    "targetQuestionAudioId": "m05_ask_q",
+    "parentTipEs": "Anima a tu peque a preguntar \"Who is this?\" para que Benny le presente a su mamá, papá y hermana.",
+    "visualType": "family_group",
+    "rules": [
+      {
+        "id": "ask_who_is_this",
+        "keywords": [
+          "who is this",
+          "who is",
+          "who",
+          "this"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwho is (this|that|it)\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bwho (is|this)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "m05_ask_r1"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m05_ask_r1",
+        "text": "This is my mom!",
+        "audioId": "m05_ask_r1",
+        "visualType": "family_mom",
+        "badgeEs": "Mamá"
+      },
+      {
+        "id": "m05_ask_r2",
+        "text": "This is my dad!",
+        "audioId": "m05_ask_r2",
+        "visualType": "family_dad",
+        "badgeEs": "Papá"
+      },
+      {
+        "id": "m05_ask_r3",
+        "text": "This is my sister!",
+        "audioId": "m05_ask_r3",
+        "visualType": "family_sister",
+        "badgeEs": "Hermana"
+      }
+    ],
+    "doneAudioId": "m05_ask_done",
+    "doneText": "Wonderful! You met Benny’s family!"
+  }
+}

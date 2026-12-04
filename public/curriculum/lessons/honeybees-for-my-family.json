@@ -1,0 +1,549 @@
+{
+  "id": "honeybees-for-my-family",
+  "moduleId": "honeybees-module-1",
+  "week": 9,
+  "title": "HoneyBees — It's for My Family",
+  "subtitle": "Happy English · Pick special gifts and say who they are for!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Seleccionar un objeto o regalo para un integrante de su familia y comunicar para quién es usando It's for my...",
+  "mainChunks": [
+    "It's for my..."
+  ],
+  "priorKnowledgeRecycled": [
+    "Familia (mom, dad, brother, sister, grandma, grandpa)",
+    "Juguetes y objetos",
+    "This is my...",
+    "Thank you"
+  ],
+  "presencialSequenceHintEs": "Ideal después de armar tarjetas de regalo o bolsas sorpresa en clase presencial diciendo It's for my...",
+  "onlineSequenceHintEs": "Muy efectivo que el alumno elija un objeto en casa frente a la cámara y diga para quién es.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "m09_welcome",
+  "welcomeText": "Hello! Let's pick special gifts for your family and say It's for my!",
+  "completionAudioId": "m09_complete",
+  "completionText": "How sweet! Your family will love your gifts. Amazing job saying It's for my!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "routineBuilder": {
+    "title": "Pick Gifts for Your Family!",
+    "subtitleEs": "Elige 2 o 3 regalos para tu familia. Luego dile a Benny para quién es cada regalo usando “It's for my…”.",
+    "promptAudioId": "m09_pick_prompt",
+    "promptText": "Tap two or three gifts to put in your family gift bag!",
+    "minSteps": 2,
+    "maxSteps": 3,
+    "stepLabel": "Step 2",
+    "stripTitle": "My Family Gifts",
+    "hearAllLabel": "Hear my gifts",
+    "cueStripTitle": "My Gifts · Toca un regalo para escucharlo",
+    "cards": [
+      {
+        "id": "gift_teddy",
+        "label": "Teddy bear",
+        "spokenPhrase": "A teddy bear! It's for my family!",
+        "audioId": "m09_gift_teddy",
+        "visualType": "toy_teddy_bear"
+      },
+      {
+        "id": "gift_ball",
+        "label": "Ball",
+        "spokenPhrase": "A ball! It's for my brother!",
+        "audioId": "m09_gift_ball",
+        "visualType": "toy_ball"
+      },
+      {
+        "id": "gift_hat",
+        "label": "Hat",
+        "spokenPhrase": "A hat! It's for my dad!",
+        "audioId": "m09_gift_hat",
+        "visualType": "hat"
+      },
+      {
+        "id": "gift_doll",
+        "label": "Doll",
+        "spokenPhrase": "A doll! It's for my sister!",
+        "audioId": "m09_gift_doll",
+        "visualType": "toy_doll"
+      },
+      {
+        "id": "gift_robot",
+        "label": "Robot",
+        "spokenPhrase": "A robot! It's for my grandpa!",
+        "audioId": "m09_gift_robot",
+        "visualType": "toy_robot"
+      },
+      {
+        "id": "gift_umbrella",
+        "label": "Umbrella",
+        "spokenPhrase": "An umbrella! It's for my mom!",
+        "audioId": "m09_gift_umbrella",
+        "visualType": "umbrella"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m09_q1_gift_mom",
+      "order": 1,
+      "visualType": "family_mom",
+      "promptText": "Look at this pretty gift! Who is it for?",
+      "promptAudioId": "m09_q1_prompt",
+      "exampleText": "It's for my mom!",
+      "exampleAudioId": "m09_item_for_mom",
+      "parentTipEs": "Anima a tu peque a decir \"It's for my mom!\" o \"For my mom\" / \"Mom\".",
+      "quickChoices": [
+        {
+          "label": "It's for my mom!",
+          "spokenValue": "It's for my mom",
+          "icon": "heart"
+        },
+        {
+          "label": "For my mom!",
+          "spokenValue": "For my mom",
+          "icon": "smile"
+        },
+        {
+          "label": "Mom!",
+          "spokenValue": "Mom",
+          "icon": "star"
+        }
+      ],
+      "rules": [
+        {
+          "id": "for_mom_rule",
+          "keywords": [
+            "mom",
+            "mommy",
+            "mum",
+            "mother",
+            "for my mom",
+            "it is for my mom"
+          ],
+          "patterns": [
+            "\\b(it is )?for my (mom|mommy|mum|mother)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit is for my (mom|mommy|mum|mother)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bfor (my )?(mom|mommy|mum|mother)\\b"
+          ],
+          "feedbackText": "Aww! Mom will love it! Great job!",
+          "feedbackAudioId": "m09_ok_for_mom"
+        }
+      ]
+    },
+    {
+      "id": "m09_q2_gift_dad",
+      "order": 2,
+      "visualType": "family_dad",
+      "promptText": "Look at this cool gift! Who is it for?",
+      "promptAudioId": "m09_q2_prompt",
+      "exampleText": "It's for my dad!",
+      "exampleAudioId": "m09_item_for_dad",
+      "parentTipEs": "Puede decir \"It's for my dad!\", \"For my dad!\" o \"Dad\".",
+      "quickChoices": [
+        {
+          "label": "It's for my dad!",
+          "spokenValue": "It's for my dad",
+          "icon": "star"
+        },
+        {
+          "label": "For my dad!",
+          "spokenValue": "For my dad",
+          "icon": "smile"
+        },
+        {
+          "label": "Dad!",
+          "spokenValue": "Dad",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "for_dad_rule",
+          "keywords": [
+            "dad",
+            "daddy",
+            "father",
+            "for my dad",
+            "it is for my dad"
+          ],
+          "patterns": [
+            "\\b(it is )?for my (dad|daddy|father)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit is for my (dad|daddy|father)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bfor my (dad|daddy|father)\\b"
+          ],
+          "feedbackText": "Awesome! Dad is going to smile so big!",
+          "feedbackAudioId": "m09_ok_for_dad"
+        }
+      ]
+    },
+    {
+      "id": "m09_q3_gift_sister",
+      "order": 3,
+      "visualType": "family_sister",
+      "promptText": "Who is this special toy for?",
+      "promptAudioId": "m09_q3_prompt",
+      "exampleText": "It's for my sister!",
+      "exampleAudioId": "m09_item_for_sister",
+      "parentTipEs": "Anima a tu peque a responder \"It's for my sister!\" o mencionar a otro familiar si prefiere.",
+      "quickChoices": [
+        {
+          "label": "It's for my sister!",
+          "spokenValue": "It's for my sister",
+          "icon": "heart"
+        },
+        {
+          "label": "It's for my grandma!",
+          "spokenValue": "It's for my grandma",
+          "icon": "smile"
+        },
+        {
+          "label": "Sister!",
+          "spokenValue": "Sister",
+          "icon": "star"
+        }
+      ],
+      "rules": [
+        {
+          "id": "for_sister_rule",
+          "keywords": [
+            "sister",
+            "grandma",
+            "mom",
+            "brother",
+            "dad",
+            "grandpa",
+            "family",
+            "friend"
+          ],
+          "patterns": [
+            "\\b(it is )?for my [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit is for my (sister|grandma|mom|brother|dad|grandpa|family|friend)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bfor my [a-z]+"
+          ],
+          "feedbackText": "Yay! That is such a kind gift!",
+          "feedbackAudioId": "m09_ok_for_sister"
+        }
+      ]
+    },
+    {
+      "id": "m09_q4_gift_brother",
+      "order": 4,
+      "visualType": "family_brother",
+      "promptText": "Who is this fun ball for?",
+      "promptAudioId": "m09_q4_prompt",
+      "exampleText": "It's for my brother!",
+      "exampleAudioId": "m09_item_for_brother",
+      "parentTipEs": "Respuestas válidas: \"It's for my brother!\", \"For my brother!\", \"Brother\" o cualquier familiar.",
+      "quickChoices": [
+        {
+          "label": "It's for my brother!",
+          "spokenValue": "It's for my brother",
+          "icon": "star"
+        },
+        {
+          "label": "It's for my grandpa!",
+          "spokenValue": "It's for my grandpa",
+          "icon": "smile"
+        },
+        {
+          "label": "Brother!",
+          "spokenValue": "Brother",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "for_brother_rule",
+          "keywords": [
+            "brother",
+            "grandpa",
+            "dad",
+            "sister",
+            "mom",
+            "grandma",
+            "family",
+            "friend"
+          ],
+          "patterns": [
+            "\\b(it is )?for my [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit is for my (brother|grandpa|dad|sister|mom|grandma|family|friend)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bfor my [a-z]+"
+          ],
+          "feedbackText": "Super! It's for my brother! Great English!",
+          "feedbackAudioId": "m09_ok_for_brother"
+        }
+      ]
+    },
+    {
+      "id": "m09_q5_your_gift_choice",
+      "order": 5,
+      "visualType": "gift_for_family",
+      "promptText": "Look at your gift bag! Who is your gift for?",
+      "promptAudioId": "m09_q5_prompt",
+      "exampleText": "It's for my grandma!",
+      "exampleAudioId": "m09_q5_example",
+      "parentTipEs": "Pregunta personal: que elija a su persona favorita de la familia y diga \"It's for my grandma!\", \"It's for my grandpa!\", \"It's for my mom!\", etc.",
+      "quickChoices": [
+        {
+          "label": "It's for my grandma!",
+          "spokenValue": "It's for my grandma",
+          "icon": "heart"
+        },
+        {
+          "label": "It's for my grandpa!",
+          "spokenValue": "It's for my grandpa",
+          "icon": "star"
+        },
+        {
+          "label": "It's for my mom!",
+          "spokenValue": "It's for my mom",
+          "icon": "smile"
+        },
+        {
+          "label": "It's for my family!",
+          "spokenValue": "It's for my family",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "for_family_open_rule",
+          "keywords": [
+            "grandma",
+            "grandpa",
+            "grandmother",
+            "grandfather",
+            "mom",
+            "mommy",
+            "dad",
+            "daddy",
+            "brother",
+            "sister",
+            "family",
+            "baby",
+            "friend"
+          ],
+          "patterns": [
+            "\\b(it is )?for my [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit is for my (grandma|grandpa|grandmother|grandfather|mom|dad|brother|sister|family|baby|friend)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bfor my [a-z]+"
+          ],
+          "feedbackText": "What a big, generous heart! Wonderful English!",
+          "feedbackAudioId": "m09_fb_q5"
+        }
+      ]
+    }
+  ],
+  "helpBennyGame": {
+    "title": "Benny’s Gift Delivery!",
+    "subtitleEs": "Escucha para quién es cada regalo y toca al integrante de la familia correcto.",
+    "theme": "gifts",
+    "promptAudioId": "m09_hb_prompt",
+    "promptText": "Help Benny deliver each gift to the right person in the family!",
+    "doneAudioId": "m09_hb_done",
+    "doneText": "Every gift is delivered! You are so kind!",
+    "rounds": [
+      {
+        "id": "m09_hb_1",
+        "sceneVisualType": "gift_box",
+        "sceneBadgeEs": "Regalo 1",
+        "bennyPromptText": "It's for my mom!",
+        "bennyPromptAudioId": "m09_hb_r1_p",
+        "helperTipEs": "Toca a mamá (Mom) para entregarle el regalo.",
+        "choices": [
+          {
+            "id": "g1_mom",
+            "label": "Mom",
+            "visualType": "family_mom",
+            "isCorrect": true
+          },
+          {
+            "id": "g1_dad",
+            "label": "Dad",
+            "visualType": "family_dad",
+            "isCorrect": false
+          },
+          {
+            "id": "g1_bro",
+            "label": "Brother",
+            "visualType": "family_brother",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yay! It's for my mom!",
+        "successAudioId": "m09_hb_r1_ok",
+        "retryText": "Try Mom!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m09_hb_2",
+        "sceneVisualType": "toy_car",
+        "sceneBadgeEs": "Regalo 2",
+        "bennyPromptText": "It's for my dad!",
+        "bennyPromptAudioId": "m09_hb_r2_p",
+        "helperTipEs": "Toca a papá (Dad) para entregarle su sorpresa.",
+        "choices": [
+          {
+            "id": "g2_sis",
+            "label": "Sister",
+            "visualType": "family_sister",
+            "isCorrect": false
+          },
+          {
+            "id": "g2_dad",
+            "label": "Dad",
+            "visualType": "family_dad",
+            "isCorrect": true
+          },
+          {
+            "id": "g2_gma",
+            "label": "Grandma",
+            "visualType": "family_grandma",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yay! It's for my dad!",
+        "successAudioId": "m09_hb_r2_ok",
+        "retryText": "Try Dad!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m09_hb_3",
+        "sceneVisualType": "toy_doll",
+        "sceneBadgeEs": "Regalo 3",
+        "bennyPromptText": "It's for my sister!",
+        "bennyPromptAudioId": "m09_hb_r3_p",
+        "helperTipEs": "Toca a la hermana (Sister).",
+        "choices": [
+          {
+            "id": "g3_sis",
+            "label": "Sister",
+            "visualType": "family_sister",
+            "isCorrect": true
+          },
+          {
+            "id": "g3_gpa",
+            "label": "Grandpa",
+            "visualType": "family_grandpa",
+            "isCorrect": false
+          },
+          {
+            "id": "g3_mom",
+            "label": "Mom",
+            "visualType": "family_mom",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yay! It's for my sister!",
+        "successAudioId": "m09_hb_r3_ok",
+        "retryText": "Try Sister!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m09_hb_4",
+        "sceneVisualType": "hat",
+        "sceneBadgeEs": "Regalo 4",
+        "bennyPromptText": "It's for my grandpa!",
+        "bennyPromptAudioId": "m09_hb_r4_p",
+        "helperTipEs": "Toca al abuelo (Grandpa).",
+        "choices": [
+          {
+            "id": "g4_bro",
+            "label": "Brother",
+            "visualType": "family_brother",
+            "isCorrect": false
+          },
+          {
+            "id": "g4_mom",
+            "label": "Mom",
+            "visualType": "family_mom",
+            "isCorrect": false
+          },
+          {
+            "id": "g4_gpa",
+            "label": "Grandpa",
+            "visualType": "family_grandpa",
+            "isCorrect": true
+          }
+        ],
+        "successText": "Yay! It's for my grandpa!",
+        "successAudioId": "m09_hb_r4_ok",
+        "retryText": "Try Grandpa!",
+        "retryAudioId": "retry_try_again"
+      }
+    ]
+  },
+  "askBenny": {
+    "title": "Ask Benny: Who is it for?",
+    "subtitleEs": "¡Benny tiene un regalo secreto! Pregúntale para quién es.",
+    "promptAudioId": "m09_ask_prompt",
+    "promptText": "Benny has a secret gift! Ask Benny: Who is it for?",
+    "targetQuestionText": "Who is it for?",
+    "targetQuestionAudioId": "m09_ask_q",
+    "parentTipEs": "Anima a tu peque a preguntar \"Who is it for?\" (o \"Who is it?\") para que Benny revele a quién le preparó un regalo.",
+    "visualType": "gift_for_family",
+    "rules": [
+      {
+        "id": "ask_who_for",
+        "keywords": [
+          "who is it for",
+          "for who",
+          "who is it",
+          "who",
+          "for"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwho is it for\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(who is it|it for|for who)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "m09_ask_r1"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m09_ask_r1",
+        "text": "It's for my mom!",
+        "audioId": "m09_ask_r1",
+        "visualType": "family_mom",
+        "badgeEs": "Para mamá"
+      },
+      {
+        "id": "m09_ask_r2",
+        "text": "It's for my dad!",
+        "audioId": "m09_ask_r2",
+        "visualType": "family_dad",
+        "badgeEs": "Para papá"
+      },
+      {
+        "id": "m09_ask_r3",
+        "text": "It's for my grandma!",
+        "audioId": "m09_ask_r3",
+        "visualType": "family_grandma",
+        "badgeEs": "Para la abuela"
+      }
+    ],
+    "doneAudioId": "m09_ask_done",
+    "doneText": "So thoughtful! Great asking!"
+  }
+}

@@ -307,7 +307,14 @@ export function PracticeStage({
                   <Check className="w-4 h-4 stroke-[3]" aria-hidden="true" />
                 </span>
               )}
-              <span>{lastResult.feedbackText}</span>
+              <div className="flex flex-col items-start text-left">
+                <span>{lastResult.feedbackText}</span>
+                {lastResult.matched && lastResult.tierLabelEs && (
+                  <span className="font-sans text-[11px] font-bold text-[#4B2273] leading-tight">
+                    {lastResult.tierLabelEs}
+                  </span>
+                )}
+              </div>
             </div>
           )}
 

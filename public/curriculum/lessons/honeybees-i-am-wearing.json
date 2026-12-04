@@ -4,6 +4,19 @@
   "week": 3,
   "title": "HoneyBees — I Am Wearing",
   "subtitle": "Watch the video, listen & match clothes, build your outfit, and speak with HoneyBot!",
+  "reviewStatus": "approved",
+  "communicativeObjectiveEs": "Responder What are you wearing? y describir prendas que lleva puestas usando I'm wearing...",
+  "mainChunks": [
+    "I'm wearing...",
+    "What are you wearing?"
+  ],
+  "priorKnowledgeRecycled": [
+    "I am",
+    "Colores"
+  ],
+  "presencialSequenceHintEs": "Reforzar en casa señalando su propia ropa frente al espejo o al vestirse.",
+  "onlineSequenceHintEs": "Ideal para jugar Listen & Match antes de presentar su outfit en la clase LIVE.",
+  "estimatedMinutes": 8,
   "welcomeAudioId": "wear_welcome",
   "welcomeText": "Hello! Watch the video and let's practice saying I am wearing!",
   "completionAudioId": "wear_complete",
@@ -129,6 +142,20 @@
         "spokenPhrase": "I am wearing a green jacket!",
         "audioId": "wear_item_jacket",
         "visualType": "jacket"
+      },
+      {
+        "id": "outfit_socks",
+        "label": "Striped Socks",
+        "spokenPhrase": "I am wearing socks!",
+        "audioId": "m03_item_socks",
+        "visualType": "socks"
+      },
+      {
+        "id": "outfit_shorts",
+        "label": "Blue Shorts",
+        "spokenPhrase": "I am wearing blue shorts!",
+        "audioId": "m03_item_shorts",
+        "visualType": "shorts"
       }
     ]
   },
@@ -143,10 +170,26 @@
       "exampleAudioId": "wear_q1_example",
       "parentTipEs": "Pregunta sobre el video de clase: anímalo a mencionar cualquier prenda que vio (t-shirt, pants, shoes, hat, dress, jacket, socks, shorts…). Si necesita recordar, pueden abrir el botón “Ver video” arriba.",
       "quickChoices": [
-        { "label": "A t-shirt", "spokenValue": "I see a t-shirt", "icon": "shirt" },
-        { "label": "Pants", "spokenValue": "I see pants", "icon": "pants" },
-        { "label": "Shoes", "spokenValue": "I see shoes", "icon": "shoes" },
-        { "label": "A hat", "spokenValue": "I see a hat", "icon": "hat" }
+        {
+          "label": "A t-shirt",
+          "spokenValue": "I see a t-shirt",
+          "icon": "shirt"
+        },
+        {
+          "label": "Pants",
+          "spokenValue": "I see pants",
+          "icon": "pants"
+        },
+        {
+          "label": "Shoes",
+          "spokenValue": "I see shoes",
+          "icon": "shoes"
+        },
+        {
+          "label": "A hat",
+          "spokenValue": "I see a hat",
+          "icon": "hat"
+        }
       ],
       "rules": [
         {
@@ -184,7 +227,9 @@
             "wearing",
             "wear"
           ],
-          "patterns": ["\\bi\\s+see\\s+a?\\s*[a-z]+"],
+          "patterns": [
+            "\\bi\\s+see\\s+a?\\s*[a-z]+"
+          ],
           "feedbackText": "Great eyes! You watched the video so carefully!",
           "feedbackAudioId": "wear_fb_q1"
         }
@@ -200,9 +245,21 @@
       "exampleAudioId": "wear_q2_example",
       "parentTipEs": "Comprensión del video: puede responder “Yes, I did!”, “Yes!”, “Yes, shoes!” o “No, I didn't!” según lo que observó en el video.",
       "quickChoices": [
-        { "label": "Yes, I did!", "spokenValue": "Yes, I did", "icon": "yes" },
-        { "label": "Yes, shoes!", "spokenValue": "Yes, I saw shoes", "icon": "shoes" },
-        { "label": "No, I didn't", "spokenValue": "No, I didn't", "icon": "no" }
+        {
+          "label": "Yes, I did!",
+          "spokenValue": "Yes, I did",
+          "icon": "yes"
+        },
+        {
+          "label": "Yes, shoes!",
+          "spokenValue": "Yes, I saw shoes",
+          "icon": "shoes"
+        },
+        {
+          "label": "No, I didn't",
+          "spokenValue": "No, I didn't",
+          "icon": "no"
+        }
       ],
       "rules": [
         {
@@ -218,14 +275,27 @@
             "boots",
             "i saw"
           ],
-          "patterns": ["\\byes\\b", "\\bi\\s+did\\b"],
+          "patterns": [
+            "\\byes\\b",
+            "\\bi\\s+did\\b"
+          ],
           "feedbackText": "Yes! Good memory!",
           "feedbackAudioId": "wear_fb_q2_yes"
         },
         {
           "id": "video_shoes_no",
-          "keywords": ["no", "nope", "not", "didn't", "didnt", "did not"],
-          "patterns": ["\\bno\\b", "\\bdid\\s*n[']?t\\b"],
+          "keywords": [
+            "no",
+            "nope",
+            "not",
+            "didn't",
+            "didnt",
+            "did not"
+          ],
+          "patterns": [
+            "\\bno\\b",
+            "\\bdid\\s*n[']?t\\b"
+          ],
           "feedbackText": "Good observation! Thank you for telling me!",
           "feedbackAudioId": "wear_fb_q2_no"
         }
@@ -241,10 +311,26 @@
       "exampleAudioId": "wear_q3_example",
       "parentTipEs": "Ayúdale a combinar color + prenda o decir el color que recordó del video (blue, red, yellow, green, purple, pink, orange, black, white…).",
       "quickChoices": [
-        { "label": "Blue", "spokenValue": "Blue pants", "icon": "blue" },
-        { "label": "Red", "spokenValue": "Red hat", "icon": "red" },
-        { "label": "Yellow", "spokenValue": "Yellow shoes", "icon": "yellow" },
-        { "label": "Purple", "spokenValue": "Purple t-shirt", "icon": "purple" }
+        {
+          "label": "Blue",
+          "spokenValue": "Blue pants",
+          "icon": "blue"
+        },
+        {
+          "label": "Red",
+          "spokenValue": "Red hat",
+          "icon": "red"
+        },
+        {
+          "label": "Yellow",
+          "spokenValue": "Yellow shoes",
+          "icon": "yellow"
+        },
+        {
+          "label": "Purple",
+          "spokenValue": "Purple t-shirt",
+          "icon": "purple"
+        }
       ],
       "rules": [
         {
@@ -291,10 +377,26 @@
       "exampleAudioId": "wear_q4_example",
       "parentTipEs": "Meta principal de la clase: que mire su ropa de hoy (o las prendas que eligió arriba) y diga “I am wearing a t-shirt!” o “I am wearing pants / a dress / shoes!”.",
       "quickChoices": [
-        { "label": "I am wearing a t-shirt", "spokenValue": "I am wearing a t-shirt", "icon": "shirt" },
-        { "label": "I am wearing pants", "spokenValue": "I am wearing blue pants", "icon": "pants" },
-        { "label": "I am wearing a dress", "spokenValue": "I am wearing a pink dress", "icon": "dress" },
-        { "label": "I am wearing a jacket", "spokenValue": "I am wearing a jacket", "icon": "jacket" }
+        {
+          "label": "I am wearing a t-shirt",
+          "spokenValue": "I am wearing a t-shirt",
+          "icon": "shirt"
+        },
+        {
+          "label": "I am wearing pants",
+          "spokenValue": "I am wearing blue pants",
+          "icon": "pants"
+        },
+        {
+          "label": "I am wearing a dress",
+          "spokenValue": "I am wearing a pink dress",
+          "icon": "dress"
+        },
+        {
+          "label": "I am wearing a jacket",
+          "spokenValue": "I am wearing a jacket",
+          "icon": "jacket"
+        }
       ],
       "rules": [
         {
@@ -334,7 +436,15 @@
             "white",
             "black"
           ],
-          "patterns": ["\\b(i\\s+am|i'?m|im)\\s+wearing\\b"],
+          "patterns": [
+            "\\b(i\\s+am|i'?m|im)\\s+wearing\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi am wearing\\s+(a |an |my |some )?(red |blue |yellow |green |purple |pink |orange |white |black )?(t shirt|shirt|pants|jeans|shorts|dress|skirt|shoes|sneakers|socks|hat|cap|jacket|sweater|hoodie|pajamas|uniform|boots|sandals)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwearing\\b"
+          ],
           "feedbackText": "You look amazing today! Great job saying I am wearing!",
           "feedbackAudioId": "wear_fb_q4"
         }
@@ -350,10 +460,26 @@
       "exampleAudioId": "wear_q5_example",
       "parentTipEs": "Pídele que mire sus pies y practique la frase: “I am wearing shoes!”, “I am wearing socks!”, “I am wearing sneakers!” o “sandals / boots / slippers”.",
       "quickChoices": [
-        { "label": "I am wearing shoes", "spokenValue": "I am wearing shoes", "icon": "shoes" },
-        { "label": "I am wearing socks", "spokenValue": "I am wearing socks", "icon": "socks" },
-        { "label": "I am wearing sneakers", "spokenValue": "I am wearing sneakers", "icon": "sneakers" },
-        { "label": "I am wearing sandals", "spokenValue": "I am wearing sandals", "icon": "sandals" }
+        {
+          "label": "I am wearing shoes",
+          "spokenValue": "I am wearing shoes",
+          "icon": "shoes"
+        },
+        {
+          "label": "I am wearing socks",
+          "spokenValue": "I am wearing socks",
+          "icon": "socks"
+        },
+        {
+          "label": "I am wearing sneakers",
+          "spokenValue": "I am wearing sneakers",
+          "icon": "sneakers"
+        },
+        {
+          "label": "I am wearing sandals",
+          "spokenValue": "I am wearing sandals",
+          "icon": "sandals"
+        }
       ],
       "rules": [
         {
@@ -377,7 +503,9 @@
             "feet",
             "wearing"
           ],
-          "patterns": ["\\b(i\\s+am|i'?m|im)\\s+wearing\\b"],
+          "patterns": [
+            "\\b(i\\s+am|i'?m|im)\\s+wearing\\b"
+          ],
           "feedbackText": "Super! Cool shoes and socks!",
           "feedbackAudioId": "wear_fb_q5"
         }
@@ -393,25 +521,108 @@
       "exampleAudioId": "wear_q6_example",
       "parentTipEs": "Pregunta divertida para cerrar: puede responder “Yes, I am!” (o “Yes, I am wearing a hat!”) o “No, I'm not!” / “No!”.",
       "quickChoices": [
-        { "label": "Yes, I am!", "spokenValue": "Yes, I am wearing a hat", "icon": "yes" },
-        { "label": "No, I'm not!", "spokenValue": "No, I am not", "icon": "no" }
+        {
+          "label": "Yes, I am!",
+          "spokenValue": "Yes, I am wearing a hat",
+          "icon": "yes"
+        },
+        {
+          "label": "No, I'm not!",
+          "spokenValue": "No, I am not",
+          "icon": "no"
+        }
       ],
       "rules": [
         {
           "id": "wearing_hat_yes",
-          "keywords": ["yes", "yeah", "yep", "i am", "hat", "cap"],
-          "patterns": ["\\byes\\b", "\\bi\\s+am\\s+wearing\\s+a?\\s*(hat|cap)\\b"],
+          "keywords": [
+            "yes",
+            "yeah",
+            "yep",
+            "i am",
+            "hat",
+            "cap"
+          ],
+          "patterns": [
+            "\\byes\\b",
+            "\\bi\\s+am\\s+wearing\\s+a?\\s*(hat|cap)\\b"
+          ],
           "feedbackText": "Ooh, a cool hat! You look great!",
           "feedbackAudioId": "wear_fb_q6_yes"
         },
         {
           "id": "wearing_hat_no",
-          "keywords": ["no", "nope", "not", "i'm not", "im not", "no hat"],
-          "patterns": ["\\bno\\b", "\\bi'?m\\s+not\\b", "\\bnot\\s+wearing\\b"],
+          "keywords": [
+            "no",
+            "nope",
+            "not",
+            "i'm not",
+            "im not",
+            "no hat"
+          ],
+          "patterns": [
+            "\\bno\\b",
+            "\\bi'?m\\s+not\\b",
+            "\\bnot\\s+wearing\\b"
+          ],
           "feedbackText": "Haha, no hat today! Fantastic English!",
           "feedbackAudioId": "wear_fb_q6_no"
         }
       ]
     }
-  ]
+  ],
+  "askBenny": {
+    "title": "Ask Benny: What are you wearing?",
+    "subtitleEs": "¡Ahora tú le preguntas a Benny qué ropa trae puesta hoy!",
+    "promptAudioId": "m03_ask_prompt",
+    "promptText": "Your turn! Ask Benny: What are you wearing?",
+    "targetQuestionText": "What are you wearing?",
+    "targetQuestionAudioId": "wear_q1_prompt",
+    "parentTipEs": "Esta es la pregunta principal de la misión. ¡Pídele a tu peque que le pregunte \"What are you wearing?\" a Benny para ver sus outfits!",
+    "visualType": "wearing",
+    "rules": [
+      {
+        "id": "ask_wearing",
+        "keywords": [
+          "what are you wearing",
+          "you wearing",
+          "wearing",
+          "what wearing"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhat are you wearing\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(are you wearing|you wearing|what wearing)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "m03_ask_r1"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m03_ask_r1",
+        "text": "I'm wearing a hat!",
+        "audioId": "m03_ask_r1",
+        "visualType": "hat",
+        "badgeEs": "¡Sombrero!"
+      },
+      {
+        "id": "m03_ask_r2",
+        "text": "I'm wearing a t-shirt!",
+        "audioId": "m03_ask_r2",
+        "visualType": "tshirt",
+        "badgeEs": "¡Playera!"
+      },
+      {
+        "id": "m03_ask_r3",
+        "text": "I'm wearing a jacket!",
+        "audioId": "m03_ask_r3",
+        "visualType": "jacket",
+        "badgeEs": "¡Chamarra!"
+      }
+    ],
+    "doneAudioId": "m03_ask_done",
+    "doneText": "Amazing! You asked What are you wearing?"
+  }
 }

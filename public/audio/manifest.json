@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0-honeybees-audio-batch1",
+  "version": "2.5.0-honeybees-pedagogical-v2",
   "description": "Audio manifest for HoneyBot — Honey Speak. Drop prerecorded MP3 files into public/audio/en/ to override local offline TTS.",
   "clips": {
     "welcome_honeybees": {
@@ -1156,6 +1156,2496 @@
       "src": "./audio/es/feel_mem_prompt_es.mp3",
       "fallbackText": "Voltea las cartas, escucha la frase en inglés y encuentra las cuatro parejas.",
       "lang": "es-MX"
+    },
+    "m01_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny and tap the right picture!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_match_done": {
+      "src": "",
+      "fallbackText": "Awesome! You remembered so much English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_item_can_jump": {
+      "src": "",
+      "fallbackText": "Yes, I can! I can jump!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_yn_prompt": {
+      "src": "",
+      "fallbackText": "Look at the picture and listen! Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_yn_done": {
+      "src": "",
+      "fallbackText": "Super job! First and then are so easy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_yn_then_school": {
+      "src": "",
+      "fallbackText": "Then, I go to school!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_yn_then_breakfast": {
+      "src": "",
+      "fallbackText": "Then, I eat breakfast!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_yn_then_wash": {
+      "src": "",
+      "fallbackText": "Then, I wash my face!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_item_socks": {
+      "src": "",
+      "fallbackText": "I am wearing socks!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_item_shorts": {
+      "src": "",
+      "fallbackText": "I am wearing blue shorts!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_welcome": {
+      "src": "",
+      "fallbackText": "Hello! Look outside! Let's talk about the weather and the clothes we need!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_complete": {
+      "src": "",
+      "fallbackText": "Amazing weather watcher! You matched the weather and clothes in English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen carefully and tap the weather or clothing picture!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_match_done": {
+      "src": "",
+      "fallbackText": "Woohoo! You know the weather and clothes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_item_sunny": {
+      "src": "",
+      "fallbackText": "It's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ok_sunny": {
+      "src": "",
+      "fallbackText": "Yes! It's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_item_rainy": {
+      "src": "",
+      "fallbackText": "It's rainy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ok_rainy": {
+      "src": "",
+      "fallbackText": "Great! It's rainy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_item_cloudy": {
+      "src": "",
+      "fallbackText": "It's cloudy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ok_cloudy": {
+      "src": "",
+      "fallbackText": "Awesome! It's cloudy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_item_cold": {
+      "src": "",
+      "fallbackText": "It's cold!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ok_cold": {
+      "src": "",
+      "fallbackText": "Brrr! It's cold!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_item_umbrella": {
+      "src": "",
+      "fallbackText": "I need an umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ok_umbrella": {
+      "src": "",
+      "fallbackText": "Super! I need an umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_yn_prompt": {
+      "src": "",
+      "fallbackText": "Listen! Is this right for the weather? Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_yn_done": {
+      "src": "",
+      "fallbackText": "Brilliant! You are ready for any weather!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_yn_r1": {
+      "src": "",
+      "fallbackText": "It's rainy! I need an umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_yn_r2": {
+      "src": "",
+      "fallbackText": "It's sunny and hot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_yn_r3": {
+      "src": "",
+      "fallbackText": "It's cold! I need a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_q1_prompt": {
+      "src": "",
+      "fallbackText": "Look at the sun! How is the weather?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_fb_q1": {
+      "src": "",
+      "fallbackText": "Awesome! Great job describing the weather!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_q2_prompt": {
+      "src": "",
+      "fallbackText": "Oh no, it's rainy! What do you need?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_fb_q2": {
+      "src": "",
+      "fallbackText": "Smart choice! Now you stay nice and dry!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_q3_prompt": {
+      "src": "",
+      "fallbackText": "Brrr! It's cold! What do you need?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_q3_example": {
+      "src": "",
+      "fallbackText": "I need a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_fb_q3": {
+      "src": "",
+      "fallbackText": "Cozy and warm! Fantastic English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_q4_prompt": {
+      "src": "",
+      "fallbackText": "It's sunny! What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_q4_example": {
+      "src": "",
+      "fallbackText": "I'm wearing a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_fb_q4": {
+      "src": "",
+      "fallbackText": "You look ready for a sunny day! Yay!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_q5_prompt": {
+      "src": "",
+      "fallbackText": "Tell Benny: how is the weather and what do you need?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_fb_q5": {
+      "src": "",
+      "fallbackText": "Wow! You are a weather and clothes superstar!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_welcome": {
+      "src": "",
+      "fallbackText": "Hello! Today let's meet your family and say This is my!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_complete": {
+      "src": "",
+      "fallbackText": "Wonderful! Your family is so special. Great job saying This is my!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen carefully and tap the family member!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_match_done": {
+      "src": "",
+      "fallbackText": "Yay! You matched the whole family!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_item_mom": {
+      "src": "",
+      "fallbackText": "This is my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ok_mom": {
+      "src": "",
+      "fallbackText": "Yay! This is my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_item_dad": {
+      "src": "",
+      "fallbackText": "This is my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ok_dad": {
+      "src": "",
+      "fallbackText": "Awesome! This is my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_item_brother": {
+      "src": "",
+      "fallbackText": "This is my brother!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ok_brother": {
+      "src": "",
+      "fallbackText": "Cool! This is my brother!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_item_sister": {
+      "src": "",
+      "fallbackText": "This is my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ok_sister": {
+      "src": "",
+      "fallbackText": "Sweet! This is my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_item_grandma": {
+      "src": "",
+      "fallbackText": "This is my grandma!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ok_grandma": {
+      "src": "",
+      "fallbackText": "Wonderful! This is my grandma!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_item_grandpa": {
+      "src": "",
+      "fallbackText": "This is my grandpa!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ok_grandpa": {
+      "src": "",
+      "fallbackText": "Super! This is my grandpa!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_mem_prompt": {
+      "src": "",
+      "fallbackText": "Find the matching family pairs!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_mem_match": {
+      "src": "",
+      "fallbackText": "Great match!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_mem_done": {
+      "src": "",
+      "fallbackText": "Amazing memory! You found all the family pairs!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_q1_prompt": {
+      "src": "",
+      "fallbackText": "Look at the picture! Who is this?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_fb_q1": {
+      "src": "",
+      "fallbackText": "Yay! Hello, Mom! Great job!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_q2_prompt": {
+      "src": "",
+      "fallbackText": "Look! Who is this?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_fb_q2": {
+      "src": "",
+      "fallbackText": "Awesome! Hello, Dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_q3_prompt": {
+      "src": "",
+      "fallbackText": "Who is this boy?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_fb_q3": {
+      "src": "",
+      "fallbackText": "Super! This is my brother!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_q4_prompt": {
+      "src": "",
+      "fallbackText": "Who is this girl?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_fb_q4": {
+      "src": "",
+      "fallbackText": "Sweet! This is my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_q5_prompt": {
+      "src": "",
+      "fallbackText": "Tell Benny about your family! Who do you have?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_q5_example": {
+      "src": "",
+      "fallbackText": "This is my grandma and my grandpa!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_fb_q5": {
+      "src": "",
+      "fallbackText": "I love your family! You spoke so beautifully!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_welcome": {
+      "src": "",
+      "fallbackText": "Welcome to my house! Let's play hide and seek and ask Where is everyone?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_complete": {
+      "src": "",
+      "fallbackText": "You found everyone in the house! Amazing job saying in the kitchen and in the bedroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen! Where are they? Tap the right room!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_match_done": {
+      "src": "",
+      "fallbackText": "Awesome! You know all the rooms in the house!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_item_kitchen": {
+      "src": "",
+      "fallbackText": "Mom is in the kitchen!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ok_kitchen": {
+      "src": "",
+      "fallbackText": "Yes! In the kitchen!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_item_bedroom": {
+      "src": "",
+      "fallbackText": "Sister is in the bedroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ok_bedroom": {
+      "src": "",
+      "fallbackText": "Great! In the bedroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_item_bathroom": {
+      "src": "",
+      "fallbackText": "Brother is in the bathroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ok_bathroom": {
+      "src": "",
+      "fallbackText": "Super! In the bathroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_item_living_room": {
+      "src": "",
+      "fallbackText": "Dad is in the living room!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ok_living_room": {
+      "src": "",
+      "fallbackText": "Yay! In the living room!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_yn_prompt": {
+      "src": "",
+      "fallbackText": "Look at the room! Is Benny right? Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_yn_done": {
+      "src": "",
+      "fallbackText": "You are a house detective! Great job!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q1_prompt": {
+      "src": "",
+      "fallbackText": "Where is Mom?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q1_example": {
+      "src": "",
+      "fallbackText": "In the kitchen!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q2_prompt": {
+      "src": "",
+      "fallbackText": "Where is Dad?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q2_example": {
+      "src": "",
+      "fallbackText": "In the living room!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q3_prompt": {
+      "src": "",
+      "fallbackText": "Where is Sister?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q3_example": {
+      "src": "",
+      "fallbackText": "In the bedroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q4_prompt": {
+      "src": "",
+      "fallbackText": "Where is Brother?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q4_example": {
+      "src": "",
+      "fallbackText": "In the bathroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q5_prompt": {
+      "src": "",
+      "fallbackText": "Where are you right now?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_q5_example": {
+      "src": "",
+      "fallbackText": "I'm in the living room!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_fb_q5": {
+      "src": "",
+      "fallbackText": "Awesome! Now Benny knows right where you are!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_welcome": {
+      "src": "",
+      "fallbackText": "Good night! Let's order your bedtime routine and speak English with Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_complete": {
+      "src": "",
+      "fallbackText": "Sweet dreams! You ordered your night routine and spoke amazing English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_yn_prompt": {
+      "src": "",
+      "fallbackText": "Look at the bedtime picture! Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_yn_done": {
+      "src": "",
+      "fallbackText": "Super listener! You know your night routine!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_card_take_bath": {
+      "src": "",
+      "fallbackText": "I take a bath!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_fb_bath": {
+      "src": "",
+      "fallbackText": "Splash, splash! What a great first step!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_fb_pajamas": {
+      "src": "",
+      "fallbackText": "Cozy pajamas! You sound wonderful!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_yn_brush": {
+      "src": "",
+      "fallbackText": "Then, I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_fb_bed": {
+      "src": "",
+      "fallbackText": "Sweet dreams! Great job saying I go to bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_order_prompt": {
+      "src": "",
+      "fallbackText": "Tap three or four pictures to show your night routine!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_card_pajamas": {
+      "src": "",
+      "fallbackText": "I put on my pajamas!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_card_go_to_bed": {
+      "src": "",
+      "fallbackText": "I go to bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q1_prompt": {
+      "src": "",
+      "fallbackText": "What do you do first at night?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q1_example": {
+      "src": "",
+      "fallbackText": "First, I take a bath!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q2_prompt": {
+      "src": "",
+      "fallbackText": "Then, what do you put on?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q2_example": {
+      "src": "",
+      "fallbackText": "Then, I put on my pajamas!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q3_prompt": {
+      "src": "",
+      "fallbackText": "What do you do before bed?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q4_prompt": {
+      "src": "",
+      "fallbackText": "Now it's late! What do you do next?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q4_example": {
+      "src": "",
+      "fallbackText": "Then, I go to bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q5_prompt": {
+      "src": "",
+      "fallbackText": "Tell Benny two things you do at night! First... then...",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_q5_example": {
+      "src": "",
+      "fallbackText": "First, I brush my teeth. Then, I go to bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_fb_q5": {
+      "src": "",
+      "fallbackText": "Bravo! You told your whole night routine in English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_welcome": {
+      "src": "",
+      "fallbackText": "Look at all these fun toys! Let's make a wish and say I want a!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_complete": {
+      "src": "",
+      "fallbackText": "Hooray! What awesome wishes! Great job saying I want a in English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny's wish and tap the right toy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_match_done": {
+      "src": "",
+      "fallbackText": "Woohoo! You matched all the toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_item_teddy_bear": {
+      "src": "",
+      "fallbackText": "I want a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ok_teddy_bear": {
+      "src": "",
+      "fallbackText": "Aww! A teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_item_ball": {
+      "src": "",
+      "fallbackText": "I want a ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ok_ball": {
+      "src": "",
+      "fallbackText": "Yay! A ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_item_doll": {
+      "src": "",
+      "fallbackText": "I want a doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ok_doll": {
+      "src": "",
+      "fallbackText": "Sweet! A doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_item_robot": {
+      "src": "",
+      "fallbackText": "I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ok_robot": {
+      "src": "",
+      "fallbackText": "Beep boop! A robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_item_toy_car": {
+      "src": "",
+      "fallbackText": "I want a toy car!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ok_toy_car": {
+      "src": "",
+      "fallbackText": "Vroom! A toy car!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_item_blocks": {
+      "src": "",
+      "fallbackText": "I want blocks!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ok_blocks": {
+      "src": "",
+      "fallbackText": "Super! Blocks!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_mem_prompt": {
+      "src": "",
+      "fallbackText": "Tap two cards to match the toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_mem_done": {
+      "src": "",
+      "fallbackText": "Amazing! You found all the toy pairs!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_q1_prompt": {
+      "src": "",
+      "fallbackText": "Look! What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_fb_q1": {
+      "src": "",
+      "fallbackText": "Aww, what a fun wish! Great English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_q2_prompt": {
+      "src": "",
+      "fallbackText": "Beep boop! What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_fb_q2": {
+      "src": "",
+      "fallbackText": "Beep boop! Awesome job saying I want a!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_q3_prompt": {
+      "src": "",
+      "fallbackText": "Make a big wish! What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_fb_q3": {
+      "src": "",
+      "fallbackText": "What a wonderful wish! I hope it comes true!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_q4_prompt": {
+      "src": "",
+      "fallbackText": "What toy do you like?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_q4_example": {
+      "src": "",
+      "fallbackText": "I like my toy car!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_fb_q4": {
+      "src": "",
+      "fallbackText": "Yay! That is such a cool toy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_q5_prompt": {
+      "src": "",
+      "fallbackText": "What toy do you have at home?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_q5_example": {
+      "src": "",
+      "fallbackText": "I have blocks!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_fb_q5": {
+      "src": "",
+      "fallbackText": "Awesome! Playing with your toys sounds so fun!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_welcome": {
+      "src": "",
+      "fallbackText": "Hello! Let's pick special gifts for your family and say It's for my!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_complete": {
+      "src": "",
+      "fallbackText": "How sweet! Your family will love your gifts. Amazing job saying It's for my!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen! Who is this gift for? Tap the right family member!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_match_done": {
+      "src": "",
+      "fallbackText": "Wonderful! Everyone in the family got a gift!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_item_for_mom": {
+      "src": "",
+      "fallbackText": "It's for my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ok_for_mom": {
+      "src": "",
+      "fallbackText": "Sweet! It's for my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_item_for_dad": {
+      "src": "",
+      "fallbackText": "It's for my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ok_for_dad": {
+      "src": "",
+      "fallbackText": "Awesome! It's for my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_item_for_sister": {
+      "src": "",
+      "fallbackText": "It's for my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ok_for_sister": {
+      "src": "",
+      "fallbackText": "Yay! It's for my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_item_for_brother": {
+      "src": "",
+      "fallbackText": "It's for my brother!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ok_for_brother": {
+      "src": "",
+      "fallbackText": "Cool! It's for my brother!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_pick_prompt": {
+      "src": "",
+      "fallbackText": "Tap two or three gifts to put in your family gift bag!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_gift_teddy": {
+      "src": "",
+      "fallbackText": "A teddy bear! It's for my family!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_gift_ball": {
+      "src": "",
+      "fallbackText": "A ball! It's for my brother!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_gift_hat": {
+      "src": "",
+      "fallbackText": "A hat! It's for my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_gift_doll": {
+      "src": "",
+      "fallbackText": "A doll! It's for my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_gift_robot": {
+      "src": "",
+      "fallbackText": "A robot! It's for my grandpa!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_gift_umbrella": {
+      "src": "",
+      "fallbackText": "An umbrella! It's for my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_q1_prompt": {
+      "src": "",
+      "fallbackText": "Look at this pretty gift! Who is it for?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_q2_prompt": {
+      "src": "",
+      "fallbackText": "Look at this cool gift! Who is it for?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_q3_prompt": {
+      "src": "",
+      "fallbackText": "Who is this special toy for?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_q4_prompt": {
+      "src": "",
+      "fallbackText": "Who is this fun ball for?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_q5_prompt": {
+      "src": "",
+      "fallbackText": "Look at your gift bag! Who is your gift for?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_q5_example": {
+      "src": "",
+      "fallbackText": "It's for my grandma!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_fb_q5": {
+      "src": "",
+      "fallbackText": "What a big, generous heart! Wonderful English!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_welcome": {
+      "src": "",
+      "fallbackText": "Let's move and have fun! Today we practice I want to and I can!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_complete": {
+      "src": "",
+      "fallbackText": "Woohoo! You can do so many cool things! Great job saying I want to and I can!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen to the action and tap the right picture!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_match_done": {
+      "src": "",
+      "fallbackText": "Awesome! You know all six actions!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_item_play": {
+      "src": "",
+      "fallbackText": "I want to play!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ok_play": {
+      "src": "",
+      "fallbackText": "Yay! Let's play!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_item_dance": {
+      "src": "",
+      "fallbackText": "I want to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ok_dance": {
+      "src": "",
+      "fallbackText": "Groovy! I want to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_item_run": {
+      "src": "",
+      "fallbackText": "I can run!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ok_run": {
+      "src": "",
+      "fallbackText": "Zoom! I can run!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_item_swim": {
+      "src": "",
+      "fallbackText": "I want to swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ok_swim": {
+      "src": "",
+      "fallbackText": "Splash! I want to swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_item_sing": {
+      "src": "",
+      "fallbackText": "I can sing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ok_sing": {
+      "src": "",
+      "fallbackText": "La la la! I can sing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_yn_prompt": {
+      "src": "",
+      "fallbackText": "Look at the action picture! Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_yn_done": {
+      "src": "",
+      "fallbackText": "Super action hero! You got them all!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_q1_prompt": {
+      "src": "",
+      "fallbackText": "Do you want to play?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_q2_prompt": {
+      "src": "",
+      "fallbackText": "Can you dance?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_q2_example": {
+      "src": "",
+      "fallbackText": "Yes, I can dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_q3_prompt": {
+      "src": "",
+      "fallbackText": "Look how fast! What can you do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_q4_prompt": {
+      "src": "",
+      "fallbackText": "Can you swim or sing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_q4_example": {
+      "src": "",
+      "fallbackText": "I can swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_q5_prompt": {
+      "src": "",
+      "fallbackText": "Tell Benny: what do you want to do right now?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_q5_example": {
+      "src": "",
+      "fallbackText": "I want to sing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_welcome": {
+      "src": "",
+      "fallbackText": "Hello planner! Let's talk about your fun plans and say I'm going to!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_complete": {
+      "src": "",
+      "fallbackText": "What an awesome plan! You are a superstar saying I'm going to!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny's plan and tap the right picture!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_match_done": {
+      "src": "",
+      "fallbackText": "Super! You matched all of Benny's plans!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_item_play": {
+      "src": "",
+      "fallbackText": "I'm going to play!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_ok_play": {
+      "src": "",
+      "fallbackText": "Yay! I'm going to play!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_item_swim": {
+      "src": "",
+      "fallbackText": "I'm going to swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_ok_swim": {
+      "src": "",
+      "fallbackText": "Splash! I'm going to swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_item_bath": {
+      "src": "",
+      "fallbackText": "I'm going to take a bath!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_item_jacket": {
+      "src": "",
+      "fallbackText": "I'm going to wear a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_build_prompt": {
+      "src": "",
+      "fallbackText": "Tap two or three pictures to build your fun plan!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_item_dance": {
+      "src": "",
+      "fallbackText": "I'm going to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_item_sing": {
+      "src": "",
+      "fallbackText": "I'm going to sing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_item_eat": {
+      "src": "",
+      "fallbackText": "I'm going to eat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_item_bed": {
+      "src": "",
+      "fallbackText": "I'm going to go to bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_q1_prompt": {
+      "src": "",
+      "fallbackText": "How are you, Benny?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_q2_prompt": {
+      "src": "",
+      "fallbackText": "Listen to the music! What are you going to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_fb_q2": {
+      "src": "",
+      "fallbackText": "Awesome! Let's dance and sing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_q3_prompt": {
+      "src": "",
+      "fallbackText": "It's sunny outside! What are you going to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_q4_prompt": {
+      "src": "",
+      "fallbackText": "What are you going to do tonight?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_q4_example": {
+      "src": "",
+      "fallbackText": "I'm going to brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_fb_q4": {
+      "src": "",
+      "fallbackText": "Great bedtime plan! Sweet dreams later!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_q5_prompt": {
+      "src": "",
+      "fallbackText": "Tell Benny your favorite plan with I'm going to!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_q5_example": {
+      "src": "",
+      "fallbackText": "I'm going to play with my family!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_fb_q5": {
+      "src": "",
+      "fallbackText": "Bravo! You are an amazing English planner!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_welcome": {
+      "src": "",
+      "fallbackText": "Hooray! Welcome to the My Little World Challenge! Let's celebrate all the English you know!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_complete": {
+      "src": "",
+      "fallbackText": "You did it! You completed My Little World! Benny is so proud of you, champion!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_match_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny and tap the matching picture from My Little World!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_match_done": {
+      "src": "",
+      "fallbackText": "Incredible listening! You mastered My Little World!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_yn_prompt": {
+      "src": "",
+      "fallbackText": "Challenge time! Look and listen: Yes or No?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_yn_done": {
+      "src": "",
+      "fallbackText": "Woohoo! Now you are ready for your final chat with Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q1_prompt": {
+      "src": "",
+      "fallbackText": "Hi champion! How are you and what are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q1_example": {
+      "src": "",
+      "fallbackText": "I'm happy! I'm wearing a t-shirt!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_fb_q1": {
+      "src": "",
+      "fallbackText": "Awesome start! You look and sound amazing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q2_prompt": {
+      "src": "",
+      "fallbackText": "How is the weather today, and what do you need?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q2_example": {
+      "src": "",
+      "fallbackText": "It's sunny! I need a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q3_prompt": {
+      "src": "",
+      "fallbackText": "Tell Benny about your family! Who is it and where are they?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q3_example": {
+      "src": "",
+      "fallbackText": "This is my mom! She is in the kitchen!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q4_prompt": {
+      "src": "",
+      "fallbackText": "Tell Benny your routine! First... then...",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q5_prompt": {
+      "src": "",
+      "fallbackText": "What toy do you want, or who is a gift for?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q5_example": {
+      "src": "",
+      "fallbackText": "I want a ball! It's for my brother!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q6_prompt": {
+      "src": "",
+      "fallbackText": "Final challenge! What are you going to do after class?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_q6_example": {
+      "src": "",
+      "fallbackText": "I'm going to play and dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_fb_q6": {
+      "src": "",
+      "fallbackText": "Hooray! You finished My Little World! You are a true HoneyBees Champion!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_prompt": {
+      "src": "",
+      "fallbackText": "Say the magic words to open each box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_done": {
+      "src": "",
+      "fallbackText": "Woohoo! You opened all three magic boxes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_clue1": {
+      "src": "",
+      "fallbackText": "How do you feel?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_t1": {
+      "src": "",
+      "fallbackText": "I am happy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_fb1": {
+      "src": "",
+      "fallbackText": "Yay! I am happy too!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_clue2": {
+      "src": "",
+      "fallbackText": "Yummy food!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_t2": {
+      "src": "",
+      "fallbackText": "I want pizza!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_fb2": {
+      "src": "",
+      "fallbackText": "Yum! Pizza popped out!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_clue3": {
+      "src": "",
+      "fallbackText": "Super action!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_t3": {
+      "src": "",
+      "fallbackText": "I can jump!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_mb_fb3": {
+      "src": "",
+      "fallbackText": "Boing! You can jump so high!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: How are you?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_ask_q": {
+      "src": "",
+      "fallbackText": "How are you?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_ask_done": {
+      "src": "",
+      "fallbackText": "Awesome asking! You talked with Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_ask_r1": {
+      "src": "",
+      "fallbackText": "I am happy!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_ask_r2": {
+      "src": "",
+      "fallbackText": "I am great! I want pizza!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_ask_r3": {
+      "src": "",
+      "fallbackText": "I am happy! I can jump!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: What do you do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_ask_q": {
+      "src": "",
+      "fallbackText": "What do you do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_ask_done": {
+      "src": "",
+      "fallbackText": "Super question! You know Benny’s morning routine!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_ask_r1": {
+      "src": "",
+      "fallbackText": "First, I wake up!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_ask_r2": {
+      "src": "",
+      "fallbackText": "I brush my teeth!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m02_ask_r3": {
+      "src": "",
+      "fallbackText": "I eat breakfast!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_mb_prompt": {
+      "src": "",
+      "fallbackText": "Say the clothes in English to open Benny’s magic closet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_mb_done": {
+      "src": "",
+      "fallbackText": "Stylish superstar! You opened the whole magic closet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_mb_clue1": {
+      "src": "",
+      "fallbackText": "Something to wear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_mb_clue2": {
+      "src": "",
+      "fallbackText": "On your head!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_mb_clue3": {
+      "src": "",
+      "fallbackText": "On your feet!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_ask_done": {
+      "src": "",
+      "fallbackText": "Amazing! You asked What are you wearing?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_ask_r1": {
+      "src": "",
+      "fallbackText": "I'm wearing a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_ask_r2": {
+      "src": "",
+      "fallbackText": "I'm wearing a t-shirt!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m03_ask_r3": {
+      "src": "",
+      "fallbackText": "I'm wearing a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_prompt": {
+      "src": "",
+      "fallbackText": "Look at the weather and help Benny pick what he needs!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_done": {
+      "src": "",
+      "fallbackText": "Super helper! Benny is ready for any weather!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_r1_p": {
+      "src": "",
+      "fallbackText": "It's rainy! Help Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "It's rainy! I need an umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_r2_p": {
+      "src": "",
+      "fallbackText": "Brrr! It's cold! Help Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "It's cold! I'm wearing a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_r3_p": {
+      "src": "",
+      "fallbackText": "It's sunny! Help Benny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "It's sunny! I'm wearing a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_r4_p": {
+      "src": "",
+      "fallbackText": "It's cloudy! I need pants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_hb_r4_ok": {
+      "src": "",
+      "fallbackText": "It's cloudy! I'm wearing pants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: How is the weather?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ask_q": {
+      "src": "",
+      "fallbackText": "How is the weather?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ask_done": {
+      "src": "",
+      "fallbackText": "Fantastic weather reporter!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ask_r1": {
+      "src": "",
+      "fallbackText": "It's sunny! I need a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ask_r2": {
+      "src": "",
+      "fallbackText": "It's rainy! I need an umbrella!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m04_ask_r3": {
+      "src": "",
+      "fallbackText": "It's cold! I need a jacket!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_mb_prompt": {
+      "src": "",
+      "fallbackText": "Say This is my family to open the magic photo box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_mb_done": {
+      "src": "",
+      "fallbackText": "What a wonderful family album!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_mb_clue1": {
+      "src": "",
+      "fallbackText": "Say hello to Mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_mb_clue2": {
+      "src": "",
+      "fallbackText": "Say hello to Dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_mb_clue3": {
+      "src": "",
+      "fallbackText": "Say hello to Grandma!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: Who is this?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ask_q": {
+      "src": "",
+      "fallbackText": "Who is this?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ask_done": {
+      "src": "",
+      "fallbackText": "Wonderful! You met Benny’s family!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ask_r1": {
+      "src": "",
+      "fallbackText": "This is my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ask_r2": {
+      "src": "",
+      "fallbackText": "This is my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m05_ask_r3": {
+      "src": "",
+      "fallbackText": "This is my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_prompt": {
+      "src": "",
+      "fallbackText": "Let’s play hide and seek! Tap the right room to find the family!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_done": {
+      "src": "",
+      "fallbackText": "Peek-a-boo! You found everyone in the house!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_r1_p": {
+      "src": "",
+      "fallbackText": "Where is Mom? Mom is in the kitchen!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Yes! Mom is in the kitchen!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_r2_p": {
+      "src": "",
+      "fallbackText": "Where is Dad? Dad is in the living room!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Yes! Dad is in the living room!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_r3_p": {
+      "src": "",
+      "fallbackText": "Where is Sister? Sister is in the bedroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "Yes! Sister is in the bedroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_r4_p": {
+      "src": "",
+      "fallbackText": "Where is Brother? Brother is in the bathroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_hb_r4_ok": {
+      "src": "",
+      "fallbackText": "Yes! Brother is in the bathroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: Where is Mom?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ask_done": {
+      "src": "",
+      "fallbackText": "Awesome house detective!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ask_r2": {
+      "src": "",
+      "fallbackText": "In the living room!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ask_r3": {
+      "src": "",
+      "fallbackText": "In the bedroom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_mb_prompt": {
+      "src": "",
+      "fallbackText": "Say your night routine to open each starry box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_mb_done": {
+      "src": "",
+      "fallbackText": "Sweet dreams! You opened all the night boxes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_mb_clue1": {
+      "src": "",
+      "fallbackText": "Bubble time!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_item_bath": {
+      "src": "",
+      "fallbackText": "I take a bath!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ok_bath": {
+      "src": "",
+      "fallbackText": "Splash! I take a bath!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_mb_clue2": {
+      "src": "",
+      "fallbackText": "Cozy bedtime clothes!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_item_pajamas": {
+      "src": "",
+      "fallbackText": "I put on my pajamas!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ok_pajamas": {
+      "src": "",
+      "fallbackText": "So cozy! I put on my pajamas!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_mb_clue3": {
+      "src": "",
+      "fallbackText": "Good night!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_item_bed": {
+      "src": "",
+      "fallbackText": "I go to bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ok_bed": {
+      "src": "",
+      "fallbackText": "Good night! I go to bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: Are you sleepy?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ask_q": {
+      "src": "",
+      "fallbackText": "Are you sleepy?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ask_done": {
+      "src": "",
+      "fallbackText": "Sweet dreams, superstar!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ask_r1": {
+      "src": "",
+      "fallbackText": "Yes! I put on my pajamas!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ask_r2": {
+      "src": "",
+      "fallbackText": "First, I take a bath!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m07_ask_r3": {
+      "src": "",
+      "fallbackText": "Yes! I go to bed!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_mb_prompt": {
+      "src": "",
+      "fallbackText": "Say I want a toy to open the magic toy box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_mb_done": {
+      "src": "",
+      "fallbackText": "Yay! You opened the whole magic toy box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_mb_clue1": {
+      "src": "",
+      "fallbackText": "Soft and cuddly!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_item_teddy": {
+      "src": "",
+      "fallbackText": "I want a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ok_teddy": {
+      "src": "",
+      "fallbackText": "Aww! A cuddly teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_mb_clue2": {
+      "src": "",
+      "fallbackText": "Bounce, bounce!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_mb_clue3": {
+      "src": "",
+      "fallbackText": "Beep boop!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ask_done": {
+      "src": "",
+      "fallbackText": "Awesome! You asked What do you want?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ask_r1": {
+      "src": "",
+      "fallbackText": "I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ask_r2": {
+      "src": "",
+      "fallbackText": "I want a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_ask_r3": {
+      "src": "",
+      "fallbackText": "I want a ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_prompt": {
+      "src": "",
+      "fallbackText": "Help Benny deliver each gift to the right person in the family!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_done": {
+      "src": "",
+      "fallbackText": "Every gift is delivered! You are so kind!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_r1_p": {
+      "src": "",
+      "fallbackText": "It's for my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Yay! It's for my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_r2_p": {
+      "src": "",
+      "fallbackText": "It's for my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Yay! It's for my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_r3_p": {
+      "src": "",
+      "fallbackText": "It's for my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "Yay! It's for my sister!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_r4_p": {
+      "src": "",
+      "fallbackText": "It's for my grandpa!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_hb_r4_ok": {
+      "src": "",
+      "fallbackText": "Yay! It's for my grandpa!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ask_prompt": {
+      "src": "",
+      "fallbackText": "Benny has a secret gift! Ask Benny: Who is it for?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ask_q": {
+      "src": "",
+      "fallbackText": "Who is it for?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ask_done": {
+      "src": "",
+      "fallbackText": "So thoughtful! Great asking!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ask_r1": {
+      "src": "",
+      "fallbackText": "It's for my mom!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ask_r2": {
+      "src": "",
+      "fallbackText": "It's for my dad!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m09_ask_r3": {
+      "src": "",
+      "fallbackText": "It's for my grandma!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_prompt": {
+      "src": "",
+      "fallbackText": "Listen to Benny and tap the action he wants to do!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_done": {
+      "src": "",
+      "fallbackText": "Let’s move! You helped Benny with every action!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_r1_p": {
+      "src": "",
+      "fallbackText": "I want to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Yay! I want to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_r2_p": {
+      "src": "",
+      "fallbackText": "I want to swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Splash! I want to swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_r3_p": {
+      "src": "",
+      "fallbackText": "I want to sing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "La la la! I want to sing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_r4_p": {
+      "src": "",
+      "fallbackText": "I want to run!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_hb_r4_ok": {
+      "src": "",
+      "fallbackText": "Zoom! I want to run!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: Do you want to play?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ask_done": {
+      "src": "",
+      "fallbackText": "Amazing energy! Great asking!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ask_r1": {
+      "src": "",
+      "fallbackText": "Yes! I want to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ask_r2": {
+      "src": "",
+      "fallbackText": "Yes! I want to swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m10_ask_r3": {
+      "src": "",
+      "fallbackText": "Yes! I want to sing!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_mb_prompt": {
+      "src": "",
+      "fallbackText": "Say I’m going to... to open each magic plan box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_mb_done": {
+      "src": "",
+      "fallbackText": "Awesome planner! You opened every magic plan box!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_mb_clue1": {
+      "src": "",
+      "fallbackText": "Fun time!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_mb_clue2": {
+      "src": "",
+      "fallbackText": "Music time!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_ok_dance": {
+      "src": "",
+      "fallbackText": "Woohoo! I’m going to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_mb_clue3": {
+      "src": "",
+      "fallbackText": "Pool time!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_ask_prompt": {
+      "src": "",
+      "fallbackText": "Your turn! Ask Benny: What are you going to do?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_ask_done": {
+      "src": "",
+      "fallbackText": "Super planner!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_ask_r1": {
+      "src": "",
+      "fallbackText": "I'm going to play!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_ask_r2": {
+      "src": "",
+      "fallbackText": "I'm going to swim!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m11_ask_r3": {
+      "src": "",
+      "fallbackText": "I'm going to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_prompt": {
+      "src": "",
+      "fallbackText": "Use your English superpowers to open the 3 finale chests!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_done": {
+      "src": "",
+      "fallbackText": "Champion! You unlocked every My Little World chest!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_clue1": {
+      "src": "",
+      "fallbackText": "Weather superpower!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_t1": {
+      "src": "",
+      "fallbackText": "It's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_fb1": {
+      "src": "",
+      "fallbackText": "Brilliant! Sunny and ready!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_clue2": {
+      "src": "",
+      "fallbackText": "Family superpower!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_t2": {
+      "src": "",
+      "fallbackText": "This is my family!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_fb2": {
+      "src": "",
+      "fallbackText": "Yay! What a happy family!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_mb_clue3": {
+      "src": "",
+      "fallbackText": "Future plan superpower!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_ask_prompt": {
+      "src": "",
+      "fallbackText": "Grand finale! Ask Benny: How are you, Benny?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_ask_done": {
+      "src": "",
+      "fallbackText": "You are a My Little World superstar!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_ask_r1": {
+      "src": "",
+      "fallbackText": "I am happy! I'm going to dance!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_ask_r2": {
+      "src": "",
+      "fallbackText": "I am great! I'm wearing a hat!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m12_ask_r3": {
+      "src": "",
+      "fallbackText": "I am happy! It's sunny!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m06_ask_r1": {
+      "src": "",
+      "fallbackText": "In the kitchen!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_prompt": {
+      "src": "",
+      "fallbackText": "Welcome to the toy shop! Listen and tap the toy Benny wants!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_done": {
+      "src": "",
+      "fallbackText": "Yay! Thank you for helping Benny pick the toys!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_r1_p": {
+      "src": "",
+      "fallbackText": "I want a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_r1_ok": {
+      "src": "",
+      "fallbackText": "Yay! I want a teddy bear!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_r2_p": {
+      "src": "",
+      "fallbackText": "I want a ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_r2_ok": {
+      "src": "",
+      "fallbackText": "Awesome! I want a ball!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_r3_p": {
+      "src": "",
+      "fallbackText": "I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_r3_ok": {
+      "src": "",
+      "fallbackText": "Beep boop! I want a robot!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_r4_p": {
+      "src": "",
+      "fallbackText": "I want a doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m08_hb_r4_ok": {
+      "src": "",
+      "fallbackText": "Super! I want a doll!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_item_have_pencil": {
+      "src": "",
+      "fallbackText": "I have a pencil!",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_q4_have_prompt": {
+      "src": "",
+      "fallbackText": "What do you have?",
+      "lang": "en-US",
+      "pendingMp3": true
+    },
+    "m01_q4_have_example": {
+      "src": "",
+      "fallbackText": "I have a pencil!",
+      "lang": "en-US",
+      "pendingMp3": true
     }
   }
 }

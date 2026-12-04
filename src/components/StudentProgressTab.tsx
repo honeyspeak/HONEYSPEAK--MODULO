@@ -3,6 +3,7 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
+  ClipboardCheck,
   Cloud,
   GraduationCap,
   Loader2,
@@ -30,6 +31,12 @@ import {
   type ClassGroupDoc,
   type StudentProgressDoc,
 } from '../types/groups';
+import {
+  EVALUATION_CADENCE_META,
+  RUBRIC_AREAS,
+  RUBRIC_LEVEL_META,
+  type StudentEvaluationDoc,
+} from '../types/evaluations';
 import type { StudentSubmissionDoc } from '../types/submissions';
 import { HoneyBotMascot } from './HoneyBotMascot';
 import { HoneyBeesTrialProgressView } from './HoneyBeesTrialProgressView';
@@ -52,6 +59,7 @@ interface StudentProgressTabProps {
   lessonsBySession: Record<number, CurriculumLessonRef | undefined>;
   activeProgressDoc: StudentProgressDoc | null;
   mySubmissions: StudentSubmissionDoc[];
+  myEvaluations?: StudentEvaluationDoc[];
   isCloudConnected: boolean;
   isTeacherPreview?: boolean;
   syncingCloud?: boolean;
@@ -92,6 +100,7 @@ export function StudentProgressTab({
   lessonsBySession,
   activeProgressDoc,
   mySubmissions,
+  myEvaluations = [],
   isCloudConnected,
   isTeacherPreview = false,
   syncingCloud = false,
@@ -115,6 +124,20 @@ export function StudentProgressTab({
       return subName === cleanTarget || subName.includes(cleanTarget) || cleanTarget.includes(subName);
     });
   }, [mySubmissions, studentName]);
+
+  // Filter evaluations to this student (handles siblings sharing a parent Google account)
+  const studentEvaluations = useMemo(() => {
+    if (activeProgressDoc?.progressId) {
+      const exact = myEvaluations.filter((ev) => ev.progressId === activeProgressDoc.progressId);
+      if (exact.length > 0) return exact;
+    }
+    const cleanTarget = normalizeStudentNameForMatch(studentName);
+    if (!cleanTarget) return myEvaluations;
+    return myEvaluations.filter((ev) => {
+      const evName = normalizeStudentNameForMatch(ev.studentName);
+      return !evName || evName === cleanTarget || evName.includes(cleanTarget) || cleanTarget.includes(evName);
+    });
+  }, [myEvaluations, activeProgressDoc?.progressId, studentName]);
 
   // Latest submission per lessonId (prefers reviewed submission if multiple exist for same lesson)
   const latestSubmissionByLesson = useMemo(() => {
@@ -398,6 +421,110 @@ export function StudentProgressTab({
           </div>
         )}
       </div>
+
+      {/* 2.5 Periodic Teacher Evaluations (Weekly / Biweekly / Monthly / On-demand) */}
+      {studentEvaluations.length > 0 && (
+        <div className="bg-white rounded-3xl border border-[#663399]/14 p-5 sm:p-6 shadow-sm space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-extrabold text-[#2A1442] inline-flex items-center gap-2">
+              <ClipboardCheck className="w-5 h-5 text-[#663399] shrink-0" aria-hidden="true" />
+              Evaluaciones de {teacherName}
+            </h2>
+            <span className="text-xs font-bold text-[#663399]">
+              {studentEvaluations.length}{' '}
+              {studentEvaluations.length === 1 ? 'reporte' : 'reportes'}
+            </span>
+          </div>
+
+          <div className="space-y-3.5">
+            {studentEvaluations.map((ev) => {
+              const evalDate = formatShortDate(ev.createdAt);
+              const canJumpRecommended =
+                ev.recommendedSession > 0 &&
+                (isTeacherPreview || unlockedSessions.includes(ev.recommendedSession));
+              return (
+                <article
+                  key={ev.evaluationId}
+                  className="rounded-2xl bg-[#FDFBF7] border border-[#663399]/16 p-4 space-y-3"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="px-2 py-0.5 rounded-lg bg-[#FFF7CC] text-[#7A5E00] text-[11px] font-extrabold">
+                          {EVALUATION_CADENCE_META[ev.cadence].shortEs}
+                        </span>
+                        {evalDate && (
+                          <span className="text-[11px] font-semibold text-[#594372]">
+                            {evalDate}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="font-display text-base font-extrabold text-[#2A1442]">
+                        {ev.periodLabel}
+                      </h3>
+                    </div>
+
+                    {ev.overallScore > 0 && (
+                      <span className="px-3 py-1 rounded-xl bg-[#FAF5FF] border border-[#663399]/18 font-display text-sm font-extrabold text-[#663399] tabular-nums">
+                        {ev.overallScore}%
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    {RUBRIC_AREAS.map((area) => {
+                      const meta = RUBRIC_LEVEL_META[ev[area.key]];
+                      return (
+                        <div
+                          key={area.key}
+                          className="rounded-xl bg-white border border-[#663399]/10 px-3 py-2 flex flex-col gap-1"
+                        >
+                          <span className="text-[11px] font-semibold text-[#594372] leading-tight">
+                            {area.labelEs}
+                          </span>
+                          <span
+                            className={`self-start px-2 py-0.5 rounded-md text-[11px] font-extrabold ${meta.badgeBg} ${meta.badgeText}`}
+                          >
+                            {meta.labelEs}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {(ev.highlightNote || ev.homePracticeNote) && (
+                    <div className="rounded-xl bg-[#FFFDF2] border border-[#FFD600]/70 p-3 space-y-1.5 text-xs sm:text-sm text-[#42285E]">
+                      {ev.highlightNote && (
+                        <p>
+                          <strong className="text-[#2A1442]">Logro destacado:</strong>{' '}
+                          {ev.highlightNote}
+                        </p>
+                      )}
+                      {ev.homePracticeNote && (
+                        <p>
+                          <strong className="text-[#2A1442]">Para reforzar en casa:</strong>{' '}
+                          {ev.homePracticeNote}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {canJumpRecommended && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectSessionToPractice(ev.recommendedSession)}
+                      className="min-h-[40px] px-4 py-2 rounded-xl bg-[#663399] hover:bg-[#552882] text-white font-display text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current text-[#FFD600]" aria-hidden="true" />
+                      Practicar Misión {String(ev.recommendedSession).padStart(2, '0')}
+                    </button>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* 3. Topic-by-Topic Learning Achievements ("Tema 1 logrado · I am ... (happy, sad, angry, sleepy)") */}
       <div className="bg-white rounded-3xl border border-[#663399]/14 p-5 sm:p-6 shadow-sm space-y-4">

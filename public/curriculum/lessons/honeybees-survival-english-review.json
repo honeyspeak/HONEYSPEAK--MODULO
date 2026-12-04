@@ -3,13 +3,99 @@
   "moduleId": "honeybees-module-1",
   "week": 1,
   "title": "HoneyBees — Survival English Review",
-  "subtitle": "Happy English · Pre-A1 Speaking Practice",
+  "subtitle": "Happy English · Pre-A1 Listening & Speaking Review",
+  "reviewStatus": "approved",
+  "communicativeObjectiveEs": "Recuperar expresiones esenciales de Survival English (I am, I have, I want, I need, I like, I can) mediante comprensión auditiva y conversación con Benny.",
+  "mainChunks": [
+    "I am...",
+    "I have...",
+    "I want...",
+    "I need...",
+    "I like...",
+    "I can..."
+  ],
+  "priorKnowledgeRecycled": [
+    "Emociones",
+    "Alimentos y bebidas",
+    "Útiles escolares",
+    "Acciones",
+    "Colores"
+  ],
+  "presencialSequenceHintEs": "Ideal después de la sesión 1 presencial para consolidar el repaso diagnóstico en casa.",
+  "onlineSequenceHintEs": "Sugerido como práctica corta el día posterior a la clase Online LIVE.",
+  "estimatedMinutes": 7,
   "welcomeAudioId": "welcome_honeybees",
   "welcomeText": "Hello! I am HoneyBot. Let's speak English together!",
   "completionAudioId": "session_complete",
   "completionText": "Amazing job! You finished all seven questions. You are a Honey Speak star!",
   "retryAudioId": "retry_try_again",
   "retryText": "Let's try again!",
+  "listenMatch": {
+    "title": "Listen & Match: Survival English!",
+    "subtitleEs": "Escucha a Benny y toca el dibujo correcto para repasar lo que ya sabes decir en inglés.",
+    "promptAudioId": "m01_match_prompt",
+    "promptText": "Listen to Benny and tap the right picture!",
+    "retryAudioId": "retry_try_again",
+    "retryText": "Let's try again!",
+    "doneAudioId": "m01_match_done",
+    "doneText": "Awesome! You remembered so much English!",
+    "items": [
+      {
+        "id": "se_match_happy",
+        "label": "I'm happy!",
+        "spokenSentence": "I'm happy!",
+        "audioId": "q1_example",
+        "successAudioId": "fb_q1_positive",
+        "successText": "Yay! I'm happy too!",
+        "visualType": "feelings"
+      },
+      {
+        "id": "se_match_pizza",
+        "label": "I like pizza!",
+        "spokenSentence": "I like pizza!",
+        "audioId": "q2_example",
+        "successAudioId": "fb_q2_yummy",
+        "successText": "Yummy! I like pizza!",
+        "visualType": "food"
+      },
+      {
+        "id": "se_match_water",
+        "label": "I want water!",
+        "spokenSentence": "I want water!",
+        "audioId": "q3_example",
+        "successAudioId": "fb_q3_refreshing",
+        "successText": "Refreshing! I want water!",
+        "visualType": "drink"
+      },
+      {
+        "id": "se_match_pencil",
+        "label": "I have a pencil!",
+        "spokenSentence": "I have a pencil!",
+        "audioId": "m01_item_have_pencil",
+        "successAudioId": "fb_q4_awesome",
+        "successText": "Awesome! I have a pencil!",
+        "visualType": "have_got"
+      },
+      {
+        "id": "se_match_need",
+        "label": "I need help!",
+        "spokenSentence": "I need water!",
+        "audioId": "q5_example",
+        "successAudioId": "fb_q5_great",
+        "successText": "Great job!",
+        "visualType": "need"
+      },
+      {
+        "id": "se_match_jump",
+        "label": "I can jump!",
+        "spokenSentence": "Yes, I can! I can jump!",
+        "audioId": "m01_item_can_jump",
+        "successAudioId": "fb_q6_yes",
+        "successText": "Woohoo! I can jump!",
+        "visualType": "jump"
+      }
+    ]
+  },
   "questions": [
     {
       "id": "q1_how_are_you",
@@ -21,19 +107,55 @@
       "exampleAudioId": "q1_example",
       "parentTipEs": "Anima a tu peque a responder cómo se siente hoy: \"I'm happy\", \"I'm good\", \"Fine\", \"Great\" o \"Sleepy\". También valen respuestas cortas de una palabra.",
       "quickChoices": [
-        { "label": "I'm happy!", "spokenValue": "I'm happy", "icon": "smile" },
-        { "label": "I'm fine!", "spokenValue": "I'm fine", "icon": "sun" },
-        { "label": "I'm great!", "spokenValue": "I'm great", "icon": "star" },
-        { "label": "I'm sleepy!", "spokenValue": "I'm sleepy", "icon": "moon" }
+        {
+          "label": "I'm happy!",
+          "spokenValue": "I'm happy",
+          "icon": "smile"
+        },
+        {
+          "label": "I'm fine!",
+          "spokenValue": "I'm fine",
+          "icon": "sun"
+        },
+        {
+          "label": "I'm great!",
+          "spokenValue": "I'm great",
+          "icon": "star"
+        },
+        {
+          "label": "I'm sleepy!",
+          "spokenValue": "I'm sleepy",
+          "icon": "moon"
+        }
       ],
       "rules": [
         {
           "id": "feelings_positive",
           "keywords": [
-            "happy", "good", "fine", "great", "wonderful", "awesome", "super",
-            "fantastic", "excited", "ok", "okay", "alright", "all right",
-            "amazing", "cool", "nice", "well", "very good", "pretty good",
-            "so good", "fine thank you", "good thank you", "fine thanks", "good thanks"
+            "happy",
+            "good",
+            "fine",
+            "great",
+            "wonderful",
+            "awesome",
+            "super",
+            "fantastic",
+            "excited",
+            "ok",
+            "okay",
+            "alright",
+            "all right",
+            "amazing",
+            "cool",
+            "nice",
+            "well",
+            "very good",
+            "pretty good",
+            "so good",
+            "fine thank you",
+            "good thank you",
+            "fine thanks",
+            "good thanks"
           ],
           "patterns": [
             "^i am (very |so |really |pretty )?(happy|good|fine|great|ok|okay|wonderful|super|excited|well|awesome|amazing|alright)$",
@@ -46,8 +168,21 @@
         {
           "id": "feelings_tired_hungry",
           "keywords": [
-            "sleepy", "tired", "hungry", "thirsty", "sad", "so so", "soso",
-            "angry", "shy", "bored", "cold", "hot", "sick", "not good", "bad"
+            "sleepy",
+            "tired",
+            "hungry",
+            "thirsty",
+            "sad",
+            "so so",
+            "soso",
+            "angry",
+            "shy",
+            "bored",
+            "cold",
+            "hot",
+            "sick",
+            "not good",
+            "bad"
           ],
           "patterns": [
             "^i am (a little |so |very )?(sleepy|tired|hungry|thirsty|sad|shy|bored|cold|hot|sick)$"
@@ -67,28 +202,140 @@
       "exampleAudioId": "q2_example",
       "parentTipEs": "Puede decir una frase completa (\"I like pizza\", \"I like apples\") o solo el nombre de la comida (\"pizza\", \"banana\", \"ice cream\").",
       "quickChoices": [
-        { "label": "Pizza", "spokenValue": "I like pizza", "icon": "pizza" },
-        { "label": "Apples", "spokenValue": "I like apples", "icon": "apple" },
-        { "label": "Ice cream", "spokenValue": "I like ice cream", "icon": "icecream" },
-        { "label": "Pasta", "spokenValue": "I like pasta", "icon": "pasta" }
+        {
+          "label": "Pizza",
+          "spokenValue": "I like pizza",
+          "icon": "pizza"
+        },
+        {
+          "label": "Apples",
+          "spokenValue": "I like apples",
+          "icon": "apple"
+        },
+        {
+          "label": "Ice cream",
+          "spokenValue": "I like ice cream",
+          "icon": "icecream"
+        },
+        {
+          "label": "Pasta",
+          "spokenValue": "I like pasta",
+          "icon": "pasta"
+        }
       ],
       "rules": [
         {
           "id": "food_known",
           "keywords": [
-            "pizza", "pasta", "spaghetti", "macaroni", "noodles", "rice", "bread", "toast",
-            "apple", "apples", "banana", "bananas", "orange", "oranges", "strawberry", "strawberries",
-            "grape", "grapes", "watermelon", "melon", "mango", "pear", "peach", "cherry", "cherries",
-            "blueberry", "blueberries", "pineapple", "kiwi", "fruit", "fruits", "lemon",
-            "chicken", "fish", "meat", "beef", "pork", "ham", "sausage", "bacon", "turkey",
-            "burger", "hamburger", "cheeseburger", "hot dog", "hotdog", "sandwich", "sandwiches",
-            "taco", "tacos", "burrito", "quesadilla", "empanada", "arepa",
-            "cheese", "egg", "eggs", "yogurt", "butter", "cereal", "oatmeal", "pancake", "pancakes", "waffle", "waffles",
-            "cake", "cupcake", "cookie", "cookies", "biscuit", "chocolate", "candy", "sweets", "donut", "doughnut",
-            "ice cream", "icecream", "honey", "muffin", "brownie", "pie", "pudding", "popcorn",
-            "salad", "soup", "carrot", "carrots", "tomato", "tomatoes", "potato", "potatoes",
-            "fries", "french fries", "chips", "broccoli", "corn", "peas", "beans", "cucumber", "vegetables", "veggies",
-            "sushi", "nuggets", "chicken nuggets", "steak", "peanut butter", "jelly", "jam", "food"
+            "pizza",
+            "pasta",
+            "spaghetti",
+            "macaroni",
+            "noodles",
+            "rice",
+            "bread",
+            "toast",
+            "apple",
+            "apples",
+            "banana",
+            "bananas",
+            "orange",
+            "oranges",
+            "strawberry",
+            "strawberries",
+            "grape",
+            "grapes",
+            "watermelon",
+            "melon",
+            "mango",
+            "pear",
+            "peach",
+            "cherry",
+            "cherries",
+            "blueberry",
+            "blueberries",
+            "pineapple",
+            "kiwi",
+            "fruit",
+            "fruits",
+            "lemon",
+            "chicken",
+            "fish",
+            "meat",
+            "beef",
+            "pork",
+            "ham",
+            "sausage",
+            "bacon",
+            "turkey",
+            "burger",
+            "hamburger",
+            "cheeseburger",
+            "hot dog",
+            "hotdog",
+            "sandwich",
+            "sandwiches",
+            "taco",
+            "tacos",
+            "burrito",
+            "quesadilla",
+            "empanada",
+            "arepa",
+            "cheese",
+            "egg",
+            "eggs",
+            "yogurt",
+            "butter",
+            "cereal",
+            "oatmeal",
+            "pancake",
+            "pancakes",
+            "waffle",
+            "waffles",
+            "cake",
+            "cupcake",
+            "cookie",
+            "cookies",
+            "biscuit",
+            "chocolate",
+            "candy",
+            "sweets",
+            "donut",
+            "doughnut",
+            "ice cream",
+            "icecream",
+            "honey",
+            "muffin",
+            "brownie",
+            "pie",
+            "pudding",
+            "popcorn",
+            "salad",
+            "soup",
+            "carrot",
+            "carrots",
+            "tomato",
+            "tomatoes",
+            "potato",
+            "potatoes",
+            "fries",
+            "french fries",
+            "chips",
+            "broccoli",
+            "corn",
+            "peas",
+            "beans",
+            "cucumber",
+            "vegetables",
+            "veggies",
+            "sushi",
+            "nuggets",
+            "chicken nuggets",
+            "steak",
+            "peanut butter",
+            "jelly",
+            "jam",
+            "food"
           ],
           "patterns": [
             "^(i )?(really )?(like|love|want|eat) [a-z]+( [a-z]+){0,3}$",
@@ -109,19 +356,57 @@
       "exampleAudioId": "q3_example",
       "parentTipEs": "Respuestas válidas: \"Water\", \"Milk\", \"Juice\", \"Orange juice\", \"I want water\", \"I'd like milk\" o \"Water please\".",
       "quickChoices": [
-        { "label": "Water", "spokenValue": "I want water", "icon": "water" },
-        { "label": "Milk", "spokenValue": "I want milk", "icon": "milk" },
-        { "label": "Juice", "spokenValue": "I want juice", "icon": "juice" },
-        { "label": "Hot chocolate", "spokenValue": "I want hot chocolate", "icon": "cocoa" }
+        {
+          "label": "Water",
+          "spokenValue": "I want water",
+          "icon": "water"
+        },
+        {
+          "label": "Milk",
+          "spokenValue": "I want milk",
+          "icon": "milk"
+        },
+        {
+          "label": "Juice",
+          "spokenValue": "I want juice",
+          "icon": "juice"
+        },
+        {
+          "label": "Hot chocolate",
+          "spokenValue": "I want hot chocolate",
+          "icon": "cocoa"
+        }
       ],
       "rules": [
         {
           "id": "drink_known",
           "keywords": [
-            "water", "milk", "juice", "orange juice", "apple juice", "grape juice",
-            "lemonade", "tea", "iced tea", "hot chocolate", "chocolate milk", "cocoa",
-            "smoothie", "milkshake", "shake", "soda", "pop", "cola", "coke", "sprite",
-            "yogurt", "drink", "coffee", "coconut water", "strawberry milk", "juice box"
+            "water",
+            "milk",
+            "juice",
+            "orange juice",
+            "apple juice",
+            "grape juice",
+            "lemonade",
+            "tea",
+            "iced tea",
+            "hot chocolate",
+            "chocolate milk",
+            "cocoa",
+            "smoothie",
+            "milkshake",
+            "shake",
+            "soda",
+            "pop",
+            "cola",
+            "coke",
+            "sprite",
+            "yogurt",
+            "drink",
+            "coffee",
+            "coconut water",
+            "strawberry milk",
+            "juice box"
           ],
           "patterns": [
             "^(i )?(want|would like|like|need)( to drink)?( some| a)? [a-z]+( [a-z]+){0,3}( please)?$",
@@ -137,33 +422,124 @@
       "id": "q4_have_got",
       "order": 4,
       "visualType": "have_got",
-      "promptText": "What have you got?",
-      "promptAudioId": "q4_prompt",
-      "exampleText": "I've got a pencil!",
-      "exampleAudioId": "q4_example",
-      "parentTipEs": "Puede nombrar cualquier objeto, juguete o mascota: \"I've got a ball\", \"I have a book\", \"a pencil\", \"a dog\", \"a toy\".",
+      "promptText": "What do you have?",
+      "promptAudioId": "m01_q4_have_prompt",
+      "exampleText": "I have a pencil!",
+      "exampleAudioId": "m01_q4_have_example",
+      "parentTipEs": "Puede nombrar útiles escolares con «I have...»: \"I have a pencil\", \"I have an eraser\", \"I have a book\", \"I have a crayon\", \"I have a ruler\" o \"a backpack\".",
       "quickChoices": [
-        { "label": "A pencil", "spokenValue": "I've got a pencil", "icon": "pencil" },
-        { "label": "A book", "spokenValue": "I've got a book", "icon": "book" },
-        { "label": "A ball", "spokenValue": "I've got a ball", "icon": "ball" },
-        { "label": "A toy", "spokenValue": "I've got a toy", "icon": "toy" }
+        {
+          "label": "I have a pencil!",
+          "spokenValue": "I have a pencil",
+          "icon": "pencil"
+        },
+        {
+          "label": "I have an eraser!",
+          "spokenValue": "I have an eraser",
+          "icon": "eraser"
+        },
+        {
+          "label": "I have a book!",
+          "spokenValue": "I have a book",
+          "icon": "book"
+        },
+        {
+          "label": "I have a crayon!",
+          "spokenValue": "I have a crayon",
+          "icon": "crayon"
+        }
       ],
       "rules": [
         {
           "id": "have_got_items",
           "keywords": [
-            "pencil", "pen", "book", "notebook", "bag", "backpack", "schoolbag", "crayon", "crayons",
-            "marker", "markers", "ruler", "eraser", "rubber", "scissors", "glue", "paper", "pencil case",
-            "ball", "toy", "toys", "doll", "car", "truck", "train", "bike", "bicycle", "scooter",
-            "teddy", "teddy bear", "bear", "robot", "dinosaur", "dino", "lego", "blocks", "puzzle", "game",
-            "dog", "puppy", "cat", "kitten", "fish", "bird", "rabbit", "bunny", "hamster", "pet", "bee",
-            "apple", "banana", "cookie", "snack", "water", "bottle", "lunch", "lunchbox",
-            "hat", "cap", "shoes", "glasses", "watch", "phone", "tablet", "flower", "star", "sticker",
-            "brother", "sister", "mom", "dad", "family", "friend", "friends", "nose", "eyes", "hands"
+            "pencil",
+            "pen",
+            "book",
+            "notebook",
+            "bag",
+            "backpack",
+            "schoolbag",
+            "crayon",
+            "crayons",
+            "marker",
+            "markers",
+            "ruler",
+            "eraser",
+            "rubber",
+            "scissors",
+            "glue",
+            "paper",
+            "pencil case",
+            "ball",
+            "toy",
+            "toys",
+            "doll",
+            "car",
+            "truck",
+            "train",
+            "bike",
+            "bicycle",
+            "scooter",
+            "teddy",
+            "teddy bear",
+            "bear",
+            "robot",
+            "dinosaur",
+            "dino",
+            "lego",
+            "blocks",
+            "puzzle",
+            "game",
+            "dog",
+            "puppy",
+            "cat",
+            "kitten",
+            "fish",
+            "bird",
+            "rabbit",
+            "bunny",
+            "hamster",
+            "pet",
+            "bee",
+            "apple",
+            "banana",
+            "cookie",
+            "snack",
+            "water",
+            "bottle",
+            "lunch",
+            "lunchbox",
+            "hat",
+            "cap",
+            "shoes",
+            "glasses",
+            "watch",
+            "phone",
+            "tablet",
+            "flower",
+            "star",
+            "sticker",
+            "brother",
+            "sister",
+            "mom",
+            "dad",
+            "family",
+            "friend",
+            "friends",
+            "nose",
+            "eyes",
+            "hands"
           ],
           "patterns": [
-            "^i (have got|have|got) (a |an |my |some |one |two |three )?[a-z]+( [a-z]+){0,4}$",
+            "^i (have|have got|got) (a |an |my |some |one |two |three )?[a-z]+( [a-z]+){0,4}$",
             "^(a |an |my )[a-z]+( [a-z]+){0,2}$"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi (have|have got) (a |an |my |some )?[a-z]+\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(have|a|an) (pencil|eraser|book|notebook|backpack|bag|crayon|ruler|marker|scissors|glue|pen|pencil case|ball|toy)\\b"
           ],
           "feedbackText": "Awesome! That is so cool!",
           "feedbackAudioId": "fb_q4_awesome"
@@ -180,21 +556,84 @@
       "exampleAudioId": "q5_example",
       "parentTipEs": "Puede practicar necesidades básicas: \"I need water\", \"I need a pencil\", \"I need help\", \"paper\", \"rest\" o \"a hug\".",
       "quickChoices": [
-        { "label": "Water", "spokenValue": "I need water", "icon": "water" },
-        { "label": "A pencil", "spokenValue": "I need a pencil", "icon": "pencil" },
-        { "label": "Help", "spokenValue": "I need help", "icon": "help" },
-        { "label": "A hug", "spokenValue": "I need a hug", "icon": "heart" }
+        {
+          "label": "Water",
+          "spokenValue": "I need water",
+          "icon": "water"
+        },
+        {
+          "label": "A pencil",
+          "spokenValue": "I need a pencil",
+          "icon": "pencil"
+        },
+        {
+          "label": "Help",
+          "spokenValue": "I need help",
+          "icon": "help"
+        },
+        {
+          "label": "A hug",
+          "spokenValue": "I need a hug",
+          "icon": "heart"
+        }
       ],
       "rules": [
         {
           "id": "need_items",
           "keywords": [
-            "water", "drink", "milk", "juice", "food", "snack", "apple", "lunch",
-            "pencil", "pen", "paper", "book", "notebook", "crayon", "marker", "eraser", "rubber",
-            "ruler", "scissors", "glue", "bag", "backpack", "chair", "table", "desk",
-            "help", "hug", "a hug", "break", "rest", "sleep", "nap", "time", "play",
-            "bathroom", "toilet", "restroom", "tissue", "napkin", "towel", "soap",
-            "jacket", "coat", "sweater", "shoes", "socks", "hat", "blanket", "toy", "ball", "mom", "dad", "nothing"
+            "water",
+            "drink",
+            "milk",
+            "juice",
+            "food",
+            "snack",
+            "apple",
+            "lunch",
+            "pencil",
+            "pen",
+            "paper",
+            "book",
+            "notebook",
+            "crayon",
+            "marker",
+            "eraser",
+            "rubber",
+            "ruler",
+            "scissors",
+            "glue",
+            "bag",
+            "backpack",
+            "chair",
+            "table",
+            "desk",
+            "help",
+            "hug",
+            "a hug",
+            "break",
+            "rest",
+            "sleep",
+            "nap",
+            "time",
+            "play",
+            "bathroom",
+            "toilet",
+            "restroom",
+            "tissue",
+            "napkin",
+            "towel",
+            "soap",
+            "jacket",
+            "coat",
+            "sweater",
+            "shoes",
+            "socks",
+            "hat",
+            "blanket",
+            "toy",
+            "ball",
+            "mom",
+            "dad",
+            "nothing"
           ],
           "patterns": [
             "^i need (a |an |my |some |to )?[a-z]+( [a-z]+){0,4}( please)?$",
@@ -215,16 +654,41 @@
       "exampleAudioId": "q6_example",
       "parentTipEs": "Puede decir \"Yes, I can!\", \"Yes\", \"I can jump\" o también \"No, I can't\" / \"No\". ¡Incluso puede dar un saltito mientras habla!",
       "quickChoices": [
-        { "label": "Yes, I can!", "spokenValue": "Yes, I can", "icon": "check" },
-        { "label": "I can jump!", "spokenValue": "I can jump", "icon": "jump" },
-        { "label": "No, I can't", "spokenValue": "No, I can't", "icon": "wave" }
+        {
+          "label": "Yes, I can!",
+          "spokenValue": "Yes, I can",
+          "icon": "check"
+        },
+        {
+          "label": "I can jump!",
+          "spokenValue": "I can jump",
+          "icon": "jump"
+        },
+        {
+          "label": "No, I can't",
+          "spokenValue": "No, I can't",
+          "icon": "wave"
+        }
       ],
       "rules": [
         {
           "id": "jump_yes",
           "keywords": [
-            "yes", "yeah", "yep", "yup", "ya", "yes i can", "i can", "i can jump",
-            "yes i can jump", "sure", "of course", "jump", "high", "very high", "a little"
+            "yes",
+            "yeah",
+            "yep",
+            "yup",
+            "ya",
+            "yes i can",
+            "i can",
+            "i can jump",
+            "yes i can jump",
+            "sure",
+            "of course",
+            "jump",
+            "high",
+            "very high",
+            "a little"
           ],
           "patterns": [
             "^(yes|yeah|yep|yup|ya)( i can)?( jump)?( high| very high)?$",
@@ -236,7 +700,14 @@
         {
           "id": "jump_no",
           "keywords": [
-            "no", "nope", "no i cannot", "no i can not", "i cannot", "i can not", "cannot", "can not"
+            "no",
+            "nope",
+            "no i cannot",
+            "no i can not",
+            "i cannot",
+            "i can not",
+            "cannot",
+            "can not"
           ],
           "patterns": [
             "^(no|nope)( i cannot| i can not)?( jump)?$",
@@ -257,23 +728,87 @@
       "exampleAudioId": "q7_example",
       "parentTipEs": "Puede nombrar cualquier prenda o color + prenda: \"I'm wearing a t-shirt\", \"jeans\", \"a red dress\", \"shoes\", \"socks\" o \"pajamas\".",
       "quickChoices": [
-        { "label": "A t-shirt", "spokenValue": "I'm wearing a t-shirt", "icon": "shirt" },
-        { "label": "Pants / Jeans", "spokenValue": "I'm wearing jeans", "icon": "pants" },
-        { "label": "A dress", "spokenValue": "I'm wearing a dress", "icon": "dress" },
-        { "label": "Shoes", "spokenValue": "I'm wearing shoes", "icon": "shoes" }
+        {
+          "label": "A t-shirt",
+          "spokenValue": "I'm wearing a t-shirt",
+          "icon": "shirt"
+        },
+        {
+          "label": "Pants / Jeans",
+          "spokenValue": "I'm wearing jeans",
+          "icon": "pants"
+        },
+        {
+          "label": "A dress",
+          "spokenValue": "I'm wearing a dress",
+          "icon": "dress"
+        },
+        {
+          "label": "Shoes",
+          "spokenValue": "I'm wearing shoes",
+          "icon": "shoes"
+        }
       ],
       "rules": [
         {
           "id": "wearing_clothes",
           "keywords": [
-            "shirt", "tshirt", "t shirt", "tee", "top", "blouse", "polo",
-            "pants", "trousers", "jeans", "shorts", "leggings", "sweatpants", "joggers",
-            "dress", "skirt", "overalls", "uniform", "costume", "suit",
-            "shoes", "shoe", "sneakers", "trainers", "boots", "sandals", "slippers", "flip flops", "crocs",
-            "socks", "sock", "tights",
-            "jacket", "coat", "sweater", "jumper", "hoodie", "sweatshirt", "cardigan", "vest",
-            "hat", "cap", "beanie", "scarf", "gloves", "mittens", "glasses", "sunglasses",
-            "pajamas", "pyjamas", "pjs", "clothes", "swimsuit", "belt", "watch", "bow"
+            "shirt",
+            "tshirt",
+            "t shirt",
+            "tee",
+            "top",
+            "blouse",
+            "polo",
+            "pants",
+            "trousers",
+            "jeans",
+            "shorts",
+            "leggings",
+            "sweatpants",
+            "joggers",
+            "dress",
+            "skirt",
+            "overalls",
+            "uniform",
+            "costume",
+            "suit",
+            "shoes",
+            "shoe",
+            "sneakers",
+            "trainers",
+            "boots",
+            "sandals",
+            "slippers",
+            "flip flops",
+            "crocs",
+            "socks",
+            "sock",
+            "tights",
+            "jacket",
+            "coat",
+            "sweater",
+            "jumper",
+            "hoodie",
+            "sweatshirt",
+            "cardigan",
+            "vest",
+            "hat",
+            "cap",
+            "beanie",
+            "scarf",
+            "gloves",
+            "mittens",
+            "glasses",
+            "sunglasses",
+            "pajamas",
+            "pyjamas",
+            "pjs",
+            "clothes",
+            "swimsuit",
+            "belt",
+            "watch",
+            "bow"
           ],
           "patterns": [
             "^(i am |im )?wearing (a |an |my |some )?[a-z]+( [a-z]+){0,4}$",
@@ -284,5 +819,163 @@
         }
       ]
     }
-  ]
+  ],
+  "magicBoxGame": {
+    "title": "Benny’s Magic Survival Box!",
+    "subtitleEs": "Di las palabras mágicas en inglés para abrir cada caja sorpresa.",
+    "theme": "magic_box",
+    "promptAudioId": "m01_mb_prompt",
+    "promptText": "Say the magic words to open each box!",
+    "doneAudioId": "m01_mb_done",
+    "doneText": "Woohoo! You opened all three magic boxes!",
+    "items": [
+      {
+        "id": "m01_mb_1",
+        "boxLabelEs": "Caja Mágica 1",
+        "clueText": "How do you feel?",
+        "clueAudioId": "m01_mb_clue1",
+        "targetPhrase": "I am happy!",
+        "targetAudioId": "m01_mb_t1",
+        "revealVisualType": "feeling_happy",
+        "revealTitle": "I am happy!",
+        "revealFeedbackText": "Yay! I am happy too!",
+        "revealFeedbackAudioId": "m01_mb_fb1",
+        "rules": [
+          {
+            "id": "mb_happy",
+            "keywords": [
+              "happy",
+              "good",
+              "great",
+              "fine"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi am\\s+(very\\s+)?(happy|good|great|fine)\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\b(am|feel)\\s+(happy|good|great)\\b"
+            ],
+            "feedbackText": "Yay! I am happy too!",
+            "feedbackAudioId": "m01_mb_fb1"
+          }
+        ]
+      },
+      {
+        "id": "m01_mb_2",
+        "boxLabelEs": "Caja Mágica 2",
+        "clueText": "Yummy food!",
+        "clueAudioId": "m01_mb_clue2",
+        "targetPhrase": "I want pizza!",
+        "targetAudioId": "m01_mb_t2",
+        "revealVisualType": "food",
+        "revealTitle": "I want pizza!",
+        "revealFeedbackText": "Yum! Pizza popped out!",
+        "revealFeedbackAudioId": "m01_mb_fb2",
+        "rules": [
+          {
+            "id": "mb_pizza",
+            "keywords": [
+              "pizza",
+              "food",
+              "apple",
+              "sandwich"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi (want|like)\\s+(some\\s+|a\\s+)?(pizza|apple|food)\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\b(want|like)\\s+pizza\\b"
+            ],
+            "feedbackText": "Yum! Pizza popped out!",
+            "feedbackAudioId": "m01_mb_fb2"
+          }
+        ]
+      },
+      {
+        "id": "m01_mb_3",
+        "boxLabelEs": "Caja Mágica 3",
+        "clueText": "Super action!",
+        "clueAudioId": "m01_mb_clue3",
+        "targetPhrase": "I can jump!",
+        "targetAudioId": "m01_mb_t3",
+        "revealVisualType": "jump",
+        "revealTitle": "I can jump!",
+        "revealFeedbackText": "Boing! You can jump so high!",
+        "revealFeedbackAudioId": "m01_mb_fb3",
+        "rules": [
+          {
+            "id": "mb_jump",
+            "keywords": [
+              "jump",
+              "jumping",
+              "hop"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi can\\s+jump\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bcan\\s+jump\\b"
+            ],
+            "feedbackText": "Boing! You can jump so high!",
+            "feedbackAudioId": "m01_mb_fb3"
+          }
+        ]
+      }
+    ]
+  },
+  "askBenny": {
+    "title": "Ask Benny: How are you?",
+    "subtitleEs": "Ahora tú le preguntas a Benny cómo se siente hoy. ¡Escucha su respuesta sorpresa!",
+    "promptAudioId": "m01_ask_prompt",
+    "promptText": "Your turn! Ask Benny: How are you?",
+    "targetQuestionText": "How are you?",
+    "targetQuestionAudioId": "m01_ask_q",
+    "parentTipEs": "Anima a tu peque a preguntar \"How are you?\" a Benny. ¡Puede volver a preguntar para oír distintas respuestas!",
+    "visualType": "feelings",
+    "rules": [
+      {
+        "id": "ask_how_are_you",
+        "keywords": [
+          "how are you",
+          "how you",
+          "are you",
+          "how",
+          "benny"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bhow are you\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(how you|are you)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "m01_ask_r1"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m01_ask_r1",
+        "text": "I am happy!",
+        "audioId": "m01_ask_r1",
+        "visualType": "feeling_happy",
+        "badgeEs": "Benny feliz"
+      },
+      {
+        "id": "m01_ask_r2",
+        "text": "I am great! I want pizza!",
+        "audioId": "m01_ask_r2",
+        "visualType": "food",
+        "badgeEs": "¡Pizza!"
+      },
+      {
+        "id": "m01_ask_r3",
+        "text": "I am happy! I can jump!",
+        "audioId": "m01_ask_r3",
+        "visualType": "jump",
+        "badgeEs": "¡A saltar!"
+      }
+    ],
+    "doneAudioId": "m01_ask_done",
+    "doneText": "Awesome asking! You talked with Benny!"
+  }
 }

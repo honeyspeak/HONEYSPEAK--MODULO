@@ -356,7 +356,7 @@
     },
     "ClassGroup": {
       "title": "ClassGroup",
-      "description": "Admin-managed academy class schedule (HoneyBees, Explorers, or Royals; Online or Presencial) with active module (0 = Clase Muestra, 1-6 = Modules) and unlocked session numbers (1-10). Contains no PII.",
+      "description": "Admin-managed academy class schedule (HoneyBees, Explorers, or Royals; Online or Presencial) with active module (0 = Clase Muestra, 1-6 = Modules) and unlocked session numbers (1-12). Contains no PII.",
       "type": "object",
       "properties": {
         "code": {
@@ -532,6 +532,130 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "StudentEvaluation": {
+      "title": "StudentEvaluation",
+      "description": "Teacher-authored periodic evaluation report (weekly, biweekly, monthly, or on-demand) for Online and Presencial students, visible in the student profile and shareable with parents.",
+      "type": "object",
+      "properties": {
+        "evaluationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "progressId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "groupCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "program": {
+          "type": "string",
+          "enum": ["honeybees", "explorers", "royals"]
+        },
+        "modality": {
+          "type": "string",
+          "enum": ["presencial", "online"]
+        },
+        "cadence": {
+          "type": "string",
+          "enum": ["weekly", "biweekly", "monthly", "custom"]
+        },
+        "periodLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "assignedTeacherUids": {
+          "type": "array",
+          "description": "Optional opaque Firebase UIDs of invited teachers assigned to this student's group (max 10)."
+        },
+        "listeningLevel": {
+          "type": "string",
+          "enum": ["developing", "achieved", "outstanding"]
+        },
+        "speakingLevel": {
+          "type": "string",
+          "enum": ["developing", "achieved", "outstanding"]
+        },
+        "vocabularyLevel": {
+          "type": "string",
+          "enum": ["developing", "achieved", "outstanding"]
+        },
+        "participationLevel": {
+          "type": "string",
+          "enum": ["developing", "achieved", "outstanding"]
+        },
+        "overallScore": {
+          "type": "integer",
+          "description": "0 for qualitative-only evaluation; 1-100 for optional numeric percentage."
+        },
+        "highlightNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "homePracticeNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "recommendedSession": {
+          "type": "integer",
+          "description": "0 if no specific session recommended; 1-12 for a suggested practice mission."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "evaluationId",
+        "progressId",
+        "ownerUid",
+        "studentName",
+        "groupCode",
+        "program",
+        "modality",
+        "cadence",
+        "periodLabel",
+        "teacherName",
+        "listeningLevel",
+        "speakingLevel",
+        "vocabularyLevel",
+        "participationLevel",
+        "overallScore",
+        "highlightNote",
+        "homePracticeNote",
+        "recommendedSession",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -562,6 +686,10 @@
     "/studentProgress/{progressId}": {
       "schema": { "$ref": "#/entities/StudentProgress" },
       "description": "Private per-student cloud progress synced across devices; assigned teachers can read and post comments for their groups only."
+    },
+    "/studentEvaluations/{evaluationId}": {
+      "schema": { "$ref": "#/entities/StudentEvaluation" },
+      "description": "Teacher-graded periodic evaluations (weekly, biweekly, monthly, or custom) for Online and Presencial students, readable by Primary Admin, assigned teachers, and the student's verified parent."
     }
   }
 }

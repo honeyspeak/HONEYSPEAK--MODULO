@@ -65,7 +65,7 @@ export interface StudentProgressDoc {
 }
 
 export const TRIAL_MODULE_NUMBER = 0;
-export const SESSION_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+export const SESSION_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 export const TRIAL_SESSION_NUMBERS = [1, 2, 3, 4] as const;
 export const MODULE_NUMBERS = [1, 2, 3] as const;
 export const ALL_MODULE_OPTIONS = [0, 1, 2, 3] as const;
@@ -122,4 +122,23 @@ export const PROGRAM_META: Record<
 export const MODALITY_META: Record<ClassModality, { label: string }> = {
   presencial: { label: 'Presencial' },
   online: { label: 'Online' },
+};
+
+export const MODALITY_PACING_GUIDES: Record<
+  ClassModality,
+  {
+    shortTag: string;
+    recommendedFlowEs: string;
+  }
+> = {
+  presencial: {
+    shortTag: 'Secuencia Presencial',
+    recommendedFlowEs:
+      'Desbloquea 1 misión por semana después de clase presencial: juegos auditivos + práctica oral guiada en casa (5–8 min).',
+  },
+  online: {
+    shortTag: 'Secuencia Online LIVE',
+    recommendedFlowEs:
+      'Habilita la misión antes o justo al terminar la sesión LIVE: canciones/video + juegos cortos + 2 micro-prácticas orales en la semana.',
+  },
 };

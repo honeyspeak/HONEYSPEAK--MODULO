@@ -1,4 +1,4 @@
-import type { MatchResult, PracticeQuestion } from '../types/curriculum';
+import type { AnswerRule, MatchResult, PracticeQuestion, SpeechMatchTier } from '../types/curriculum';
 
 const CONTRACTION_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\bi'm\b/g, 'i am'],
@@ -10,19 +10,44 @@ const CONTRACTION_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\bcant\b/g, 'cannot'],
   [/\bdon't\b/g, 'do not'],
   [/\bdont\b/g, 'do not'],
+  [/\bdidn't\b/g, 'did not'],
+  [/\bdidnt\b/g, 'did not'],
+  [/\bdoesn't\b/g, 'does not'],
+  [/\bdoesnt\b/g, 'does not'],
+  [/\bisn't\b/g, 'is not'],
+  [/\bisnt\b/g, 'is not'],
+  [/\baren't\b/g, 'are not'],
+  [/\barent\b/g, 'are not'],
   [/\bit's\b/g, 'it is'],
+  [/\bits\b/g, 'it is'],
   [/\bthat's\b/g, 'that is'],
+  [/\bthats\b/g, 'that is'],
   [/\bwhat's\b/g, 'what is'],
+  [/\bwhats\b/g, 'what is'],
+  [/\bwhere's\b/g, 'where is'],
+  [/\bwheres\b/g, 'where is'],
+  [/\bthere's\b/g, 'there is'],
   [/\bhe's\b/g, 'he is'],
   [/\bshe's\b/g, 'she is'],
   [/\bwe're\b/g, 'we are'],
   [/\bthey're\b/g, 'they are'],
+  [/\blet's\b/g, 'let us'],
+  [/\blets\b/g, 'let us'],
+  [/\bgonna\b/g, 'going to'],
+  [/\bwanna\b/g, 'want to'],
+  [/\bgotta\b/g, 'got to'],
+  [/\bpyjamas\b/g, 'pajamas'],
   [/\bt-shirt\b/g, 't shirt'],
   [/\btshirt\b/g, 't shirt'],
   [/\bice-cream\b/g, 'ice cream'],
   [/\bicecream\b/g, 'ice cream'],
   [/\bhot-dog\b/g, 'hot dog'],
   [/\bhotdog\b/g, 'hot dog'],
+  [/\bteddy-bear\b/g, 'teddy bear'],
+  [/\bteddybear\b/g, 'teddy bear'],
+  [/\btoy-car\b/g, 'toy car'],
+  [/\btoycar\b/g, 'toy car'],
+  [/\blivingroom\b/g, 'living room'],
   [/\bso-so\b/g, 'so so'],
 ];
 
@@ -46,6 +71,69 @@ const NOISE_ONLY_UTTERANCES = new Set([
   'and',
   'so',
 ]);
+
+// Communicative frames used across HoneyBees Pre-A1 missions for tier classification
+const AUTONOMOUS_FRAME_REGEXES: RegExp[] = [
+  /\bi am wearing\s+\w+/,
+  /\bi am going to\s+\w+/,
+  /\bit is for my\s+\w+/,
+  /\bthis is my\s+\w+/,
+  /\bit is\s+(sunny|rainy|cloudy|cold|hot|windy)\b/,
+  /\bi want (a|an|to)\s+\w+/,
+  /\bi need (a|an|my|some)?\s*\w+/,
+  /\bi (have got|have)\s+(a|an|my|some)?\s*\w+/,
+  /\bi (like|do not like|love)\s+\w+/,
+  /\bi (can|cannot)\s+\w+/,
+  /\b(she|he|mom|dad|brother|sister|grandma|grandpa|benny)\s+is\s+in\s+the\s+\w+/,
+  /\b(first|then)\s+i\s+\w+/,
+  /\bi (wake up|wash my face|brush my teeth|eat breakfast|get dressed|go to school|take a bath|put on my pajamas|go to bed)\b/,
+  /\b(yes|no)\s+i\s+(am|can|cannot|do|do not|did|did not)\b/,
+  /\b(what are you wearing|how is the weather|what do you want|what do you want to do|what are you going to do|where is\s+\w+|who is\s+\w+|how are you|what do you do|are you sleepy|do you want to\s+\w+)\b/,
+];
+
+const GUIDED_FRAME_REGEXES: RegExp[] = [
+  /\b(wearing|going to|for my|this is|is my|in the|want a|want to|i am|i need|i have|i like|i can|first|then|take a bath|put on|go to bed|brush my|wake up|wash my|eat breakfast|get dressed|go to school|what are|what do|where is|how is|how are|who is|are you|do you)\b/,
+];
+
+const TIER_LABELS_ES: Record<SpeechMatchTier, string> = {
+  autonomous_chunk: '¡Frase completa en inglés!',
+  guided_chunk: '¡Buena expresión con apoyo!',
+  vocabulary: '¡Palabra clave lograda!',
+};
+
+function matchesAnyPattern(text: string, patterns?: string[]): boolean {
+  if (!patterns || patterns.length === 0) return false;
+  for (const patternStr of patterns) {
+    try {
+      const regex = new RegExp(patternStr, 'i');
+      if (regex.test(text)) return true;
+    } catch {
+      // Ignore malformed regex in externally edited JSON curriculum files
+    }
+  }
+  return false;
+}
+
+function classifyMatchTier(rule: AnswerRule, normalized: string): SpeechMatchTier {
+  if (matchesAnyPattern(normalized, rule.autonomousChunkPatterns)) {
+    return 'autonomous_chunk';
+  }
+  if (matchesAnyPattern(normalized, rule.guidedChunkPatterns)) {
+    return 'guided_chunk';
+  }
+
+  const wordCount = normalized.split(' ').filter(Boolean).length;
+  if (wordCount >= 3 && AUTONOMOUS_FRAME_REGEXES.some((re) => re.test(normalized))) {
+    return 'autonomous_chunk';
+  }
+  if (wordCount >= 2 && GUIDED_FRAME_REGEXES.some((re) => re.test(normalized))) {
+    return 'guided_chunk';
+  }
+  if (wordCount >= 4 && matchesAnyPattern(normalized, rule.patterns)) {
+    return 'autonomous_chunk';
+  }
+  return 'vocabulary';
+}
 
 /**
  * Normalizes capitalization, punctuation, contractions, and non-speech markers
@@ -80,13 +168,26 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/**
- * Deterministic, rule-based conversation matcher.
- * Never tells a child their pronunciation is wrong; returns warm encouragement
- * on valid matches or "Let's try again!" when recognition is uncertain.
- */
-export function evaluateAnswer(
-  question: PracticeQuestion,
+function buildMatchedResult(
+  rule: AnswerRule,
+  normalized: string,
+  rawTranscript: string,
+): MatchResult {
+  const matchTier = classifyMatchTier(rule, normalized);
+  return {
+    matched: true,
+    feedbackText: rule.feedbackText,
+    feedbackAudioId: rule.feedbackAudioId,
+    matchedRuleId: rule.id,
+    matchTier,
+    tierLabelEs: TIER_LABELS_ES[matchTier],
+    normalizedText: normalized,
+    rawText: rawTranscript,
+  };
+}
+
+export function evaluateSpokenRules(
+  rules: AnswerRule[],
   rawTranscript: string,
   retryText = "Let's try again!",
   retryAudioId = 'retry_try_again',
@@ -103,54 +204,28 @@ export function evaluateAnswer(
     };
   }
 
-  for (const rule of question.rules) {
-    // 1. Check keyword / phrase match with clean word boundaries
+  for (const rule of rules) {
+    // 1. Check flexible autonomous/guided/grammatical patterns first
+    if (
+      matchesAnyPattern(normalized, rule.autonomousChunkPatterns) ||
+      matchesAnyPattern(normalized, rule.guidedChunkPatterns) ||
+      matchesAnyPattern(normalized, rule.patterns)
+    ) {
+      return buildMatchedResult(rule, normalized, rawTranscript);
+    }
+
+    // 2. Check keyword / phrase match with clean word boundaries
     for (const rawKeyword of rule.keywords) {
       const keyword = normalizeUtterance(rawKeyword);
       if (!keyword) continue;
 
       if (normalized === keyword) {
-        return {
-          matched: true,
-          feedbackText: rule.feedbackText,
-          feedbackAudioId: rule.feedbackAudioId,
-          matchedRuleId: rule.id,
-          normalizedText: normalized,
-          rawText: rawTranscript,
-        };
+        return buildMatchedResult(rule, normalized, rawTranscript);
       }
 
       const boundaryRegex = new RegExp(`(?:^|\\s)${escapeRegExp(keyword)}(?:$|\\s)`, 'i');
       if (boundaryRegex.test(normalized)) {
-        return {
-          matched: true,
-          feedbackText: rule.feedbackText,
-          feedbackAudioId: rule.feedbackAudioId,
-          matchedRuleId: rule.id,
-          normalizedText: normalized,
-          rawText: rawTranscript,
-        };
-      }
-    }
-
-    // 2. Check flexible grammatical patterns (e.g., "i like <food>", "i've got <item>")
-    if (rule.patterns) {
-      for (const patternStr of rule.patterns) {
-        try {
-          const regex = new RegExp(patternStr, 'i');
-          if (regex.test(normalized)) {
-            return {
-              matched: true,
-              feedbackText: rule.feedbackText,
-              feedbackAudioId: rule.feedbackAudioId,
-              matchedRuleId: rule.id,
-              normalizedText: normalized,
-              rawText: rawTranscript,
-            };
-          }
-        } catch {
-          // Ignore malformed regex in externally edited JSON curriculum files
-        }
+        return buildMatchedResult(rule, normalized, rawTranscript);
       }
     }
   }
@@ -163,4 +238,19 @@ export function evaluateAnswer(
     normalizedText: normalized,
     rawText: rawTranscript,
   };
+}
+
+/**
+ * Deterministic, rule-based conversation matcher.
+ * Never tells a child their pronunciation is wrong; returns warm encouragement
+ * on valid matches (distinguishing vocabulary, guided chunk, and autonomous chunk)
+ * or "Let's try again!" when recognition is uncertain.
+ */
+export function evaluateAnswer(
+  question: PracticeQuestion,
+  rawTranscript: string,
+  retryText = "Let's try again!",
+  retryAudioId = 'retry_try_again',
+): MatchResult {
+  return evaluateSpokenRules(question.rules, rawTranscript, retryText, retryAudioId);
 }

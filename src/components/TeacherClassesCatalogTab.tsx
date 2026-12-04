@@ -177,41 +177,53 @@ export function TeacherClassesCatalogTab({
                     </div>
                     <span className="text-xs font-bold text-[#663399]">
                       {mod.lessons.length}{' '}
-                      {mod.lessons.length === 1 ? 'clase lista' : 'clases listas'}
+                      {mod.lessons.length === 1 ? 'clase cargada' : 'clases cargadas'}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                    {mod.lessons.map((lessonRef) => (
-                      <article
-                        key={lessonRef.id}
-                        className="rounded-2xl bg-[#FDFBF7] border border-[#663399]/14 p-4 flex flex-col justify-between gap-3.5"
-                      >
-                        <div className="space-y-1.5">
-                          <p className="text-[11px] font-extrabold text-[#663399]">
-                            {isTrial ? `Clase Muestra ${lessonRef.week}` : `Sesión ${lessonRef.week}`} · {lessonRef.level}
-                          </p>
-                          <h4 className="font-display text-base font-extrabold text-[#2A1442] leading-snug">
-                            {lessonRef.shortTitle}
-                          </h4>
-                          <p className="text-xs text-[#594372] leading-relaxed">
-                            {lessonRef.canDoEs}
-                          </p>
-                          <p className="text-[11px] font-semibold text-[#4B2273] bg-[#FAF5FF] border border-[#663399]/12 rounded-xl px-2.5 py-1.5">
-                            {lessonRef.targetStructure}
-                          </p>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => onPreviewLesson(prog, modNum, lessonRef.week)}
-                          className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#663399] hover:bg-[#552882] text-white font-display text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+                    {mod.lessons.map((lessonRef) => {
+                      const isDraft = lessonRef.reviewStatus === 'draft_pending_review';
+                      return (
+                        <article
+                          key={lessonRef.id}
+                          className="rounded-2xl bg-[#FDFBF7] border border-[#663399]/14 p-4 flex flex-col justify-between gap-3.5"
                         >
-                          <Play className="w-3.5 h-3.5 fill-current text-[#FFD600]" aria-hidden="true" />
-                          Ver actividades
-                        </button>
-                      </article>
-                    ))}
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="text-[11px] font-extrabold text-[#663399]">
+                                {isTrial ? `Clase Muestra ${lessonRef.week}` : `Misión ${String(lessonRef.week).padStart(2, '0')}`} · {lessonRef.level}
+                              </p>
+                              <span
+                                className={`text-[10px] font-bold ${
+                                  isDraft ? 'text-amber-700' : 'text-emerald-700'
+                                }`}
+                              >
+                                {isDraft ? 'En revisión pedagógica' : 'Oficial'}
+                              </span>
+                            </div>
+                            <h4 className="font-display text-base font-extrabold text-[#2A1442] leading-snug">
+                              {lessonRef.shortTitle}
+                            </h4>
+                            <p className="text-xs text-[#594372] leading-relaxed">
+                              {lessonRef.canDoEs}
+                            </p>
+                            <p className="text-[11px] font-semibold text-[#4B2273] bg-[#FAF5FF] border border-[#663399]/12 rounded-xl px-2.5 py-1.5">
+                              {lessonRef.targetStructure}
+                            </p>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => onPreviewLesson(prog, modNum, lessonRef.week)}
+                            className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#663399] hover:bg-[#552882] text-white font-display text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+                          >
+                            <Play className="w-3.5 h-3.5 fill-current text-[#FFD600]" aria-hidden="true" />
+                            {isDraft ? 'Revisar actividades' : 'Ver actividades'}
+                          </button>
+                        </article>
+                      );
+                    })}
                   </div>
                 </section>
               );

@@ -1,0 +1,641 @@
+{
+  "id": "honeybees-my-little-world-challenge",
+  "moduleId": "honeybees-module-1",
+  "week": 12,
+  "title": "HoneyBees — My Little World Challenge",
+  "subtitle": "Happy English · Final Listening & Speaking Celebration with Benny!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Integrar y demostrar de forma comunicativa los chunks principales de todo el módulo My Little World (sin introducir gramática nueva).",
+  "mainChunks": [
+    "I am...",
+    "I'm wearing...",
+    "It's sunny/rainy...",
+    "This is my...",
+    "In the...",
+    "First..., then...",
+    "I want a...",
+    "It's for my...",
+    "I want to...",
+    "I'm going to..."
+  ],
+  "priorKnowledgeRecycled": [
+    "Todo el módulo My Little World (Misiones 01–11)",
+    "Survival English"
+  ],
+  "presencialSequenceHintEs": "Desbloquear como reto final integrador del módulo antes de la entrega de medallas/diplomas.",
+  "onlineSequenceHintEs": "Ideal como celebración final previa al Show & Tell de cierre en Online LIVE.",
+  "estimatedMinutes": 9,
+  "welcomeAudioId": "m12_welcome",
+  "welcomeText": "Hooray! Welcome to the My Little World Challenge! Let's celebrate all the English you know!",
+  "completionAudioId": "m12_complete",
+  "completionText": "You did it! You completed My Little World! Benny is so proud of you, champion!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "yesNoGame": {
+    "title": "Benny's World Quiz: Yes or No?",
+    "subtitleEs": "¡Demuestra cuánto entiendes en inglés! Mira el dibujo, escucha a Benny y toca YES o NO.",
+    "promptAudioId": "m12_yn_prompt",
+    "promptText": "Challenge time! Look and listen: Yes or No?",
+    "doneAudioId": "m12_yn_done",
+    "doneText": "Woohoo! Now you are ready for your final chat with Benny!",
+    "rounds": [
+      {
+        "id": "m12_yn_1",
+        "visualType": "weather_sunny",
+        "visualLabel": "Sunny day",
+        "spokenSentence": "It's sunny!",
+        "audioId": "m04_item_sunny",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! It's sunny!",
+        "correctFeedbackAudioId": "m04_ok_sunny",
+        "wrongFeedbackText": "Look at the big smiling sun! It's sunny!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m12_yn_2",
+        "visualType": "room_kitchen",
+        "visualLabel": "Kitchen",
+        "spokenSentence": "Sister is in the bedroom!",
+        "audioId": "m06_item_bedroom",
+        "isTrue": false,
+        "correctFeedbackText": "Smart! That is the kitchen!",
+        "correctFeedbackAudioId": "m06_ok_kitchen",
+        "wrongFeedbackText": "Look at the stove and fridge — it's the kitchen!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m12_yn_3",
+        "visualType": "gift_for_family",
+        "visualLabel": "Gift for mom",
+        "spokenSentence": "It's for my mom!",
+        "audioId": "m09_item_for_mom",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! A sweet gift for mom!",
+        "correctFeedbackAudioId": "m09_ok_for_mom",
+        "wrongFeedbackText": "Look at the gift box with a heart! It's for my mom!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m12_yn_4",
+        "visualType": "action_dance",
+        "visualLabel": "Dance",
+        "spokenSentence": "I go to bed!",
+        "audioId": "m07_card_go_to_bed",
+        "isTrue": false,
+        "correctFeedbackText": "Haha, good catch! That is dance!",
+        "correctFeedbackAudioId": "m10_ok_dance",
+        "wrongFeedbackText": "Look at the music notes! That is dance!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m12_q1_me_and_clothes",
+      "order": 1,
+      "visualType": "wearing",
+      "promptText": "Hi champion! How are you and what are you wearing?",
+      "promptAudioId": "m12_q1_prompt",
+      "exampleText": "I'm happy! I'm wearing a t-shirt!",
+      "exampleAudioId": "m12_q1_example",
+      "parentTipEs": "Reto 1: puede responder cómo se siente (\"I'm happy\"), qué trae puesto (\"I'm wearing a t-shirt / pants / dress / shoes\") o ambas cosas.",
+      "quickChoices": [
+        {
+          "label": "I'm happy! I'm wearing a t-shirt!",
+          "spokenValue": "I'm happy I'm wearing a t-shirt",
+          "icon": "shirt"
+        },
+        {
+          "label": "I'm great! I'm wearing pants!",
+          "spokenValue": "I'm great I'm wearing pants",
+          "icon": "pants"
+        },
+        {
+          "label": "I'm wearing a dress!",
+          "spokenValue": "I'm wearing a dress",
+          "icon": "dress"
+        },
+        {
+          "label": "I'm happy!",
+          "spokenValue": "I'm happy",
+          "icon": "smile"
+        }
+      ],
+      "rules": [
+        {
+          "id": "challenge_q1_rule",
+          "keywords": [
+            "happy",
+            "good",
+            "fine",
+            "great",
+            "excited",
+            "sleepy",
+            "t shirt",
+            "shirt",
+            "pants",
+            "jeans",
+            "shorts",
+            "dress",
+            "shoes",
+            "socks",
+            "jacket",
+            "hat",
+            "pajamas"
+          ],
+          "patterns": [
+            "\\b(i am happy|i am good|i am fine|i am great|i am wearing)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi am wearing\\s+(a |an |my )?[a-z]+",
+            "\\bi am (happy|good|fine|great).*wearing\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(i am|wearing)\\s+[a-z]+"
+          ],
+          "feedbackText": "Awesome start! You look and sound amazing!",
+          "feedbackAudioId": "m12_fb_q1"
+        }
+      ]
+    },
+    {
+      "id": "m12_q2_weather_need",
+      "order": 2,
+      "visualType": "weather_clothes",
+      "promptText": "How is the weather today, and what do you need?",
+      "promptAudioId": "m12_q2_prompt",
+      "exampleText": "It's sunny! I need a hat!",
+      "exampleAudioId": "m12_q2_example",
+      "parentTipEs": "Reto 2: combina clima y necesidad (\"It's sunny! I need a hat!\" / \"It's rainy! I need an umbrella!\" / \"It's cold! I need a jacket!\") o dice una de las dos.",
+      "quickChoices": [
+        {
+          "label": "It's sunny! I need a hat!",
+          "spokenValue": "It's sunny I need a hat",
+          "icon": "sun"
+        },
+        {
+          "label": "It's rainy! I need an umbrella!",
+          "spokenValue": "It's rainy I need an umbrella",
+          "icon": "umbrella"
+        },
+        {
+          "label": "It's cold! I need a jacket!",
+          "spokenValue": "It's cold I need a jacket",
+          "icon": "jacket"
+        },
+        {
+          "label": "It's cloudy!",
+          "spokenValue": "It's cloudy",
+          "icon": "cloud"
+        }
+      ],
+      "rules": [
+        {
+          "id": "challenge_q2_rule",
+          "keywords": [
+            "sunny",
+            "rainy",
+            "cloudy",
+            "cold",
+            "hot",
+            "sun",
+            "rain",
+            "clouds",
+            "umbrella",
+            "jacket",
+            "hat",
+            "water",
+            "shoes",
+            "boots"
+          ],
+          "patterns": [
+            "\\b(it is|i need|i am wearing)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit is (sunny|rainy|cloudy|cold).*\\b(i need|i am wearing)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(it is|i need)\\s+[a-z]+"
+          ],
+          "feedbackText": "Brilliant! You are ready for any weather!",
+          "feedbackAudioId": "m04_fb_q5"
+        }
+      ]
+    },
+    {
+      "id": "m12_q3_family_house",
+      "order": 3,
+      "visualType": "family_group",
+      "promptText": "Tell Benny about your family! Who is it and where are they?",
+      "promptAudioId": "m12_q3_prompt",
+      "exampleText": "This is my mom! She is in the kitchen!",
+      "exampleAudioId": "m12_q3_example",
+      "parentTipEs": "Reto 3: presenta a un familiar (\"This is my mom / dad / brother / sister / grandma / grandpa\") y/o dice en qué cuarto está (\"in the kitchen / bedroom / living room / bathroom\").",
+      "quickChoices": [
+        {
+          "label": "This is my mom! In the kitchen!",
+          "spokenValue": "This is my mom in the kitchen",
+          "icon": "heart"
+        },
+        {
+          "label": "This is my dad! In the living room!",
+          "spokenValue": "This is my dad in the living room",
+          "icon": "star"
+        },
+        {
+          "label": "This is my sister! In the bedroom!",
+          "spokenValue": "This is my sister in the bedroom",
+          "icon": "smile"
+        },
+        {
+          "label": "This is my family!",
+          "spokenValue": "This is my family",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "challenge_q3_rule",
+          "keywords": [
+            "mom",
+            "mommy",
+            "dad",
+            "daddy",
+            "brother",
+            "sister",
+            "grandma",
+            "grandpa",
+            "family",
+            "kitchen",
+            "bedroom",
+            "bathroom",
+            "living room",
+            "house"
+          ],
+          "patterns": [
+            "\\b(this is my|in the) [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bthis is my [a-z]+",
+            "\\bin the (kitchen|bedroom|bathroom|living room)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(my|in the) [a-z]+"
+          ],
+          "feedbackText": "Wonderful! Benny loves meeting your family!",
+          "feedbackAudioId": "m05_fb_q5"
+        }
+      ]
+    },
+    {
+      "id": "m12_q4_routines",
+      "order": 4,
+      "visualType": "night_routine",
+      "promptText": "Tell Benny your routine! First... then...",
+      "promptAudioId": "m12_q4_prompt",
+      "exampleText": "First, I brush my teeth. Then, I go to bed!",
+      "exampleAudioId": "m07_q5_example",
+      "parentTipEs": "Reto 4: puede contar acciones de mañana o de noche (wake up, wash my face, brush my teeth, eat breakfast, take a bath, put on my pajamas, go to bed).",
+      "quickChoices": [
+        {
+          "label": "First I wake up, then I eat breakfast!",
+          "spokenValue": "First I wake up then I eat breakfast",
+          "icon": "sun"
+        },
+        {
+          "label": "First I take a bath, then I go to bed!",
+          "spokenValue": "First I take a bath then I go to bed",
+          "icon": "moon"
+        },
+        {
+          "label": "I brush my teeth!",
+          "spokenValue": "I brush my teeth",
+          "icon": "smile"
+        }
+      ],
+      "rules": [
+        {
+          "id": "challenge_q4_rule",
+          "keywords": [
+            "wake up",
+            "wash my face",
+            "brush my teeth",
+            "brush",
+            "teeth",
+            "eat breakfast",
+            "breakfast",
+            "get dressed",
+            "go to school",
+            "school",
+            "take a bath",
+            "bath",
+            "pajamas",
+            "go to bed",
+            "bed",
+            "sleep"
+          ],
+          "patterns": [
+            "\\b(first|then|i wake up|i brush|i eat|i take|i put on|i go to)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bfirst.*\\bthen\\b",
+            "\\bi (wake up|wash my face|brush my teeth|eat breakfast|get dressed|go to school|take a bath|put on my pajamas|go to bed)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(first|then|brush|bath|pajamas|breakfast)\\b"
+          ],
+          "feedbackText": "Super routine! You speak English like a pro!",
+          "feedbackAudioId": "m07_fb_q5"
+        }
+      ]
+    },
+    {
+      "id": "m12_q5_wishes_gifts",
+      "order": 5,
+      "visualType": "gift_for_family",
+      "promptText": "What toy do you want, or who is a gift for?",
+      "promptAudioId": "m12_q5_prompt",
+      "exampleText": "I want a ball! It's for my brother!",
+      "exampleAudioId": "m12_q5_example",
+      "parentTipEs": "Reto 5: puede expresar un deseo (\"I want a teddy bear / robot / doll / ball\") y/o decir para quién es un regalo (\"It's for my mom / dad / sister / brother\").",
+      "quickChoices": [
+        {
+          "label": "I want a ball! It's for my brother!",
+          "spokenValue": "I want a ball it's for my brother",
+          "icon": "star"
+        },
+        {
+          "label": "I want a teddy bear!",
+          "spokenValue": "I want a teddy bear",
+          "icon": "heart"
+        },
+        {
+          "label": "It's for my mom!",
+          "spokenValue": "It's for my mom",
+          "icon": "smile"
+        },
+        {
+          "label": "I want a robot!",
+          "spokenValue": "I want a robot",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "challenge_q5_rule",
+          "keywords": [
+            "teddy bear",
+            "teddy",
+            "ball",
+            "doll",
+            "robot",
+            "toy car",
+            "car",
+            "blocks",
+            "toy",
+            "mom",
+            "dad",
+            "brother",
+            "sister",
+            "grandma",
+            "grandpa",
+            "family"
+          ],
+          "patterns": [
+            "\\b(i want a|i want|it is for my|for my) [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi want (a |an )?[a-z]+",
+            "\\bit is for my [a-z]+"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(want a|for my) [a-z]+"
+          ],
+          "feedbackText": "Awesome! What a thoughtful superstar!",
+          "feedbackAudioId": "m09_fb_q5"
+        }
+      ]
+    },
+    {
+      "id": "m12_q6_final_plan",
+      "order": 6,
+      "visualType": "world_challenge",
+      "promptText": "Final challenge! What are you going to do after class?",
+      "promptAudioId": "m12_q6_prompt",
+      "exampleText": "I'm going to play and dance!",
+      "exampleAudioId": "m12_q6_example",
+      "parentTipEs": "Cierre celebratorio: puede responder con \"I'm going to...\", \"I want to...\" o \"I can...\" + cualquier acción (play, jump, dance, run, swim, sing, eat, sleep).",
+      "quickChoices": [
+        {
+          "label": "I'm going to play!",
+          "spokenValue": "I'm going to play",
+          "icon": "star"
+        },
+        {
+          "label": "I'm going to dance!",
+          "spokenValue": "I'm going to dance",
+          "icon": "smile"
+        },
+        {
+          "label": "I want to swim!",
+          "spokenValue": "I want to swim",
+          "icon": "water"
+        },
+        {
+          "label": "I can sing!",
+          "spokenValue": "I can sing",
+          "icon": "heart"
+        }
+      ],
+      "rules": [
+        {
+          "id": "challenge_q6_rule",
+          "keywords": [
+            "play",
+            "jump",
+            "dance",
+            "run",
+            "swim",
+            "sing",
+            "eat",
+            "sleep",
+            "draw",
+            "read",
+            "rest",
+            "bath",
+            "bed",
+            "pizza",
+            "family"
+          ],
+          "patterns": [
+            "\\bi (am going to|want to|can) [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi (am going to|want to|can) [a-z]+"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(going to|want to|can) [a-z]+"
+          ],
+          "feedbackText": "Hooray! You finished My Little World! You are a true HoneyBees Champion!",
+          "feedbackAudioId": "m12_fb_q6"
+        }
+      ]
+    }
+  ],
+  "magicBoxGame": {
+    "title": "My Little World Treasure Chest!",
+    "subtitleEs": "Abre los 3 cofres mágicos finales usando todo el inglés que aprendiste.",
+    "theme": "treasure_chest",
+    "promptAudioId": "m12_mb_prompt",
+    "promptText": "Use your English superpowers to open the 3 finale chests!",
+    "doneAudioId": "m12_mb_done",
+    "doneText": "Champion! You unlocked every My Little World chest!",
+    "items": [
+      {
+        "id": "m12_mb_1",
+        "boxLabelEs": "Cofre Final 1",
+        "clueText": "Weather superpower!",
+        "clueAudioId": "m12_mb_clue1",
+        "targetPhrase": "It's sunny!",
+        "targetAudioId": "m12_mb_t1",
+        "revealVisualType": "weather_sunny",
+        "revealTitle": "It's sunny!",
+        "revealFeedbackText": "Brilliant! Sunny and ready!",
+        "revealFeedbackAudioId": "m12_mb_fb1",
+        "rules": [
+          {
+            "id": "mb12_weather",
+            "keywords": [
+              "it is sunny",
+              "sunny",
+              "sun"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bit is sunny\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bsunny\\b"
+            ],
+            "feedbackText": "Brilliant! Sunny and ready!",
+            "feedbackAudioId": "m12_mb_fb1"
+          }
+        ]
+      },
+      {
+        "id": "m12_mb_2",
+        "boxLabelEs": "Cofre Final 2",
+        "clueText": "Family superpower!",
+        "clueAudioId": "m12_mb_clue2",
+        "targetPhrase": "This is my family!",
+        "targetAudioId": "m12_mb_t2",
+        "revealVisualType": "family_group",
+        "revealTitle": "This is my family!",
+        "revealFeedbackText": "Yay! What a happy family!",
+        "revealFeedbackAudioId": "m12_mb_fb2",
+        "rules": [
+          {
+            "id": "mb12_family",
+            "keywords": [
+              "family",
+              "mom",
+              "dad"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bthis is my family\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bmy family\\b"
+            ],
+            "feedbackText": "Yay! What a happy family!",
+            "feedbackAudioId": "m12_mb_fb2"
+          }
+        ]
+      },
+      {
+        "id": "m12_mb_3",
+        "boxLabelEs": "Cofre Final 3",
+        "clueText": "Future plan superpower!",
+        "clueAudioId": "m12_mb_clue3",
+        "targetPhrase": "I’m going to play!",
+        "targetAudioId": "m11_item_play",
+        "revealVisualType": "action_play",
+        "revealTitle": "I’m going to play!",
+        "revealFeedbackText": "Woohoo! Let’s celebrate and play!",
+        "revealFeedbackAudioId": "m11_ok_play",
+        "rules": [
+          {
+            "id": "mb12_plan",
+            "keywords": [
+              "play",
+              "going to play",
+              "dance",
+              "sing"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi am going to (play|dance|sing)\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bgoing to (play|dance|sing)\\b"
+            ],
+            "feedbackText": "Woohoo! Let’s celebrate and play!",
+            "feedbackAudioId": "m11_ok_play"
+          }
+        ]
+      }
+    ]
+  },
+  "askBenny": {
+    "title": "Grand Finale: Ask Benny!",
+    "subtitleEs": "¡Gran final! Saluda y pregúntale a Benny cómo está para celebrar.",
+    "promptAudioId": "m12_ask_prompt",
+    "promptText": "Grand finale! Ask Benny: How are you, Benny?",
+    "targetQuestionText": "How are you, Benny?",
+    "targetQuestionAudioId": "m11_q1_prompt",
+    "parentTipEs": "Toca «Escuchar modelo» y dile a Benny: «How are you, Benny?». También cuenta «How are you?» o «Benny!».",
+    "visualType": "world_challenge",
+    "rules": [
+      {
+        "id": "ask_m12_finale",
+        "keywords": [
+          "how are you benny",
+          "how are you",
+          "are you happy",
+          "benny"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bhow are you( benny)?\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(how are|are you|benny)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "ask_great_question"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m12_ask_r1",
+        "text": "I am happy! I'm going to dance!",
+        "audioId": "m12_ask_r1",
+        "visualType": "action_dance",
+        "badgeEs": "¡A bailar!"
+      },
+      {
+        "id": "m12_ask_r2",
+        "text": "I am great! I'm wearing a hat!",
+        "audioId": "m12_ask_r2",
+        "visualType": "hat",
+        "badgeEs": "¡Sombrero!"
+      },
+      {
+        "id": "m12_ask_r3",
+        "text": "I am happy! It's sunny!",
+        "audioId": "m12_ask_r3",
+        "visualType": "weather_sunny",
+        "badgeEs": "¡Día soleado!"
+      }
+    ],
+    "doneAudioId": "m12_ask_done",
+    "doneText": "You are a My Little World superstar!"
+  }
+}

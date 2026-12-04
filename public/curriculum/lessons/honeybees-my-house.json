@@ -1,0 +1,538 @@
+{
+  "id": "honeybees-my-house",
+  "moduleId": "honeybees-module-1",
+  "week": 6,
+  "title": "HoneyBees — My House",
+  "subtitle": "Happy English · Find your family in the house!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Identificar y comunicar en qué cuarto de la casa están los personajes usando Where is...? y In the..., recuperando familia y preposiciones.",
+  "mainChunks": [
+    "Where is...?",
+    "In the..."
+  ],
+  "priorKnowledgeRecycled": [
+    "Where is...?",
+    "In, on, under",
+    "Familia (mom, dad, brother, sister, grandma, grandpa)"
+  ],
+  "presencialSequenceHintEs": "Reforzar después de jugar a esconder figuras de la familia dentro de una casa de cartón o mapa.",
+  "onlineSequenceHintEs": "Excelente para el juego 'Where is Mom?' mostrando cuartos en pantalla en Online LIVE.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "m06_welcome",
+  "welcomeText": "Welcome to my house! Let's play hide and seek and ask Where is everyone?",
+  "completionAudioId": "m06_complete",
+  "completionText": "You found everyone in the house! Amazing job saying in the kitchen and in the bedroom!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "yesNoGame": {
+    "title": "Hide & Seek: Yes or No?",
+    "subtitleEs": "Mira el cuarto de la casa y escucha a Benny. ¿Es el cuarto correcto? Toca YES o NO.",
+    "promptAudioId": "m06_yn_prompt",
+    "promptText": "Look at the room! Is Benny right? Yes or No?",
+    "doneAudioId": "m06_yn_done",
+    "doneText": "You are a house detective! Great job!",
+    "rounds": [
+      {
+        "id": "m06_yn_1",
+        "visualType": "room_kitchen",
+        "visualLabel": "Kitchen",
+        "spokenSentence": "Mom is in the kitchen!",
+        "audioId": "m06_item_kitchen",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! That is the kitchen!",
+        "correctFeedbackAudioId": "m06_ok_kitchen",
+        "wrongFeedbackText": "Look at the pot and fridge! It's the kitchen!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m06_yn_2",
+        "visualType": "room_bedroom",
+        "visualLabel": "Bedroom",
+        "spokenSentence": "Brother is in the bathroom!",
+        "audioId": "m06_item_bathroom",
+        "isTrue": false,
+        "correctFeedbackText": "Nice catch! Look at the bed — it's the bedroom!",
+        "correctFeedbackAudioId": "m06_ok_bedroom",
+        "wrongFeedbackText": "There is a cozy bed here! It's the bedroom!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m06_yn_3",
+        "visualType": "room_living_room",
+        "visualLabel": "Living room",
+        "spokenSentence": "Dad is in the living room!",
+        "audioId": "m06_item_living_room",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! The big sofa is in the living room!",
+        "correctFeedbackAudioId": "m06_ok_living_room",
+        "wrongFeedbackText": "Look at the sofa and lamp! It's the living room!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m06_yn_4",
+        "visualType": "room_bathroom",
+        "visualLabel": "Bathroom",
+        "spokenSentence": "Mom is in the kitchen!",
+        "audioId": "m06_item_kitchen",
+        "isTrue": false,
+        "correctFeedbackText": "Awesome! Look at the bubbles — it's the bathroom!",
+        "correctFeedbackAudioId": "m06_ok_bathroom",
+        "wrongFeedbackText": "Look at the bathtub! It's the bathroom!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m06_q1_where_mom",
+      "order": 1,
+      "visualType": "room_kitchen",
+      "promptText": "Where is Mom?",
+      "promptAudioId": "m06_q1_prompt",
+      "exampleText": "In the kitchen!",
+      "exampleAudioId": "m06_q1_example",
+      "parentTipEs": "Anima a tu peque a decir \"In the kitchen!\" o \"Mom is in the kitchen!\". También vale decir \"kitchen\".",
+      "quickChoices": [
+        {
+          "label": "In the kitchen!",
+          "spokenValue": "In the kitchen",
+          "icon": "food"
+        },
+        {
+          "label": "Mom is in the kitchen!",
+          "spokenValue": "Mom is in the kitchen",
+          "icon": "heart"
+        },
+        {
+          "label": "Kitchen",
+          "spokenValue": "Kitchen",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "room_kitchen_rule",
+          "keywords": [
+            "kitchen",
+            "in the kitchen"
+          ],
+          "patterns": [
+            "\\b(mom is |she is )?in the kitchen\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(mom is |she is )?in the kitchen\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(in|the) kitchen\\b"
+          ],
+          "feedbackText": "Yay! Mom is in the kitchen!",
+          "feedbackAudioId": "m06_ok_kitchen"
+        }
+      ]
+    },
+    {
+      "id": "m06_q2_where_dad",
+      "order": 2,
+      "visualType": "room_living_room",
+      "promptText": "Where is Dad?",
+      "promptAudioId": "m06_q2_prompt",
+      "exampleText": "In the living room!",
+      "exampleAudioId": "m06_q2_example",
+      "parentTipEs": "Puede decir \"In the living room!\", \"Dad is in the living room!\", \"On the sofa!\" o \"Living room\".",
+      "quickChoices": [
+        {
+          "label": "In the living room!",
+          "spokenValue": "In the living room",
+          "icon": "star"
+        },
+        {
+          "label": "Dad is in the living room!",
+          "spokenValue": "Dad is in the living room",
+          "icon": "smile"
+        },
+        {
+          "label": "Living room",
+          "spokenValue": "Living room",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "room_living_rule",
+          "keywords": [
+            "living room",
+            "in the living room",
+            "sofa",
+            "couch"
+          ],
+          "patterns": [
+            "\\b(dad is |he is )?(in the living room|on the sofa)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(dad is |he is )?(in the living room|on the sofa)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bin the living\\b"
+          ],
+          "feedbackText": "Awesome! Dad is in the living room!",
+          "feedbackAudioId": "m06_ok_living_room"
+        }
+      ]
+    },
+    {
+      "id": "m06_q3_where_sister",
+      "order": 3,
+      "visualType": "room_bedroom",
+      "promptText": "Where is Sister?",
+      "promptAudioId": "m06_q3_prompt",
+      "exampleText": "In the bedroom!",
+      "exampleAudioId": "m06_q3_example",
+      "parentTipEs": "Puede decir \"In the bedroom!\", \"Sister is in the bedroom!\", \"On the bed!\" o \"Bedroom\".",
+      "quickChoices": [
+        {
+          "label": "In the bedroom!",
+          "spokenValue": "In the bedroom",
+          "icon": "moon"
+        },
+        {
+          "label": "Sister is in the bedroom!",
+          "spokenValue": "Sister is in the bedroom",
+          "icon": "heart"
+        },
+        {
+          "label": "Bedroom",
+          "spokenValue": "Bedroom",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "room_bedroom_rule",
+          "keywords": [
+            "bedroom",
+            "in the bedroom",
+            "bed",
+            "room"
+          ],
+          "patterns": [
+            "\\b(sister is |she is )?(in the bedroom|on the bed)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(sister is |she is )?(in the bedroom|on the bed)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(in|the) bedroom\\b"
+          ],
+          "feedbackText": "Great! Sister is in the bedroom!",
+          "feedbackAudioId": "m06_ok_bedroom"
+        }
+      ]
+    },
+    {
+      "id": "m06_q4_where_brother",
+      "order": 4,
+      "visualType": "room_bathroom",
+      "promptText": "Where is Brother?",
+      "promptAudioId": "m06_q4_prompt",
+      "exampleText": "In the bathroom!",
+      "exampleAudioId": "m06_q4_example",
+      "parentTipEs": "Puede decir \"In the bathroom!\", \"Brother is in the bathroom!\" o \"Bathroom\".",
+      "quickChoices": [
+        {
+          "label": "In the bathroom!",
+          "spokenValue": "In the bathroom",
+          "icon": "water"
+        },
+        {
+          "label": "Brother is in the bathroom!",
+          "spokenValue": "Brother is in the bathroom",
+          "icon": "smile"
+        },
+        {
+          "label": "Bathroom",
+          "spokenValue": "Bathroom",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "room_bathroom_rule",
+          "keywords": [
+            "bathroom",
+            "in the bathroom",
+            "restroom",
+            "bath"
+          ],
+          "patterns": [
+            "\\b(brother is |he is )?in the (bathroom|restroom)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(brother is |he is )?in the (bathroom|restroom)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(in|the) bathroom\\b"
+          ],
+          "feedbackText": "Super! Brother is in the bathroom!",
+          "feedbackAudioId": "m06_ok_bathroom"
+        }
+      ]
+    },
+    {
+      "id": "m06_q5_where_are_you",
+      "order": 5,
+      "visualType": "house_overview",
+      "promptText": "Where are you right now?",
+      "promptAudioId": "m06_q5_prompt",
+      "exampleText": "I'm in the living room!",
+      "exampleAudioId": "m06_q5_example",
+      "parentTipEs": "Pregunta real en casa: que mire alrededor y diga \"I'm in the living room!\", \"In the bedroom!\", \"In the kitchen!\" o \"In my house!\".",
+      "quickChoices": [
+        {
+          "label": "In the living room!",
+          "spokenValue": "I'm in the living room",
+          "icon": "star"
+        },
+        {
+          "label": "In the bedroom!",
+          "spokenValue": "I'm in the bedroom",
+          "icon": "moon"
+        },
+        {
+          "label": "In the kitchen!",
+          "spokenValue": "I'm in the kitchen",
+          "icon": "food"
+        },
+        {
+          "label": "In my house!",
+          "spokenValue": "I'm in my house",
+          "icon": "heart"
+        }
+      ],
+      "rules": [
+        {
+          "id": "room_self_location",
+          "keywords": [
+            "kitchen",
+            "bedroom",
+            "bathroom",
+            "living room",
+            "house",
+            "home",
+            "room",
+            "school",
+            "car",
+            "garden",
+            "table",
+            "chair",
+            "bed"
+          ],
+          "patterns": [
+            "\\b(i am )?(in|on|under) (the |my )?(kitchen|bedroom|bathroom|living room|house|home|room|bed|chair|table)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(i am )?in (the |my )?(kitchen|bedroom|bathroom|living room|house|home)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(in|on|under) (the |my )?[a-z]+"
+          ],
+          "feedbackText": "Awesome! Now Benny knows right where you are!",
+          "feedbackAudioId": "m06_fb_q5"
+        }
+      ]
+    }
+  ],
+  "helpBennyGame": {
+    "title": "Hide & Seek in Benny’s House!",
+    "subtitleEs": "Escucha la pista de Benny y toca la habitación correcta para encontrar a cada familiar.",
+    "theme": "house",
+    "promptAudioId": "m06_hb_prompt",
+    "promptText": "Let’s play hide and seek! Tap the right room to find the family!",
+    "doneAudioId": "m06_hb_done",
+    "doneText": "Peek-a-boo! You found everyone in the house!",
+    "rounds": [
+      {
+        "id": "m06_hb_1",
+        "sceneVisualType": "family_mom",
+        "sceneBadgeEs": "¿Dónde está Mom?",
+        "bennyPromptText": "Where is Mom? Mom is in the kitchen!",
+        "bennyPromptAudioId": "m06_hb_r1_p",
+        "helperTipEs": "Toca la habitación donde se cocina (kitchen).",
+        "choices": [
+          {
+            "id": "h1_kit",
+            "label": "Kitchen",
+            "visualType": "room_kitchen",
+            "isCorrect": true
+          },
+          {
+            "id": "h1_bed",
+            "label": "Bedroom",
+            "visualType": "room_bedroom",
+            "isCorrect": false
+          },
+          {
+            "id": "h1_bat",
+            "label": "Bathroom",
+            "visualType": "room_bathroom",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yes! Mom is in the kitchen!",
+        "successAudioId": "m06_hb_r1_ok",
+        "retryText": "Try the kitchen!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m06_hb_2",
+        "sceneVisualType": "family_dad",
+        "sceneBadgeEs": "¿Dónde está Dad?",
+        "bennyPromptText": "Where is Dad? Dad is in the living room!",
+        "bennyPromptAudioId": "m06_hb_r2_p",
+        "helperTipEs": "Toca la sala (living room).",
+        "choices": [
+          {
+            "id": "h2_bat",
+            "label": "Bathroom",
+            "visualType": "room_bathroom",
+            "isCorrect": false
+          },
+          {
+            "id": "h2_liv",
+            "label": "Living room",
+            "visualType": "room_living_room",
+            "isCorrect": true
+          },
+          {
+            "id": "h2_kit",
+            "label": "Kitchen",
+            "visualType": "room_kitchen",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yes! Dad is in the living room!",
+        "successAudioId": "m06_hb_r2_ok",
+        "retryText": "Try the living room!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m06_hb_3",
+        "sceneVisualType": "family_sister",
+        "sceneBadgeEs": "¿Dónde está Sister?",
+        "bennyPromptText": "Where is Sister? Sister is in the bedroom!",
+        "bennyPromptAudioId": "m06_hb_r3_p",
+        "helperTipEs": "Toca la recámara (bedroom).",
+        "choices": [
+          {
+            "id": "h3_bed",
+            "label": "Bedroom",
+            "visualType": "room_bedroom",
+            "isCorrect": true
+          },
+          {
+            "id": "h3_kit",
+            "label": "Kitchen",
+            "visualType": "room_kitchen",
+            "isCorrect": false
+          },
+          {
+            "id": "h3_liv",
+            "label": "Living room",
+            "visualType": "room_living_room",
+            "isCorrect": false
+          }
+        ],
+        "successText": "Yes! Sister is in the bedroom!",
+        "successAudioId": "m06_hb_r3_ok",
+        "retryText": "Try the bedroom!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m06_hb_4",
+        "sceneVisualType": "family_brother",
+        "sceneBadgeEs": "¿Dónde está Brother?",
+        "bennyPromptText": "Where is Brother? Brother is in the bathroom!",
+        "bennyPromptAudioId": "m06_hb_r4_p",
+        "helperTipEs": "Toca el baño (bathroom).",
+        "choices": [
+          {
+            "id": "h4_liv",
+            "label": "Living room",
+            "visualType": "room_living_room",
+            "isCorrect": false
+          },
+          {
+            "id": "h4_bed",
+            "label": "Bedroom",
+            "visualType": "room_bedroom",
+            "isCorrect": false
+          },
+          {
+            "id": "h4_bat",
+            "label": "Bathroom",
+            "visualType": "room_bathroom",
+            "isCorrect": true
+          }
+        ],
+        "successText": "Yes! Brother is in the bathroom!",
+        "successAudioId": "m06_hb_r4_ok",
+        "retryText": "Try the bathroom!",
+        "retryAudioId": "retry_try_again"
+      }
+    ]
+  },
+  "askBenny": {
+    "title": "Ask Benny: Where is Mom?",
+    "subtitleEs": "¡Ahora tú eres el detective de la casa! Pregúntale a Benny dónde está Mom.",
+    "promptAudioId": "m06_ask_prompt",
+    "promptText": "Your turn! Ask Benny: Where is Mom?",
+    "targetQuestionText": "Where is Mom?",
+    "targetQuestionAudioId": "m06_q1_prompt",
+    "parentTipEs": "Anima a tu peque a preguntar \"Where is Mom?\" (o \"Where is Dad?\") para que Benny le diga en qué cuarto está.",
+    "visualType": "house_overview",
+    "rules": [
+      {
+        "id": "ask_where_is",
+        "keywords": [
+          "where is mom",
+          "where is dad",
+          "where is",
+          "where",
+          "mom"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhere is (mom|dad|sister|brother|grandma|grandpa|benny)\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\bwhere (is|mom|dad)\\b"
+        ],
+        "feedbackText": "Super detective question!",
+        "feedbackAudioId": "m06_ask_r1"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m06_ask_r1",
+        "text": "In the kitchen!",
+        "audioId": "m06_ask_r1",
+        "visualType": "room_kitchen",
+        "badgeEs": "Cocina"
+      },
+      {
+        "id": "m06_ask_r2",
+        "text": "In the living room!",
+        "audioId": "m06_ask_r2",
+        "visualType": "room_living_room",
+        "badgeEs": "Sala"
+      },
+      {
+        "id": "m06_ask_r3",
+        "text": "In the bedroom!",
+        "audioId": "m06_ask_r3",
+        "visualType": "room_bedroom",
+        "badgeEs": "Recámara"
+      }
+    ],
+    "doneAudioId": "m06_ask_done",
+    "doneText": "Awesome house detective!"
+  }
+}

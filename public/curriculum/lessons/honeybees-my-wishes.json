@@ -1,0 +1,591 @@
+{
+  "id": "honeybees-my-wishes",
+  "moduleId": "honeybees-module-1",
+  "week": 8,
+  "title": "HoneyBees — My Wishes",
+  "subtitle": "Happy English · Share your wishes and favorite toys!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Expresar deseos y preferencias sobre juguetes usando What do you want? y I want a..., recuperando I like y I have.",
+  "mainChunks": [
+    "I want a...",
+    "What do you want?"
+  ],
+  "priorKnowledgeRecycled": [
+    "I like...",
+    "I have...",
+    "Colores",
+    "Please / Thank you"
+  ],
+  "presencialSequenceHintEs": "Ideal después de jugar a la 'Toy Shop' en el salón pidiendo juguetes con I want a...",
+  "onlineSequenceHintEs": "Perfecto para que el alumno muestre un juguete real en cámara y exprese cuál desea.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "m08_welcome",
+  "welcomeText": "Look at all these fun toys! Let's make a wish and say I want a!",
+  "completionAudioId": "m08_complete",
+  "completionText": "Hooray! What awesome wishes! Great job saying I want a in English!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "memoryGame": {
+    "title": "Toy Wish Memory!",
+    "subtitleEs": "Encuentra los pares de juguetes y escucha cómo se dice cada deseo en inglés.",
+    "promptAudioId": "m08_mem_prompt",
+    "promptText": "Tap two cards to match the toys!",
+    "matchAudioId": "m05_mem_match",
+    "matchText": "Great match!",
+    "doneAudioId": "m08_mem_done",
+    "doneText": "Amazing! You found all the toy pairs!",
+    "pairs": [
+      {
+        "id": "mem_teddy",
+        "label": "Teddy bear",
+        "spokenSentence": "I want a teddy bear!",
+        "audioId": "m08_item_teddy_bear",
+        "visualType": "toy_teddy_bear"
+      },
+      {
+        "id": "mem_robot",
+        "label": "Robot",
+        "spokenSentence": "I want a robot!",
+        "audioId": "m08_item_robot",
+        "visualType": "toy_robot"
+      },
+      {
+        "id": "mem_car",
+        "label": "Toy car",
+        "spokenSentence": "I want a toy car!",
+        "audioId": "m08_item_toy_car",
+        "visualType": "toy_car"
+      },
+      {
+        "id": "mem_ball",
+        "label": "Ball",
+        "spokenSentence": "I want a ball!",
+        "audioId": "m08_item_ball",
+        "visualType": "toy_ball"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m08_q1_want_teddy",
+      "order": 1,
+      "visualType": "toy_teddy_bear",
+      "promptText": "Look! What do you want?",
+      "promptAudioId": "m08_q1_prompt",
+      "exampleText": "I want a teddy bear!",
+      "exampleAudioId": "m08_item_teddy_bear",
+      "parentTipEs": "Anima a tu peque a decir \"I want a teddy bear!\" o cualquier juguete que desee (ball, doll, robot, toy car, blocks).",
+      "quickChoices": [
+        {
+          "label": "I want a teddy bear!",
+          "spokenValue": "I want a teddy bear",
+          "icon": "heart"
+        },
+        {
+          "label": "I want a ball!",
+          "spokenValue": "I want a ball",
+          "icon": "star"
+        },
+        {
+          "label": "I want a doll!",
+          "spokenValue": "I want a doll",
+          "icon": "smile"
+        },
+        {
+          "label": "Teddy bear",
+          "spokenValue": "Teddy bear",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "wish_toy_1",
+          "keywords": [
+            "teddy bear",
+            "teddy",
+            "bear",
+            "ball",
+            "doll",
+            "robot",
+            "toy car",
+            "car",
+            "blocks",
+            "lego",
+            "toy"
+          ],
+          "patterns": [
+            "\\bi want (a |an |some )?[a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi want (a |an |some )?(teddy bear|teddy|bear|ball|doll|robot|toy car|car|blocks|toy)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant (a |an )?(teddy|bear|ball|doll|robot|car|blocks)\\b"
+          ],
+          "feedbackText": "Aww, what a fun wish! Great English!",
+          "feedbackAudioId": "m08_fb_q1"
+        }
+      ]
+    },
+    {
+      "id": "m08_q2_want_robot",
+      "order": 2,
+      "visualType": "toy_robot",
+      "promptText": "Beep boop! What do you want?",
+      "promptAudioId": "m08_q2_prompt",
+      "exampleText": "I want a robot!",
+      "exampleAudioId": "m08_item_robot",
+      "parentTipEs": "Respuestas válidas: \"I want a robot!\", \"I want a toy car!\", \"I want blocks!\" o el nombre del juguete.",
+      "quickChoices": [
+        {
+          "label": "I want a robot!",
+          "spokenValue": "I want a robot",
+          "icon": "star"
+        },
+        {
+          "label": "I want a toy car!",
+          "spokenValue": "I want a toy car",
+          "icon": "smile"
+        },
+        {
+          "label": "I want blocks!",
+          "spokenValue": "I want blocks",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "wish_toy_2",
+          "keywords": [
+            "robot",
+            "toy car",
+            "car",
+            "blocks",
+            "ball",
+            "doll",
+            "teddy bear",
+            "teddy",
+            "train",
+            "dinosaur",
+            "puzzle"
+          ],
+          "patterns": [
+            "\\bi want (a |an |some )?[a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi want (a |an |some )?(robot|toy car|car|blocks|ball|doll|teddy bear|train|dinosaur)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant (a |an )?[a-z]+"
+          ],
+          "feedbackText": "Beep boop! Awesome job saying I want a!",
+          "feedbackAudioId": "m08_fb_q2"
+        }
+      ]
+    },
+    {
+      "id": "m08_q3_your_wish",
+      "order": 3,
+      "visualType": "wishes_toys",
+      "promptText": "Make a big wish! What do you want?",
+      "promptAudioId": "m08_q3_prompt",
+      "exampleText": "I want a ball!",
+      "exampleAudioId": "m08_item_ball",
+      "parentTipEs": "Pregunta libre: puede pedir cualquier juguete o cosa que desee diciendo \"I want a ... please!\".",
+      "quickChoices": [
+        {
+          "label": "I want a ball!",
+          "spokenValue": "I want a ball",
+          "icon": "star"
+        },
+        {
+          "label": "I want a doll!",
+          "spokenValue": "I want a doll",
+          "icon": "heart"
+        },
+        {
+          "label": "I want a toy car!",
+          "spokenValue": "I want a toy car",
+          "icon": "smile"
+        },
+        {
+          "label": "I want blocks!",
+          "spokenValue": "I want blocks",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "wish_free_rule",
+          "keywords": [
+            "ball",
+            "doll",
+            "teddy bear",
+            "teddy",
+            "robot",
+            "toy car",
+            "car",
+            "blocks",
+            "bike",
+            "scooter",
+            "dog",
+            "cat",
+            "puppy",
+            "book",
+            "toy",
+            "game",
+            "train"
+          ],
+          "patterns": [
+            "\\bi want (a |an |some |my )?[a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi want (a |an |some )?[a-z]+( [a-z]+)?\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwant\\b"
+          ],
+          "feedbackText": "What a wonderful wish! I hope it comes true!",
+          "feedbackAudioId": "m08_fb_q3"
+        }
+      ]
+    },
+    {
+      "id": "m08_q4_like_toy",
+      "order": 4,
+      "visualType": "toy_car",
+      "promptText": "What toy do you like?",
+      "promptAudioId": "m08_q4_prompt",
+      "exampleText": "I like my toy car!",
+      "exampleAudioId": "m08_q4_example",
+      "parentTipEs": "Recuperamos \"I like...\". Puede decir \"I like toy cars\", \"I like dolls\", \"I like blocks\", \"I like my teddy bear\" o solo el juguete.",
+      "quickChoices": [
+        {
+          "label": "I like toy cars!",
+          "spokenValue": "I like toy cars",
+          "icon": "star"
+        },
+        {
+          "label": "I like dolls!",
+          "spokenValue": "I like dolls",
+          "icon": "heart"
+        },
+        {
+          "label": "I like blocks!",
+          "spokenValue": "I like blocks",
+          "icon": "smile"
+        },
+        {
+          "label": "I like teddy bears!",
+          "spokenValue": "I like teddy bears",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "like_toy_rule",
+          "keywords": [
+            "toy car",
+            "toy cars",
+            "car",
+            "cars",
+            "ball",
+            "balls",
+            "doll",
+            "dolls",
+            "teddy bear",
+            "teddy",
+            "robot",
+            "robots",
+            "blocks",
+            "lego",
+            "toys",
+            "puzzle",
+            "train"
+          ],
+          "patterns": [
+            "\\bi (like|love) (a |my |the )?[a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi (like|love) (a |my |the )?(toy car|toy cars|car|cars|ball|doll|dolls|teddy bear|teddy|robot|blocks|lego|toys)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(like|love) [a-z]+"
+          ],
+          "feedbackText": "Yay! That is such a cool toy!",
+          "feedbackAudioId": "m08_fb_q4"
+        }
+      ]
+    },
+    {
+      "id": "m08_q5_have_toy",
+      "order": 5,
+      "visualType": "toy_blocks",
+      "promptText": "What toy do you have at home?",
+      "promptAudioId": "m08_q5_prompt",
+      "exampleText": "I have blocks!",
+      "exampleAudioId": "m08_q5_example",
+      "parentTipEs": "Recuperamos \"I have...\". Acepta \"I have a ball\", \"I have blocks\", \"I have a teddy bear\", \"I have a doll\", etc.",
+      "quickChoices": [
+        {
+          "label": "I have blocks!",
+          "spokenValue": "I have blocks",
+          "icon": "star"
+        },
+        {
+          "label": "I have a ball!",
+          "spokenValue": "I have a ball",
+          "icon": "smile"
+        },
+        {
+          "label": "I have a teddy bear!",
+          "spokenValue": "I have a teddy bear",
+          "icon": "heart"
+        },
+        {
+          "label": "I have a robot!",
+          "spokenValue": "I have a robot",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "have_toy_rule",
+          "keywords": [
+            "blocks",
+            "ball",
+            "teddy bear",
+            "teddy",
+            "doll",
+            "robot",
+            "toy car",
+            "car",
+            "toy",
+            "toys",
+            "lego",
+            "book",
+            "bike",
+            "puzzle",
+            "train"
+          ],
+          "patterns": [
+            "\\bi (have|have got) (a |an |some |my )?[a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi (have|have got) (a |an |some |my )?(blocks|ball|teddy bear|teddy|doll|robot|toy car|car|toys|lego)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(have|got) (a |my )?[a-z]+"
+          ],
+          "feedbackText": "Awesome! Playing with your toys sounds so fun!",
+          "feedbackAudioId": "m08_fb_q5"
+        }
+      ]
+    }
+  ],
+  "askBenny": {
+    "title": "Ask Benny: What do you want?",
+    "subtitleEs": "¡Ahora tú le preguntas a Benny qué juguete desea!",
+    "promptAudioId": "m08_ask_prompt",
+    "promptText": "Your turn! Ask Benny: What do you want?",
+    "targetQuestionText": "What do you want?",
+    "targetQuestionAudioId": "m08_q1_prompt",
+    "parentTipEs": "Pregunta principal de la misión: \"What do you want?\". ¡Escucha qué juguete elige Benny cada vez!",
+    "visualType": "wishes_toys",
+    "rules": [
+      {
+        "id": "ask_what_want",
+        "keywords": [
+          "what do you want",
+          "do you want",
+          "you want",
+          "want"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhat do you want\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(do you want|you want|what want)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "m08_ask_r1"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m08_ask_r1",
+        "text": "I want a robot!",
+        "audioId": "m08_ask_r1",
+        "visualType": "toy_robot",
+        "badgeEs": "¡Robot!"
+      },
+      {
+        "id": "m08_ask_r2",
+        "text": "I want a teddy bear!",
+        "audioId": "m08_ask_r2",
+        "visualType": "toy_teddy_bear",
+        "badgeEs": "¡Osito!"
+      },
+      {
+        "id": "m08_ask_r3",
+        "text": "I want a ball!",
+        "audioId": "m08_ask_r3",
+        "visualType": "toy_ball",
+        "badgeEs": "¡Pelota!"
+      }
+    ],
+    "doneAudioId": "m08_ask_done",
+    "doneText": "Awesome! You asked What do you want?"
+  },
+  "helpBennyGame": {
+    "title": "Benny's Toy Shop!",
+    "subtitleEs": "Escucha qué juguete quiere Benny y tócalo para ayudarlo antes del memorama.",
+    "theme": "gifts",
+    "promptAudioId": "m08_hb_prompt",
+    "promptText": "Welcome to the toy shop! Listen and tap the toy Benny wants!",
+    "doneAudioId": "m08_hb_done",
+    "doneText": "Yay! Thank you for helping Benny pick the toys!",
+    "rounds": [
+      {
+        "id": "m08_hb_1",
+        "sceneVisualType": "wishes_toys",
+        "sceneBadgeEs": "Juguete 1",
+        "bennyPromptText": "I want a teddy bear!",
+        "bennyPromptAudioId": "m08_hb_r1_p",
+        "helperTipEs": "Toca el osito de peluche (Teddy bear).",
+        "choices": [
+          {
+            "id": "t1_teddy",
+            "label": "Teddy bear",
+            "visualType": "toy_teddy_bear",
+            "isCorrect": true,
+            "spokenOnTap": "Teddy bear!"
+          },
+          {
+            "id": "t1_ball",
+            "label": "Ball",
+            "visualType": "toy_ball",
+            "isCorrect": false,
+            "spokenOnTap": "Ball!"
+          },
+          {
+            "id": "t1_robot",
+            "label": "Robot",
+            "visualType": "toy_robot",
+            "isCorrect": false,
+            "spokenOnTap": "Robot!"
+          }
+        ],
+        "successText": "Yay! I want a teddy bear!",
+        "successAudioId": "m08_hb_r1_ok",
+        "retryText": "Try the teddy bear!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m08_hb_2",
+        "sceneVisualType": "wishes_toys",
+        "sceneBadgeEs": "Juguete 2",
+        "bennyPromptText": "I want a ball!",
+        "bennyPromptAudioId": "m08_hb_r2_p",
+        "helperTipEs": "Toca la pelota (Ball).",
+        "choices": [
+          {
+            "id": "t2_doll",
+            "label": "Doll",
+            "visualType": "toy_doll",
+            "isCorrect": false,
+            "spokenOnTap": "Doll!"
+          },
+          {
+            "id": "t2_ball",
+            "label": "Ball",
+            "visualType": "toy_ball",
+            "isCorrect": true,
+            "spokenOnTap": "Ball!"
+          },
+          {
+            "id": "t2_car",
+            "label": "Toy car",
+            "visualType": "toy_car",
+            "isCorrect": false,
+            "spokenOnTap": "Toy car!"
+          }
+        ],
+        "successText": "Awesome! I want a ball!",
+        "successAudioId": "m08_hb_r2_ok",
+        "retryText": "Try the ball!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m08_hb_3",
+        "sceneVisualType": "wishes_toys",
+        "sceneBadgeEs": "Juguete 3",
+        "bennyPromptText": "I want a robot!",
+        "bennyPromptAudioId": "m08_hb_r3_p",
+        "helperTipEs": "Toca el robot (Robot).",
+        "choices": [
+          {
+            "id": "t3_robot",
+            "label": "Robot",
+            "visualType": "toy_robot",
+            "isCorrect": true,
+            "spokenOnTap": "Robot!"
+          },
+          {
+            "id": "t3_blocks",
+            "label": "Blocks",
+            "visualType": "toy_blocks",
+            "isCorrect": false,
+            "spokenOnTap": "Blocks!"
+          },
+          {
+            "id": "t3_teddy",
+            "label": "Teddy bear",
+            "visualType": "toy_teddy_bear",
+            "isCorrect": false,
+            "spokenOnTap": "Teddy bear!"
+          }
+        ],
+        "successText": "Beep boop! I want a robot!",
+        "successAudioId": "m08_hb_r3_ok",
+        "retryText": "Try the robot!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m08_hb_4",
+        "sceneVisualType": "wishes_toys",
+        "sceneBadgeEs": "Juguete 4",
+        "bennyPromptText": "I want a doll!",
+        "bennyPromptAudioId": "m08_hb_r4_p",
+        "helperTipEs": "Toca la muñeca (Doll).",
+        "choices": [
+          {
+            "id": "t4_car",
+            "label": "Toy car",
+            "visualType": "toy_car",
+            "isCorrect": false,
+            "spokenOnTap": "Toy car!"
+          },
+          {
+            "id": "t4_ball",
+            "label": "Ball",
+            "visualType": "toy_ball",
+            "isCorrect": false,
+            "spokenOnTap": "Ball!"
+          },
+          {
+            "id": "t4_doll",
+            "label": "Doll",
+            "visualType": "toy_doll",
+            "isCorrect": true,
+            "spokenOnTap": "Doll!"
+          }
+        ],
+        "successText": "Super! I want a doll!",
+        "successAudioId": "m08_hb_r4_ok",
+        "retryText": "Try the doll!",
+        "retryAudioId": "retry_try_again"
+      }
+    ]
+  }
+}

@@ -19,9 +19,50 @@ export type QuestionVisualType =
   | 'dress'
   | 'hat'
   | 'jacket'
+  | 'socks'
+  | 'shorts'
   | 'video_clothes'
   | 'colors_clothes'
   | 'feet_shoes'
+  | 'weather_sunny'
+  | 'weather_rainy'
+  | 'weather_cloudy'
+  | 'weather_cold'
+  | 'umbrella'
+  | 'weather_clothes'
+  | 'family_group'
+  | 'family_mom'
+  | 'family_dad'
+  | 'family_brother'
+  | 'family_sister'
+  | 'family_grandma'
+  | 'family_grandpa'
+  | 'house_overview'
+  | 'room_kitchen'
+  | 'room_bedroom'
+  | 'room_bathroom'
+  | 'room_living_room'
+  | 'night_routine'
+  | 'take_bath'
+  | 'put_on_pajamas'
+  | 'go_to_bed'
+  | 'toy_teddy_bear'
+  | 'toy_ball'
+  | 'toy_doll'
+  | 'toy_robot'
+  | 'toy_car'
+  | 'toy_blocks'
+  | 'wishes_toys'
+  | 'gift_box'
+  | 'gift_for_family'
+  | 'action_play'
+  | 'action_dance'
+  | 'action_run'
+  | 'action_swim'
+  | 'action_sing'
+  | 'actions_group'
+  | 'going_to_plan'
+  | 'world_challenge'
   | 'feeling_happy'
   | 'feeling_sad'
   | 'feeling_angry'
@@ -34,6 +75,9 @@ export type QuestionVisualType =
   | 'royals_dog'
   | 'royals_cat'
   | 'generic';
+
+export type SpeechMatchTier = 'vocabulary' | 'guided_chunk' | 'autonomous_chunk';
+export type LessonReviewStatus = 'approved' | 'draft_pending_review';
 
 export interface RoutineCard {
   id: string;
@@ -89,6 +133,8 @@ export interface AnswerRule {
   id: string;
   keywords: string[];
   patterns?: string[];
+  autonomousChunkPatterns?: string[];
+  guidedChunkPatterns?: string[];
   feedbackText: string;
   feedbackAudioId: string;
 }
@@ -175,12 +221,156 @@ export interface FillBlankGameConfig {
   items: FillBlankItem[];
 }
 
+export type SpotItSceneId =
+  | 'closet_room'
+  | 'weather_window'
+  | 'family_picnic'
+  | 'dollhouse'
+  | 'night_home'
+  | 'toy_shop'
+  | 'happy_park';
+
+export interface SpotItTarget {
+  id: string;
+  hotspotId: string;
+  label: string;
+  spokenPrompt: string;
+  promptAudioId: string;
+  hintEs: string;
+  successText: string;
+  successAudioId: string;
+}
+
+export interface SpotItGameConfig {
+  title: string;
+  subtitleEs: string;
+  sceneId: SpotItSceneId;
+  promptAudioId: string;
+  promptText: string;
+  doneAudioId: string;
+  doneText: string;
+  targets: SpotItTarget[];
+}
+
+export interface ConnectPairItem {
+  id: string;
+  leftLabel: string;
+  leftVisualType: QuestionVisualType;
+  leftSpokenText: string;
+  leftAudioId: string;
+  rightLabel: string;
+  rightVisualType: QuestionVisualType;
+  successText: string;
+  successAudioId: string;
+}
+
+export interface ConnectPairsGameConfig {
+  title: string;
+  subtitleEs: string;
+  leftColumnTitleEs?: string;
+  rightColumnTitleEs?: string;
+  promptAudioId: string;
+  promptText: string;
+  doneAudioId: string;
+  doneText: string;
+  pairs: ConnectPairItem[];
+}
+
+export interface HelpBennyChoice {
+  id: string;
+  label: string;
+  visualType: QuestionVisualType;
+  isCorrect: boolean;
+  spokenOnTap?: string;
+  audioId?: string;
+}
+
+export interface HelpBennyRound {
+  id: string;
+  sceneVisualType: QuestionVisualType;
+  sceneBadgeEs: string;
+  bennyPromptText: string;
+  bennyPromptAudioId: string;
+  helperTipEs: string;
+  choices: HelpBennyChoice[];
+  successText: string;
+  successAudioId: string;
+  retryText: string;
+  retryAudioId: string;
+}
+
+export interface HelpBennyGameConfig {
+  title: string;
+  subtitleEs: string;
+  theme?: 'weather' | 'house' | 'gifts' | 'actions' | 'general';
+  promptAudioId: string;
+  promptText: string;
+  doneAudioId: string;
+  doneText: string;
+  rounds: HelpBennyRound[];
+}
+
+export interface MagicBoxItem {
+  id: string;
+  boxLabelEs: string;
+  clueText: string;
+  clueAudioId: string;
+  targetPhrase: string;
+  targetAudioId: string;
+  revealVisualType: QuestionVisualType;
+  revealTitle: string;
+  revealFeedbackText: string;
+  revealFeedbackAudioId: string;
+  rules: AnswerRule[];
+}
+
+export interface MagicBoxGameConfig {
+  title: string;
+  subtitleEs: string;
+  theme?: 'magic_box' | 'magic_closet' | 'photo_box' | 'night_box' | 'toy_box' | 'plan_box' | 'treasure_chest';
+  promptAudioId: string;
+  promptText: string;
+  doneAudioId: string;
+  doneText: string;
+  items: MagicBoxItem[];
+}
+
+export interface AskBennyReply {
+  id: string;
+  replyText: string;
+  replyAudioId: string;
+  visualType: QuestionVisualType;
+  visualLabel: string;
+}
+
+export interface AskBennyConfig {
+  title: string;
+  subtitleEs: string;
+  promptAudioId: string;
+  promptText: string;
+  targetQuestionText: string;
+  targetQuestionAudioId: string;
+  parentTipEs: string;
+  visualType: QuestionVisualType;
+  rules: AnswerRule[];
+  bennyReplies: AskBennyReply[];
+  doneAudioId: string;
+  doneText: string;
+}
+
 export interface Lesson {
   id: string;
   moduleId: string;
   week: number;
   title: string;
   subtitle: string;
+  reviewStatus?: LessonReviewStatus;
+  communicativeObjectiveEs?: string;
+  mainChunks?: string[];
+  priorKnowledgeRecycled?: string[];
+  presencialSequenceHintEs?: string;
+  onlineSequenceHintEs?: string;
+  estimatedMinutes?: number;
   welcomeAudioId: string;
   welcomeText: string;
   completionAudioId: string;
@@ -190,11 +380,16 @@ export interface Lesson {
   videoUrl?: string;
   videoTitle?: string;
   listenMatch?: ListenMatchConfig;
+  connectPairsGame?: ConnectPairsGameConfig;
+  spotItGame?: SpotItGameConfig;
+  helpBennyGame?: HelpBennyGameConfig;
   fillBlankGame?: FillBlankGameConfig;
   yesNoGame?: YesNoGameConfig;
   memoryGame?: MemoryGameConfig;
   routineBuilder?: RoutineBuilderConfig;
+  magicBoxGame?: MagicBoxGameConfig;
   questions: PracticeQuestion[];
+  askBenny?: AskBennyConfig;
 }
 
 export type LessonMediaSlot = 'song1' | 'song2' | 'story';
@@ -224,9 +419,12 @@ export interface CurriculumLessonRef {
   level: string;
   questionCount: number;
   file: string;
+  reviewStatus?: LessonReviewStatus;
   targetStructure?: string;
   vocabulary?: string[];
   canDoEs?: string;
+  presencialSequenceHintEs?: string;
+  onlineSequenceHintEs?: string;
 }
 
 export interface CurriculumModule {
@@ -251,6 +449,8 @@ export interface AudioClipEntry {
   src: string;
   fallbackText: string;
   lang: string;
+  pendingMp3?: boolean;
+  reusedFrom?: string;
 }
 
 export interface AudioManifest {
@@ -264,6 +464,8 @@ export interface MatchResult {
   feedbackText: string;
   feedbackAudioId: string;
   matchedRuleId?: string;
+  matchTier?: SpeechMatchTier;
+  tierLabelEs?: string;
   normalizedText: string;
   rawText: string;
 }

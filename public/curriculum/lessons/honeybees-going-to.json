@@ -1,0 +1,538 @@
+{
+  "id": "honeybees-going-to",
+  "moduleId": "honeybees-module-1",
+  "week": 11,
+  "title": "HoneyBees — I'm Going To...",
+  "subtitle": "Happy English · Share your simple plans with Benny!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Expresar planes sencillos mediante acciones conocidas usando I'm going to..., recuperando acciones, rutinas y ropa.",
+  "mainChunks": [
+    "I'm going to..."
+  ],
+  "priorKnowledgeRecycled": [
+    "Acciones (play, jump, dance, run, swim, sing)",
+    "Rutinas (brush my teeth, take a bath, go to bed)",
+    "Ropa (wear a hat/jacket)",
+    "Familia"
+  ],
+  "presencialSequenceHintEs": "Ideal después de crear un tablero de planes del fin de semana en clase presencial.",
+  "onlineSequenceHintEs": "Armar 3 planes en el constructor ayuda a hablar con fluidez en el cierre de la clase Online LIVE.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "m11_welcome",
+  "welcomeText": "Hello planner! Let's talk about your fun plans and say I'm going to!",
+  "completionAudioId": "m11_complete",
+  "completionText": "What an awesome plan! You are a superstar saying I'm going to!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "routineBuilder": {
+    "title": "Build Your Plan: I'm Going To!",
+    "subtitleEs": "Toca 2 o 3 actividades para armar tu plan de hoy. Cada tarjeta te modela “I'm going to…”.",
+    "promptAudioId": "m11_build_prompt",
+    "promptText": "Tap two or three pictures to build your fun plan!",
+    "minSteps": 2,
+    "maxSteps": 3,
+    "stepLabel": "Step 2",
+    "stripTitle": "My Plan",
+    "hearAllLabel": "Hear my plan",
+    "cueStripTitle": "My Plan · Toca un dibujo para escuchar “I'm going to…”",
+    "cards": [
+      {
+        "id": "plan_card_play",
+        "label": "Play",
+        "spokenPhrase": "I'm going to play!",
+        "audioId": "m11_item_play",
+        "visualType": "action_play"
+      },
+      {
+        "id": "plan_card_dance",
+        "label": "Dance",
+        "spokenPhrase": "I'm going to dance!",
+        "audioId": "m11_item_dance",
+        "visualType": "action_dance"
+      },
+      {
+        "id": "plan_card_swim",
+        "label": "Swim",
+        "spokenPhrase": "I'm going to swim!",
+        "audioId": "m11_item_swim",
+        "visualType": "action_swim"
+      },
+      {
+        "id": "plan_card_sing",
+        "label": "Sing",
+        "spokenPhrase": "I'm going to sing!",
+        "audioId": "m11_item_sing",
+        "visualType": "action_sing"
+      },
+      {
+        "id": "plan_card_eat",
+        "label": "Eat",
+        "spokenPhrase": "I'm going to eat!",
+        "audioId": "m11_item_eat",
+        "visualType": "food"
+      },
+      {
+        "id": "plan_card_bed",
+        "label": "Go to bed",
+        "spokenPhrase": "I'm going to go to bed!",
+        "audioId": "m11_item_bed",
+        "visualType": "go_to_bed"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m11_q1_plan_today",
+      "order": 1,
+      "visualType": "action_play",
+      "promptText": "What are you going to do today?",
+      "promptAudioId": "m11_q1_prompt",
+      "exampleText": "I'm going to play!",
+      "exampleAudioId": "m11_item_play",
+      "parentTipEs": "Anima a tu peque a decir \"I'm going to play!\" (también se acepta \"gonna\" o la acción sola: play, dance, run, eat, draw).",
+      "quickChoices": [
+        {
+          "label": "I'm going to play!",
+          "spokenValue": "I'm going to play",
+          "icon": "star"
+        },
+        {
+          "label": "I'm going to run!",
+          "spokenValue": "I'm going to run",
+          "icon": "jump"
+        },
+        {
+          "label": "I'm going to eat!",
+          "spokenValue": "I'm going to eat",
+          "icon": "food"
+        },
+        {
+          "label": "I'm going to dance!",
+          "spokenValue": "I'm going to dance",
+          "icon": "smile"
+        }
+      ],
+      "rules": [
+        {
+          "id": "plan_today_rule",
+          "keywords": [
+            "play",
+            "jump",
+            "dance",
+            "run",
+            "swim",
+            "sing",
+            "eat",
+            "sleep",
+            "draw",
+            "study",
+            "read",
+            "watch",
+            "go to school"
+          ],
+          "patterns": [
+            "\\bi am going to [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi am going to (play|jump|dance|run|swim|sing|eat|sleep|draw|read|go)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bgoing to [a-z]+"
+          ],
+          "feedbackText": "Woohoo! What a fun plan for today!",
+          "feedbackAudioId": "m11_ok_play"
+        }
+      ]
+    },
+    {
+      "id": "m11_q2_plan_music",
+      "order": 2,
+      "visualType": "action_dance",
+      "promptText": "Listen to the music! What are you going to do?",
+      "promptAudioId": "m11_q2_prompt",
+      "exampleText": "I'm going to dance!",
+      "exampleAudioId": "m11_item_dance",
+      "parentTipEs": "Puede responder \"I'm going to dance!\", \"I'm going to sing!\", \"I'm going to jump!\" o la acción.",
+      "quickChoices": [
+        {
+          "label": "I'm going to dance!",
+          "spokenValue": "I'm going to dance",
+          "icon": "smile"
+        },
+        {
+          "label": "I'm going to sing!",
+          "spokenValue": "I'm going to sing",
+          "icon": "star"
+        },
+        {
+          "label": "I'm going to jump!",
+          "spokenValue": "I'm going to jump",
+          "icon": "jump"
+        }
+      ],
+      "rules": [
+        {
+          "id": "plan_music_rule",
+          "keywords": [
+            "dance",
+            "sing",
+            "jump",
+            "play",
+            "clap",
+            "listen",
+            "music"
+          ],
+          "patterns": [
+            "\\bi am going to [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi am going to (dance|sing|jump|play|clap)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bgoing to (dance|sing|jump|play)\\b"
+          ],
+          "feedbackText": "Awesome! Let's dance and sing!",
+          "feedbackAudioId": "m11_fb_q2"
+        }
+      ]
+    },
+    {
+      "id": "m11_q3_plan_sunny",
+      "order": 3,
+      "visualType": "action_swim",
+      "promptText": "It's sunny outside! What are you going to do?",
+      "promptAudioId": "m11_q3_prompt",
+      "exampleText": "I'm going to swim!",
+      "exampleAudioId": "m11_item_swim",
+      "parentTipEs": "Recuperamos clima y ropa: \"I'm going to swim!\", \"I'm going to play!\", \"I'm going to wear a hat!\" o \"swim / hat\".",
+      "quickChoices": [
+        {
+          "label": "I'm going to swim!",
+          "spokenValue": "I'm going to swim",
+          "icon": "water"
+        },
+        {
+          "label": "I'm going to wear a hat!",
+          "spokenValue": "I'm going to wear a hat",
+          "icon": "hat"
+        },
+        {
+          "label": "I'm going to play!",
+          "spokenValue": "I'm going to play",
+          "icon": "star"
+        }
+      ],
+      "rules": [
+        {
+          "id": "plan_sunny_rule",
+          "keywords": [
+            "swim",
+            "play",
+            "run",
+            "jump",
+            "hat",
+            "shorts",
+            "t shirt",
+            "wear",
+            "park",
+            "outside"
+          ],
+          "patterns": [
+            "\\bi am going to [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi am going to (swim|play|run|jump|wear)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bgoing to [a-z]+"
+          ],
+          "feedbackText": "Splash! That is a super sunny day plan!",
+          "feedbackAudioId": "m11_ok_swim"
+        }
+      ]
+    },
+    {
+      "id": "m11_q4_plan_tonight",
+      "order": 4,
+      "visualType": "night_routine",
+      "promptText": "What are you going to do tonight?",
+      "promptAudioId": "m11_q4_prompt",
+      "exampleText": "I'm going to brush my teeth!",
+      "exampleAudioId": "m11_q4_example",
+      "parentTipEs": "Recuperamos rutinas nocturnas: \"I'm going to take a bath\", \"I'm going to put on my pajamas\", \"I'm going to brush my teeth\", \"I'm going to go to bed\".",
+      "quickChoices": [
+        {
+          "label": "I'm going to take a bath!",
+          "spokenValue": "I'm going to take a bath",
+          "icon": "water"
+        },
+        {
+          "label": "I'm going to brush my teeth!",
+          "spokenValue": "I'm going to brush my teeth",
+          "icon": "smile"
+        },
+        {
+          "label": "I'm going to go to bed!",
+          "spokenValue": "I'm going to go to bed",
+          "icon": "moon"
+        },
+        {
+          "label": "I'm going to sleep!",
+          "spokenValue": "I'm going to sleep",
+          "icon": "moon"
+        }
+      ],
+      "rules": [
+        {
+          "id": "plan_night_rule",
+          "keywords": [
+            "take a bath",
+            "bath",
+            "pajamas",
+            "brush my teeth",
+            "brush",
+            "teeth",
+            "go to bed",
+            "bed",
+            "sleep",
+            "eat",
+            "dinner",
+            "read"
+          ],
+          "patterns": [
+            "\\bi am going to [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi am going to (take a bath|put on|brush my teeth|go to bed|sleep|eat|read)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bgoing to [a-z]+"
+          ],
+          "feedbackText": "Great bedtime plan! Sweet dreams later!",
+          "feedbackAudioId": "m11_fb_q4"
+        }
+      ]
+    },
+    {
+      "id": "m11_q5_favorite_plan",
+      "order": 5,
+      "visualType": "going_to_plan",
+      "promptText": "Tell Benny your favorite plan with I'm going to!",
+      "promptAudioId": "m11_q5_prompt",
+      "exampleText": "I'm going to play with my family!",
+      "exampleAudioId": "m11_q5_example",
+      "parentTipEs": "Pregunta libre final: acepta cualquier plan en inglés que use \"I'm going to...\" o palabras conocidas del módulo.",
+      "quickChoices": [
+        {
+          "label": "I'm going to play with my family!",
+          "spokenValue": "I'm going to play with my family",
+          "icon": "heart"
+        },
+        {
+          "label": "I'm going to eat pizza!",
+          "spokenValue": "I'm going to eat pizza",
+          "icon": "food"
+        },
+        {
+          "label": "I'm going to swim!",
+          "spokenValue": "I'm going to swim",
+          "icon": "water"
+        },
+        {
+          "label": "I'm going to dance!",
+          "spokenValue": "I'm going to dance",
+          "icon": "star"
+        }
+      ],
+      "rules": [
+        {
+          "id": "plan_free_rule",
+          "keywords": [
+            "play",
+            "dance",
+            "sing",
+            "swim",
+            "run",
+            "jump",
+            "eat",
+            "pizza",
+            "family",
+            "mom",
+            "dad",
+            "sleep",
+            "bed",
+            "bath",
+            "school",
+            "park",
+            "ball",
+            "toys"
+          ],
+          "patterns": [
+            "\\bi am going to [a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi am going to [a-z]+( [a-z]+){0,4}\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bgoing to [a-z]+"
+          ],
+          "feedbackText": "Bravo! You are an amazing English planner!",
+          "feedbackAudioId": "m11_fb_q5"
+        }
+      ]
+    }
+  ],
+  "magicBoxGame": {
+    "title": "Benny’s Magic Plan Box!",
+    "subtitleEs": "Di tus planes con \"I’m going to...\" para abrir cada caja mágica.",
+    "theme": "plan_box",
+    "promptAudioId": "m11_mb_prompt",
+    "promptText": "Say I’m going to... to open each magic plan box!",
+    "doneAudioId": "m11_mb_done",
+    "doneText": "Awesome planner! You opened every magic plan box!",
+    "items": [
+      {
+        "id": "m11_mb_1",
+        "boxLabelEs": "Plan Mágico 1",
+        "clueText": "Fun time!",
+        "clueAudioId": "m11_mb_clue1",
+        "targetPhrase": "I’m going to play!",
+        "targetAudioId": "m11_item_play",
+        "revealVisualType": "action_play",
+        "revealTitle": "I’m going to play!",
+        "revealFeedbackText": "Yay! I’m going to play!",
+        "revealFeedbackAudioId": "m11_ok_play",
+        "rules": [
+          {
+            "id": "mb_go_play",
+            "keywords": [
+              "play",
+              "going to play"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi am going to play\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bgoing to play\\b"
+            ],
+            "feedbackText": "Yay! I’m going to play!",
+            "feedbackAudioId": "m11_ok_play"
+          }
+        ]
+      },
+      {
+        "id": "m11_mb_2",
+        "boxLabelEs": "Plan Mágico 2",
+        "clueText": "Music time!",
+        "clueAudioId": "m11_mb_clue2",
+        "targetPhrase": "I’m going to dance!",
+        "targetAudioId": "m11_item_dance",
+        "revealVisualType": "action_dance",
+        "revealTitle": "I’m going to dance!",
+        "revealFeedbackText": "Woohoo! I’m going to dance!",
+        "revealFeedbackAudioId": "m11_ok_dance",
+        "rules": [
+          {
+            "id": "mb_go_dance",
+            "keywords": [
+              "dance",
+              "going to dance"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi am going to dance\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bgoing to dance\\b"
+            ],
+            "feedbackText": "Woohoo! I’m going to dance!",
+            "feedbackAudioId": "m11_ok_dance"
+          }
+        ]
+      },
+      {
+        "id": "m11_mb_3",
+        "boxLabelEs": "Plan Mágico 3",
+        "clueText": "Pool time!",
+        "clueAudioId": "m11_mb_clue3",
+        "targetPhrase": "I’m going to swim!",
+        "targetAudioId": "m11_item_swim",
+        "revealVisualType": "action_swim",
+        "revealTitle": "I’m going to swim!",
+        "revealFeedbackText": "Splash! I’m going to swim!",
+        "revealFeedbackAudioId": "m11_ok_swim",
+        "rules": [
+          {
+            "id": "mb_go_swim",
+            "keywords": [
+              "swim",
+              "going to swim"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi am going to swim\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bgoing to swim\\b"
+            ],
+            "feedbackText": "Splash! I’m going to swim!",
+            "feedbackAudioId": "m11_ok_swim"
+          }
+        ]
+      }
+    ]
+  },
+  "askBenny": {
+    "title": "Ask Benny: What are you going to do?",
+    "subtitleEs": "¡Pregúntale a Benny cuál es su plan para hoy!",
+    "promptAudioId": "m11_ask_prompt",
+    "promptText": "Your turn! Ask Benny: What are you going to do?",
+    "targetQuestionText": "What are you going to do?",
+    "targetQuestionAudioId": "m11_q1_prompt",
+    "parentTipEs": "Toca «Escuchar modelo» y dile a Benny: «What are you going to do?». También cuenta «Going to do» o «Going to».",
+    "visualType": "going_to_plan",
+    "rules": [
+      {
+        "id": "ask_m11_going",
+        "keywords": [
+          "what are you going to do",
+          "going to do",
+          "going to",
+          "gonna",
+          "what are you"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bwhat are you going to do\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(going to do|going to|what are you)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "ask_great_question"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m11_ask_r1",
+        "text": "I'm going to play!",
+        "audioId": "m11_ask_r1",
+        "visualType": "action_play",
+        "badgeEs": "¡Jugar!"
+      },
+      {
+        "id": "m11_ask_r2",
+        "text": "I'm going to swim!",
+        "audioId": "m11_ask_r2",
+        "visualType": "action_swim",
+        "badgeEs": "¡Nadar!"
+      },
+      {
+        "id": "m11_ask_r3",
+        "text": "I'm going to dance!",
+        "audioId": "m11_ask_r3",
+        "visualType": "action_dance",
+        "badgeEs": "¡Bailar!"
+      }
+    ],
+    "doneAudioId": "m11_ask_done",
+    "doneText": "Super planner!"
+  }
+}

@@ -183,8 +183,8 @@ service cloud.firestore {
         data.modality in ['presencial', 'online'] &&
         data.activeModule is int && data.activeModule >= 0 && data.activeModule <= 6 &&
         data.unlockedSessions is list &&
-        data.unlockedSessions.size() <= 10 &&
-        data.unlockedSessions.hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) &&
+        data.unlockedSessions.size() <= 12 &&
+        data.unlockedSessions.hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) &&
         data.active is bool &&
         (!('teacherName' in data) || (data.teacherName is string && data.teacherName.size() <= 60)) &&
         isValidOptionalUidList(data) &&
@@ -304,6 +304,50 @@ service cloud.firestore {
         (data.audioDurationSec is int || data.audioDurationSec is float) &&
         data.audioDurationSec >= 0 && data.audioDurationSec <= 15 &&
         data.createdAt is timestamp;
+    }
+
+    function isValidRubricLevel(val) {
+      return val is string && val in ['developing', 'achieved', 'outstanding'];
+    }
+
+    function isValidStudentEvaluation(data, evaluationId) {
+      return data.keys().hasAll([
+          'evaluationId', 'progressId', 'ownerUid', 'studentName', 'groupCode',
+          'program', 'modality', 'cadence', 'periodLabel', 'teacherName',
+          'listeningLevel', 'speakingLevel', 'vocabularyLevel', 'participationLevel',
+          'overallScore', 'highlightNote', 'homePracticeNote', 'recommendedSession',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'evaluationId', 'progressId', 'ownerUid', 'studentName', 'groupCode',
+          'program', 'modality', 'cadence', 'periodLabel', 'teacherName',
+          'assignedTeacherUids',
+          'listeningLevel', 'speakingLevel', 'vocabularyLevel', 'participationLevel',
+          'overallScore', 'highlightNote', 'homePracticeNote', 'recommendedSession',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.evaluationId) &&
+        data.evaluationId == evaluationId &&
+        isValidId(data.progressId) &&
+        isValidId(data.ownerUid) &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 60 &&
+        isValidGroupCode(data.groupCode) &&
+        data.program in ['honeybees', 'explorers', 'royals'] &&
+        data.modality in ['presencial', 'online'] &&
+        data.cadence in ['weekly', 'biweekly', 'monthly', 'custom'] &&
+        data.periodLabel is string && data.periodLabel.size() >= 1 && data.periodLabel.size() <= 80 &&
+        data.teacherName is string && data.teacherName.size() >= 1 && data.teacherName.size() <= 60 &&
+        isValidOptionalUidList(data) &&
+        isValidRubricLevel(data.listeningLevel) &&
+        isValidRubricLevel(data.speakingLevel) &&
+        isValidRubricLevel(data.vocabularyLevel) &&
+        isValidRubricLevel(data.participationLevel) &&
+        data.overallScore is int && data.overallScore >= 0 && data.overallScore <= 100 &&
+        data.highlightNote is string && data.highlightNote.size() <= 400 &&
+        data.homePracticeNote is string && data.homePracticeNote.size() <= 400 &&
+        data.recommendedSession is int && data.recommendedSession >= 0 && data.recommendedSession <= 12 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
     }
 
     // =========================================================
@@ -622,6 +666,72 @@ service cloud.firestore {
 
         allow delete: if isPrimaryAdmin() && isValidId(submissionId) && isValidId(answerId);
       }
+    }
+
+    // =========================================================
+    // Collection: /studentEvaluations/{evaluationId}
+    // Teacher-graded periodic reports (weekly / biweekly / monthly / on-demand)
+    // =========================================================
+    match /studentEvaluations/{evaluationId} {
+      allow get: if isVerifiedUser() && isValidId(evaluationId) && (
+        isPrimaryAdmin() ||
+        existing().ownerUid == request.auth.uid ||
+        (
+          isActiveGroupTeacher() &&
+          'assignedTeacherUids' in existing() &&
+          request.auth.uid in existing().assignedTeacherUids
+        )
+      );
+
+      allow list: if isPrimaryAdmin() ||
+        (isVerifiedUser() && existing().ownerUid == request.auth.uid) ||
+        (isVerifiedUser() && 'assignedTeacherUids' in existing() && request.auth.uid in existing().assignedTeacherUids);
+
+      allow create: if isVerifiedUser() &&
+        isValidId(evaluationId) &&
+        isValidStudentEvaluation(incoming(), evaluationId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          isPrimaryAdmin() ||
+          (isActiveGroupTeacher() && isTeacherAssignedToGroup(incoming().groupCode))
+        ) &&
+        exists(/databases/$(database)/documents/classGroups/$(incoming().groupCode)) &&
+        exists(/databases/$(database)/documents/studentProgress/$(incoming().progressId)) &&
+        get(/databases/$(database)/documents/studentProgress/$(incoming().progressId)).data.ownerUid == incoming().ownerUid;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(evaluationId) &&
+        isValidStudentEvaluation(incoming(), evaluationId) &&
+        incoming().evaluationId == existing().evaluationId &&
+        incoming().progressId == existing().progressId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().studentName == existing().studentName &&
+        incoming().groupCode == existing().groupCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isPrimaryAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'cadence', 'periodLabel', 'teacherName', 'assignedTeacherUids',
+              'listeningLevel', 'speakingLevel', 'vocabularyLevel', 'participationLevel',
+              'overallScore', 'highlightNote', 'homePracticeNote', 'recommendedSession', 'updatedAt'
+            ])
+          ) ||
+          (
+            isActiveGroupTeacher() &&
+            'assignedTeacherUids' in existing() &&
+            request.auth.uid in existing().assignedTeacherUids &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'cadence', 'periodLabel', 'teacherName',
+              'listeningLevel', 'speakingLevel', 'vocabularyLevel', 'participationLevel',
+              'overallScore', 'highlightNote', 'homePracticeNote', 'recommendedSession', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isPrimaryAdmin() && isValidId(evaluationId);
     }
   }
 }

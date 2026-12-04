@@ -1,0 +1,511 @@
+{
+  "id": "honeybees-night-routines",
+  "moduleId": "honeybees-module-1",
+  "week": 7,
+  "title": "HoneyBees — Night Routines",
+  "subtitle": "Happy English · Order your bedtime with First and Then!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Ordenar y expresar acciones de su rutina nocturna recuperando First y Then.",
+  "mainChunks": [
+    "I take a bath",
+    "I put on my pajamas",
+    "I brush my teeth",
+    "I go to bed",
+    "First..., then..."
+  ],
+  "priorKnowledgeRecycled": [
+    "First / Then",
+    "I brush my teeth",
+    "Cuartos (bathroom, bedroom)",
+    "Ropa (pajamas)"
+  ],
+  "presencialSequenceHintEs": "Ideal practicar en familia justo antes de dormir después de verlo en clase presencial.",
+  "onlineSequenceHintEs": "Armar la secuencia en Routine Builder ayuda a preparar la narración First / Then en clase LIVE.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "m07_welcome",
+  "welcomeText": "Good night! Let's order your bedtime routine and speak English with Benny!",
+  "completionAudioId": "m07_complete",
+  "completionText": "Sweet dreams! You ordered your night routine and spoke amazing English!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "routineBuilder": {
+    "title": "Order Your Night Routine!",
+    "subtitleEs": "Toca 3 o 4 dibujos en el orden en que te preparas para dormir. Cada tarjeta dice tu frase en inglés.",
+    "promptAudioId": "m07_order_prompt",
+    "promptText": "Tap three or four pictures to show your night routine!",
+    "minSteps": 3,
+    "maxSteps": 4,
+    "stepLabel": "Step 2",
+    "stripTitle": "My Night Routine",
+    "hearAllLabel": "Hear my night routine",
+    "cueStripTitle": "My Night Routine · Toca un dibujo para escucharlo",
+    "cards": [
+      {
+        "id": "night_take_bath",
+        "label": "Take a bath",
+        "spokenPhrase": "I take a bath!",
+        "audioId": "m07_card_take_bath",
+        "visualType": "take_bath"
+      },
+      {
+        "id": "night_put_on_pajamas",
+        "label": "Put on my pajamas",
+        "spokenPhrase": "I put on my pajamas!",
+        "audioId": "m07_card_pajamas",
+        "visualType": "put_on_pajamas"
+      },
+      {
+        "id": "night_brush_teeth",
+        "label": "Brush my teeth",
+        "spokenPhrase": "I brush my teeth!",
+        "audioId": "mr_card_brush_teeth",
+        "visualType": "brush_teeth"
+      },
+      {
+        "id": "night_go_to_bed",
+        "label": "Go to bed",
+        "spokenPhrase": "I go to bed!",
+        "audioId": "m07_card_go_to_bed",
+        "visualType": "go_to_bed"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m07_q1_first_night",
+      "order": 1,
+      "visualType": "take_bath",
+      "promptText": "What do you do first at night?",
+      "promptAudioId": "m07_q1_prompt",
+      "exampleText": "First, I take a bath!",
+      "exampleAudioId": "m07_q1_example",
+      "parentTipEs": "Señala el paso 1 de su rutina nocturna: \"First, I take a bath!\", \"I take a bath\", \"I brush my teeth\" o \"I put on my pajamas\".",
+      "quickChoices": [
+        {
+          "label": "First, I take a bath!",
+          "spokenValue": "First I take a bath",
+          "icon": "water"
+        },
+        {
+          "label": "I take a bath!",
+          "spokenValue": "I take a bath",
+          "icon": "water"
+        },
+        {
+          "label": "I put on my pajamas!",
+          "spokenValue": "I put on my pajamas",
+          "icon": "moon"
+        },
+        {
+          "label": "I brush my teeth!",
+          "spokenValue": "I brush my teeth",
+          "icon": "smile"
+        }
+      ],
+      "rules": [
+        {
+          "id": "night_first_step",
+          "keywords": [
+            "take a bath",
+            "bath",
+            "shower",
+            "take a shower",
+            "pajamas",
+            "put on my pajamas",
+            "brush my teeth",
+            "brush",
+            "teeth",
+            "go to bed",
+            "bed",
+            "dinner",
+            "eat"
+          ],
+          "patterns": [
+            "^(first )?(i )?(take a bath|take a shower|put on my pajamas|brush my teeth|go to bed).*$"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(first )?i (take a bath|take a shower|put on my pajamas|brush my teeth|go to bed)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(first|take a bath|put on|brush my|go to bed)\\b"
+          ],
+          "feedbackText": "Splash, splash! What a great first step!",
+          "feedbackAudioId": "m07_fb_bath"
+        }
+      ]
+    },
+    {
+      "id": "m07_q2_then_pajamas",
+      "order": 2,
+      "visualType": "put_on_pajamas",
+      "promptText": "Then, what do you put on?",
+      "promptAudioId": "m07_q2_prompt",
+      "exampleText": "Then, I put on my pajamas!",
+      "exampleAudioId": "m07_q2_example",
+      "parentTipEs": "Ayúdale a usar \"Then\": \"Then, I put on my pajamas!\", \"I put on my pajamas\" o \"Pajamas\".",
+      "quickChoices": [
+        {
+          "label": "Then, I put on my pajamas!",
+          "spokenValue": "Then I put on my pajamas",
+          "icon": "moon"
+        },
+        {
+          "label": "I put on my pajamas!",
+          "spokenValue": "I put on my pajamas",
+          "icon": "star"
+        },
+        {
+          "label": "Pajamas!",
+          "spokenValue": "Pajamas",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "night_pajamas_rule",
+          "keywords": [
+            "pajamas",
+            "pjs",
+            "put on my pajamas",
+            "wearing pajamas",
+            "shirt",
+            "shorts",
+            "socks"
+          ],
+          "patterns": [
+            "\\b(then )?(i )?(put on|wear|am wearing) (my )?pajamas\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(then )?i (put on|am wearing) (my )?pajamas\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(then|put on|my) pajamas\\b"
+          ],
+          "feedbackText": "Cozy pajamas! You sound wonderful!",
+          "feedbackAudioId": "m07_fb_pajamas"
+        }
+      ]
+    },
+    {
+      "id": "m07_q3_brush_teeth_night",
+      "order": 3,
+      "visualType": "brush_teeth",
+      "promptText": "What do you do before bed?",
+      "promptAudioId": "m07_q3_prompt",
+      "exampleText": "I brush my teeth!",
+      "exampleAudioId": "mr_card_brush_teeth",
+      "parentTipEs": "Recuperamos \"I brush my teeth\" de Morning Routines. También acepta \"Then, I brush my teeth!\" o \"Yes, I brush my teeth!\".",
+      "quickChoices": [
+        {
+          "label": "I brush my teeth!",
+          "spokenValue": "I brush my teeth",
+          "icon": "smile"
+        },
+        {
+          "label": "Then, I brush my teeth!",
+          "spokenValue": "Then I brush my teeth",
+          "icon": "star"
+        },
+        {
+          "label": "Yes, I do!",
+          "spokenValue": "Yes, I do",
+          "icon": "check"
+        }
+      ],
+      "rules": [
+        {
+          "id": "night_brush_rule",
+          "keywords": [
+            "brush my teeth",
+            "brush teeth",
+            "brush",
+            "teeth",
+            "yes",
+            "yes i do",
+            "wash my face",
+            "read",
+            "story",
+            "pray",
+            "hug"
+          ],
+          "patterns": [
+            "\\b(then )?(i )?brush my teeth\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(then )?i brush my teeth\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bbrush (my )?teeth\\b"
+          ],
+          "feedbackText": "Sparkly clean teeth! Way to go!",
+          "feedbackAudioId": "mr_fb_q3_yes"
+        }
+      ]
+    },
+    {
+      "id": "m07_q4_go_to_bed",
+      "order": 4,
+      "visualType": "go_to_bed",
+      "promptText": "Now it's late! What do you do next?",
+      "promptAudioId": "m07_q4_prompt",
+      "exampleText": "Then, I go to bed!",
+      "exampleAudioId": "m07_q4_example",
+      "parentTipEs": "Anima a tu peque a decir \"Then, I go to bed!\", \"I go to bed!\", \"Sleep\" o \"Good night!\".",
+      "quickChoices": [
+        {
+          "label": "Then, I go to bed!",
+          "spokenValue": "Then I go to bed",
+          "icon": "moon"
+        },
+        {
+          "label": "I go to bed!",
+          "spokenValue": "I go to bed",
+          "icon": "moon"
+        },
+        {
+          "label": "I go to sleep!",
+          "spokenValue": "I go to sleep",
+          "icon": "star"
+        }
+      ],
+      "rules": [
+        {
+          "id": "night_bed_rule",
+          "keywords": [
+            "go to bed",
+            "bed",
+            "sleep",
+            "go to sleep",
+            "good night",
+            "goodnight",
+            "night"
+          ],
+          "patterns": [
+            "\\b(then )?(i )?go to (bed|sleep)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(then )?i go to (bed|sleep)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(then|go to) (bed|sleep)\\b"
+          ],
+          "feedbackText": "Sweet dreams! Great job saying I go to bed!",
+          "feedbackAudioId": "m07_fb_bed"
+        }
+      ]
+    },
+    {
+      "id": "m07_q5_full_night_sequence",
+      "order": 5,
+      "visualType": "night_routine",
+      "promptText": "Tell Benny two things you do at night! First... then...",
+      "promptAudioId": "m07_q5_prompt",
+      "exampleText": "First, I brush my teeth. Then, I go to bed!",
+      "exampleAudioId": "m07_q5_example",
+      "parentTipEs": "Puede apoyarse en su tira de dibujos abajo y unir dos pasos con First y Then, o decir cualquiera de sus acciones nocturnas en inglés.",
+      "quickChoices": [
+        {
+          "label": "First I take a bath, then I go to bed!",
+          "spokenValue": "First I take a bath then I go to bed",
+          "icon": "star"
+        },
+        {
+          "label": "First I put on my pajamas, then I go to bed!",
+          "spokenValue": "First I put on my pajamas then I go to bed",
+          "icon": "moon"
+        },
+        {
+          "label": "First I brush my teeth, then I go to bed!",
+          "spokenValue": "First I brush my teeth then I go to bed",
+          "icon": "smile"
+        }
+      ],
+      "rules": [
+        {
+          "id": "night_sequence_rule",
+          "keywords": [
+            "take a bath",
+            "bath",
+            "pajamas",
+            "brush my teeth",
+            "brush",
+            "teeth",
+            "go to bed",
+            "bed",
+            "sleep",
+            "first",
+            "then"
+          ],
+          "patterns": [
+            "\\b(first|then|i take|i put on|i brush|i go to)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bfirst.*\\bthen\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bi (take a bath|put on|brush my teeth|go to bed)\\b"
+          ],
+          "feedbackText": "Bravo! You told your whole night routine in English!",
+          "feedbackAudioId": "m07_fb_q5"
+        }
+      ]
+    }
+  ],
+  "magicBoxGame": {
+    "title": "Starry Night Magic Box!",
+    "subtitleEs": "Di cada acción nocturna en inglés para encender las estrellitas de la noche.",
+    "theme": "night_box",
+    "promptAudioId": "m07_mb_prompt",
+    "promptText": "Say your night routine to open each starry box!",
+    "doneAudioId": "m07_mb_done",
+    "doneText": "Sweet dreams! You opened all the night boxes!",
+    "items": [
+      {
+        "id": "m07_mb_1",
+        "boxLabelEs": "Estrellita 1",
+        "clueText": "Bubble time!",
+        "clueAudioId": "m07_mb_clue1",
+        "targetPhrase": "I take a bath!",
+        "targetAudioId": "m07_item_bath",
+        "revealVisualType": "take_bath",
+        "revealTitle": "I take a bath!",
+        "revealFeedbackText": "Splash! I take a bath!",
+        "revealFeedbackAudioId": "m07_ok_bath",
+        "rules": [
+          {
+            "id": "mb_bath",
+            "keywords": [
+              "bath",
+              "take a bath",
+              "shower"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi take a bath\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\btake a bath\\b"
+            ],
+            "feedbackText": "Splash! I take a bath!",
+            "feedbackAudioId": "m07_ok_bath"
+          }
+        ]
+      },
+      {
+        "id": "m07_mb_2",
+        "boxLabelEs": "Estrellita 2",
+        "clueText": "Cozy bedtime clothes!",
+        "clueAudioId": "m07_mb_clue2",
+        "targetPhrase": "I put on my pajamas!",
+        "targetAudioId": "m07_item_pajamas",
+        "revealVisualType": "put_on_pajamas",
+        "revealTitle": "I put on my pajamas!",
+        "revealFeedbackText": "So cozy! I put on my pajamas!",
+        "revealFeedbackAudioId": "m07_ok_pajamas",
+        "rules": [
+          {
+            "id": "mb_pajamas",
+            "keywords": [
+              "pajamas",
+              "pajama",
+              "put on"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi put on (my )?pajamas\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bput on (my )?pajamas\\b"
+            ],
+            "feedbackText": "So cozy! I put on my pajamas!",
+            "feedbackAudioId": "m07_ok_pajamas"
+          }
+        ]
+      },
+      {
+        "id": "m07_mb_3",
+        "boxLabelEs": "Estrellita 3",
+        "clueText": "Good night!",
+        "clueAudioId": "m07_mb_clue3",
+        "targetPhrase": "I go to bed!",
+        "targetAudioId": "m07_item_bed",
+        "revealVisualType": "go_to_bed",
+        "revealTitle": "I go to bed!",
+        "revealFeedbackText": "Good night! I go to bed!",
+        "revealFeedbackAudioId": "m07_ok_bed",
+        "rules": [
+          {
+            "id": "mb_bed",
+            "keywords": [
+              "bed",
+              "sleep",
+              "go to bed"
+            ],
+            "autonomousChunkPatterns": [
+              "\\bi go to (bed|sleep)\\b"
+            ],
+            "guidedChunkPatterns": [
+              "\\bgo to (bed|sleep)\\b"
+            ],
+            "feedbackText": "Good night! I go to bed!",
+            "feedbackAudioId": "m07_ok_bed"
+          }
+        ]
+      }
+    ]
+  },
+  "askBenny": {
+    "title": "Ask Benny about bedtime!",
+    "subtitleEs": "¡Es hora de dormir! Pregúntale a Benny si tiene sueño.",
+    "promptAudioId": "m07_ask_prompt",
+    "promptText": "Your turn! Ask Benny: Are you sleepy?",
+    "targetQuestionText": "Are you sleepy?",
+    "targetQuestionAudioId": "m07_ask_q",
+    "parentTipEs": "Toca «Escuchar modelo» y dile a Benny: «Are you sleepy?». También cuenta decir «You sleepy?» o «Sleepy».",
+    "visualType": "night_routine",
+    "rules": [
+      {
+        "id": "ask_m07_sleepy",
+        "keywords": [
+          "are you sleepy",
+          "you sleepy",
+          "sleepy",
+          "bed",
+          "pajamas",
+          "night"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bare you sleepy\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(you sleepy|are you|go to bed)\\b"
+        ],
+        "feedbackText": "Great question!",
+        "feedbackAudioId": "ask_great_question"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m07_ask_r1",
+        "text": "Yes! I put on my pajamas!",
+        "audioId": "m07_ask_r1",
+        "visualType": "put_on_pajamas",
+        "badgeEs": "Pijama"
+      },
+      {
+        "id": "m07_ask_r2",
+        "text": "First, I take a bath!",
+        "audioId": "m07_ask_r2",
+        "visualType": "take_bath",
+        "badgeEs": "Baño"
+      },
+      {
+        "id": "m07_ask_r3",
+        "text": "Yes! I go to bed!",
+        "audioId": "m07_ask_r3",
+        "visualType": "go_to_bed",
+        "badgeEs": "¡A dormir!"
+      }
+    ],
+    "doneAudioId": "m07_ask_done",
+    "doneText": "Sweet dreams, superstar!"
+  }
+}

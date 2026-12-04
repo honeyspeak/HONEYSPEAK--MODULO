@@ -25,6 +25,7 @@ import { ModelLoaderBanner } from './ModelLoaderBanner';
 import { RewardStatusStrip } from './RewardStarBanner';
 import { RoyalsTrialWelcome } from './RoyalsTrialWelcome';
 import { SessionMap } from './SessionMap';
+import type { StudentEvaluationDoc } from '../types/evaluations';
 import { StudentProgressTab } from './StudentProgressTab';
 import { VolumeInlineNotice } from './VolumeCheckButton';
 
@@ -47,6 +48,7 @@ interface WelcomeScreenProps {
   onEquipAccessory?: (accessoryId: EquippedAccessoryValue) => void;
   activeProgressDoc: StudentProgressDoc | null;
   mySubmissions: StudentSubmissionDoc[];
+  myEvaluations?: StudentEvaluationDoc[];
   isCloudConnected: boolean;
   syncingCloud?: boolean;
   onConnectGoogleForProgress?: () => Promise<void>;
@@ -91,6 +93,7 @@ export function WelcomeScreen({
   onEquipAccessory,
   activeProgressDoc,
   mySubmissions,
+  myEvaluations = [],
   isCloudConnected,
   syncingCloud = false,
   onConnectGoogleForProgress,
@@ -123,72 +126,71 @@ export function WelcomeScreen({
   };
   const hasTeacherFeedback = Boolean(
     activeProgressDoc?.teacherComment?.trim() ||
+      myEvaluations.length > 0 ||
       mySubmissions.some((s) => s.teacherStatus === 'reviewed' || Boolean(s.teacherNote.trim())),
   );
   const mediaItems = getLessonMediaItems(lessonVideo, lesson?.videoUrl, lesson?.videoTitle);
   const showInlineMediaFlow = mediaItems.length > 0;
   const hasListenMatch = Boolean(lesson?.listenMatch);
+  const hasHelpBenny = Boolean(lesson?.helpBennyGame);
   const hasFillBlank = Boolean(lesson?.fillBlankGame);
   const hasYesNo = Boolean(lesson?.yesNoGame);
   const hasMemory = Boolean(lesson?.memoryGame);
   const hasRoutineStep = Boolean(lesson?.routineBuilder);
+  const hasMagicBox = Boolean(lesson?.magicBoxGame);
+  const hasAskBenny = Boolean(lesson?.askBenny);
   const hasPreSpeakingGames =
-    hasListenMatch || hasFillBlank || hasYesNo || hasMemory || hasRoutineStep;
+    hasListenMatch ||
+    hasHelpBenny ||
+    hasFillBlank ||
+    hasYesNo ||
+    hasMemory ||
+    hasRoutineStep;
   const progMeta = PROGRAM_META[program];
   const isRoyalsTrial = program === 'royals' && isTrialModule(moduleNumber);
   const isHoneyBeesTrial = program === 'honeybees' && isTrialModule(moduleNumber);
   const isStreamlinedTrial = isRoyalsTrial || isHoneyBeesTrial;
   const showSongsTab = program === 'honeybees';
 
-  const visualSteps: Array<{
+  const rawSteps: Array<{
     kind: ActionIllustrationKind;
-    step: string;
     titleEn: string;
     titleEs: string;
-  }> =
-    hasListenMatch && hasFillBlank && hasYesNo
-      ? [
-          { kind: 'match_cards', step: '1', titleEn: 'Listen & Match', titleEs: 'Escucha y une' },
-          { kind: 'fill_blanks', step: '2', titleEn: 'Fill Blanks', titleEs: 'Completa' },
-          { kind: 'yes_no', step: '3', titleEn: 'Yes or No?', titleEs: '¿Sí o No?' },
-          { kind: 'speak', step: '4', titleEn: 'Speak!', titleEs: '¡Habla!' },
-        ]
-      : hasListenMatch && hasYesNo && hasMemory
-        ? [
-            { kind: 'match_cards', step: '1', titleEn: 'Listen & Match', titleEs: 'Escucha y une' },
-            { kind: 'yes_no', step: '2', titleEn: 'Yes or No?', titleEs: '¿Sí o No?' },
-            { kind: 'memory_cards', step: '3', titleEn: 'Memory', titleEs: 'Memorama' },
-            { kind: 'speak', step: '4', titleEn: 'Speak!', titleEs: '¡Habla!' },
-          ]
-        : hasListenMatch && hasFillBlank
-          ? [
-              { kind: 'match_cards', step: '1', titleEn: 'Listen & Match', titleEs: 'Escucha y une' },
-              { kind: 'fill_blanks', step: '2', titleEn: 'Fill Blanks', titleEs: 'Completa' },
-              { kind: 'speak', step: '3', titleEn: 'Speak!', titleEs: '¡Habla!' },
-            ]
-          : hasListenMatch && hasRoutineStep
-            ? [
-                { kind: 'match_cards', step: '1', titleEn: 'Listen & Match', titleEs: 'Escucha y une' },
-                { kind: 'build_outfit', step: '2', titleEn: 'Build', titleEs: 'Arma tu orden' },
-                { kind: 'speak', step: '3', titleEn: 'Speak!', titleEs: '¡Habla!' },
-              ]
-            : hasListenMatch
-              ? [
-                  { kind: 'match_cards', step: '1', titleEn: 'Listen & Match', titleEs: 'Escucha y une' },
-                  { kind: 'speak', step: '2', titleEn: 'Speak!', titleEs: '¡Habla!' },
-                  { kind: 'send_teacher', step: '3', titleEn: 'Send', titleEs: 'Envía' },
-                ]
-              : hasRoutineStep
-                ? [
-                    { kind: 'build_outfit', step: '1', titleEn: 'Order', titleEs: 'Ordena' },
-                    { kind: 'speak', step: '2', titleEn: 'Speak!', titleEs: '¡Habla!' },
-                    { kind: 'send_teacher', step: '3', titleEn: 'Send', titleEs: 'Envía' },
-                  ]
-                : [
-                    { kind: 'listen', step: '1', titleEn: 'Listen', titleEs: 'Escucha' },
-                    { kind: 'speak', step: '2', titleEn: 'Speak!', titleEs: '¡Habla!' },
-                    { kind: 'send_teacher', step: '3', titleEn: 'Send', titleEs: 'Envía' },
-                  ];
+  }> = [];
+  if (hasListenMatch) {
+    rawSteps.push({ kind: 'match_cards', titleEn: 'Listen & Match', titleEs: 'Escucha y une' });
+  }
+  if (hasHelpBenny) {
+    rawSteps.push({ kind: 'help_benny', titleEn: 'Help Benny!', titleEs: 'Ayuda a Benny' });
+  }
+  if (hasFillBlank) {
+    rawSteps.push({ kind: 'fill_blanks', titleEn: 'Fill Blanks', titleEs: 'Completa' });
+  }
+  if (hasYesNo) {
+    rawSteps.push({ kind: 'yes_no', titleEn: 'Yes or No?', titleEs: '¿Sí o No?' });
+  }
+  if (hasMemory) {
+    rawSteps.push({ kind: 'memory_cards', titleEn: 'Memory', titleEs: 'Memorama' });
+  }
+  if (hasRoutineStep) {
+    rawSteps.push({ kind: 'build_outfit', titleEn: 'Order', titleEs: 'Ordena' });
+  }
+  if (hasMagicBox) {
+    rawSteps.push({ kind: 'magic_box', titleEn: 'Magic Box', titleEs: 'Caja Mágica' });
+  }
+  if ((lesson?.questions.length ?? 0) > 0) {
+    rawSteps.push({ kind: 'speak', titleEn: 'Speak!', titleEs: '¡Habla!' });
+  }
+  if (hasAskBenny) {
+    rawSteps.push({ kind: 'ask_benny', titleEn: 'Ask Benny!', titleEs: 'Pregúntale' });
+  }
+  if (rawSteps.length < 3) {
+    rawSteps.push({ kind: 'send_teacher', titleEn: 'Send', titleEs: 'Envía' });
+  }
+  const visualSteps = rawSteps.slice(0, 4).map((s, idx) => ({
+    ...s,
+    step: String(idx + 1),
+  }));
 
   return (
     <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
@@ -301,6 +303,7 @@ export function WelcomeScreen({
           lessonsBySession={lessonsBySession}
           activeProgressDoc={activeProgressDoc}
           mySubmissions={mySubmissions}
+          myEvaluations={myEvaluations}
           isCloudConnected={isCloudConnected}
           isTeacherPreview={isTeacherPreview}
           syncingCloud={syncingCloud}

@@ -12,6 +12,7 @@ import royalsMusicImg from '../assets/images/royals_music_card_1795472912816.jpg
 import royalsPizzaImg from '../assets/images/royals_pizza_card_1795472914247.jpg';
 import royalsSoccerImg from '../assets/images/royals_soccer_card_1795472914238.jpg';
 import type { QuestionVisualType } from '../types/curriculum';
+import { renderMyLittleWorldVisual } from './MyLittleWorldVisuals';
 
 const STORYBOOK_ILLUSTRATIONS: Partial<
   Record<QuestionVisualType, { src: string; imgClassName?: string }>
@@ -81,8 +82,12 @@ export function QuestionVisualCard({
         ? 'w-full aspect-[4/3] rounded-2xl bg-[#FFFDF2] border-2 border-[#FFD600]/60 p-2.5 flex items-center justify-center'
         : 'w-full max-w-[260px] sm:max-w-[280px] aspect-[4/3] rounded-3xl bg-[#FFFDF2] border-2 border-[#FFD600]/60 flex items-center justify-center p-4 shadow-sm';
 
+  const myLittleWorldVisual = renderMyLittleWorldVisual(visualType);
+
   return (
     <div className={wrapperClass} role="img" aria-label={label}>
+      {myLittleWorldVisual}
+
       {visualType === 'feelings' && (
         <svg viewBox="0 0 220 150" className="w-full h-full" fill="none">
           <circle cx="72" cy="75" r="44" fill="#FFD600" stroke="#3D1C5A" strokeWidth="4" />

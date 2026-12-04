@@ -179,12 +179,12 @@ export function SessionMap({
         </div>
       )}
 
-      {/* Session Map (10 slots for regular modules, clean trial picker for Clases Muestra) */}
+      {/* Session Map (12 slots for regular modules, clean trial picker for Clases Muestra) */}
       {showSlotsGrid && (
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <p className="font-display text-xs font-bold text-[#2A1442]">
-              {isTrial ? 'Actividades de Clase Muestra' : `Sesiones del Módulo ${moduleNumber}`}
+              {isTrial ? 'Actividades de Clase Muestra' : `Misiones del Módulo ${moduleNumber}`}
             </p>
             <p className="text-[11px] font-semibold text-[#594372] tabular-nums">
               {isTrial
@@ -192,23 +192,25 @@ export function SessionMap({
                   ? 'Espacio independiente de Módulos 1–3'
                   : `${visibleSlots.length} disponibles`
                 : isTeacherPreview
-                  ? '10 abiertas (Maestra)'
-                  : `${unlockedSessions.length} de 10 abiertas`}
+                  ? `${visibleSlots.length} abiertas (Maestra)`
+                  : `${unlockedSessions.length} de ${visibleSlots.length} abiertas`}
             </p>
           </div>
 
           <div
             className={`grid gap-2 sm:gap-2.5 ${
-              isTrial ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-5'
+              isTrial ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3 sm:grid-cols-6'
             }`}
             role="tablist"
-            aria-label={isTrial ? 'Actividades de Clase Muestra' : `Sesiones del Módulo ${moduleNumber}`}
+            aria-label={isTrial ? 'Actividades de Clase Muestra' : `Misiones del Módulo ${moduleNumber}`}
           >
             {visibleSlots.map((num) => {
               const lessonRef = lessonsBySession[num];
               const isUnlocked = isTeacherPreview || unlockedSet.has(num);
               const isCompleted = completedSet.has(num);
               const isSelected = selectedSessionNumber === num;
+              const isDraftReview =
+                isTeacherPreview && lessonRef?.reviewStatus === 'draft_pending_review';
 
               return (
                 <button
@@ -218,7 +220,7 @@ export function SessionMap({
                   aria-selected={isSelected}
                   aria-label={`${isTrial ? 'Muestra' : 'Sesión'} ${num}${lessonRef ? `: ${lessonRef.shortTitle}` : ''}${!isUnlocked ? ' (bloqueada)' : ''}`}
                   onClick={() => handleTileTap(num)}
-                  className={`relative min-h-[62px] sm:min-h-[70px] px-1.5 py-2 rounded-2xl border-2 flex flex-col items-center justify-center gap-0.5 text-center transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#663399] ${
+                  className={`relative min-h-[64px] sm:min-h-[72px] px-1.5 py-2 rounded-2xl border-2 flex flex-col items-center justify-center gap-0.5 text-center transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#663399] ${
                     isSelected && isUnlocked
                       ? 'bg-[#663399] border-[#663399] text-white shadow-md shadow-[#663399]/25'
                       : isUnlocked
@@ -259,6 +261,16 @@ export function SessionMap({
                   >
                     {lessonRef ? lessonRef.shortTitle : isUnlocked ? 'Pronto' : 'Cerrada'}
                   </span>
+
+                  {isDraftReview && (
+                    <span
+                      className={`text-[9px] font-bold leading-none ${
+                        isSelected ? 'text-[#FFD600]' : 'text-amber-700'
+                      }`}
+                    >
+                      En revisión
+                    </span>
+                  )}
                 </button>
               );
             })}

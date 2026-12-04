@@ -76,7 +76,7 @@ function parseGroupDoc(id: string, d: Record<string, unknown>): ClassGroupDoc {
     new Set(
       rawSessions
         .map((n) => Number(n))
-        .filter((n) => Number.isInteger(n) && n >= 1 && n <= 10),
+        .filter((n) => Number.isInteger(n) && n >= 1 && n <= 12),
     ),
   ).sort((a, b) => a - b);
 
@@ -240,11 +240,11 @@ export async function createClassGroup(input: CreateClassGroupInput): Promise<Cl
     new Set(
       (input.unlockedSessions || [1])
         .map((n) => Math.round(Number(n)))
-        .filter((n) => Number.isInteger(n) && n >= 1 && n <= 10),
+        .filter((n) => Number.isInteger(n) && n >= 1 && n <= 12),
     ),
   )
     .sort((a, b) => a - b)
-    .slice(0, 10);
+    .slice(0, 12);
 
   const path = `classGroups/${code}`;
   try {
@@ -330,11 +330,11 @@ export async function updateClassGroup(
       new Set(
         patch.unlockedSessions
           .map((n) => Math.round(Number(n)))
-          .filter((n) => Number.isInteger(n) && n >= 1 && n <= 10),
+          .filter((n) => Number.isInteger(n) && n >= 1 && n <= 12),
       ),
     )
       .sort((a, b) => a - b)
-      .slice(0, 10);
+      .slice(0, 12);
   }
   if (typeof patch.active === 'boolean') {
     payload.active = patch.active;

@@ -47,7 +47,7 @@ export function completedMapToKeys(map: Record<string, number[]>): string[] {
   for (const [moduleKey, sessions] of Object.entries(map)) {
     if (!Array.isArray(sessions)) continue;
     for (const num of sessions) {
-      if (Number.isInteger(num) && num >= 1 && num <= 10) {
+      if (Number.isInteger(num) && num >= 1 && num <= 12) {
         keys.add(`${moduleKey}-s${num}`);
       }
     }
@@ -66,7 +66,7 @@ export function keysToCompletedMap(keys: string[]): Record<string, number[]> {
     if (!match) continue;
     const moduleKey = match[1];
     const sessionNum = Number(match[2]);
-    if (!Number.isInteger(sessionNum) || sessionNum < 1 || sessionNum > 10) continue;
+    if (!Number.isInteger(sessionNum) || sessionNum < 1 || sessionNum > 12) continue;
     const existing = map[moduleKey] || [];
     if (!existing.includes(sessionNum)) {
       map[moduleKey] = [...existing, sessionNum].sort((a, b) => a - b);

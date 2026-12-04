@@ -33,6 +33,7 @@ import {
   formatModuleLabel,
   isTrialModule,
   MODALITY_META,
+  MODALITY_PACING_GUIDES,
   PROGRAM_META,
   SESSION_NUMBERS,
   TRIAL_MODULE_NUMBER,
@@ -98,17 +99,23 @@ export function TeacherGroupsTab({
     }
   }, [defaultTeacherName]);
 
-  // Lookup which sessions actually have lesson JSON loaded for each program+module
+  // Lookup which sessions actually have lesson JSON loaded and their pedagogical review status
   const availableLessonsMap = useMemo(() => {
-    const map: Record<string, Record<number, string>> = {};
+    const map: Record<
+      string,
+      Record<number, { shortTitle: string; reviewStatus?: 'approved' | 'draft_pending_review' }>
+    > = {};
     if (!manifest) return map;
     for (const mod of manifest.modules) {
       const prog = mod.program || 'honeybees';
       const modNum = mod.moduleNumber ?? 1;
       const key = `${prog}-${modNum}`;
-      const byWeek: Record<number, string> = {};
+      const byWeek: Record<
+        number,
+        { shortTitle: string; reviewStatus?: 'approved' | 'draft_pending_review' }
+      > = {};
       for (const l of mod.lessons) {
-        byWeek[l.week] = l.shortTitle;
+        byWeek[l.week] = { shortTitle: l.shortTitle, reviewStatus: l.reviewStatus };
       }
       map[key] = byWeek;
     }
@@ -373,7 +380,7 @@ export function TeacherGroupsTab({
               Crear nuevo grupo o horario
             </h2>
             <p className="text-xs text-[#594372]">
-              Cada horario tiene su propio código, módulo activo y candados del 1 al 10.
+              Cada horario tiene su propio código, módulo activo y candados del 1 al 12. Las misiones en revisión pedagógica quedan cerradas hasta que decidas abrirlas.
             </p>
           </div>
 
@@ -442,7 +449,7 @@ export function TeacherGroupsTab({
               >
                 {ALL_MODULE_OPTIONS.map((m) => (
                   <option key={m} value={m}>
-                    {isTrialModule(m) ? '★ Clase Muestra (aparte de módulos)' : `Módulo ${m} (10 sesiones)`}
+                    {isTrialModule(m) ? '★ Clase Muestra (aparte de módulos)' : `Módulo ${m} (12 sesiones)`}
                   </option>
                 ))}
               </select>
@@ -718,7 +725,17 @@ export function TeacherGroupsTab({
                   )}
                 </div>
 
-                {/* Session Lock Buttons (4 trial slots OR 10 regular module slots) */}
+                {/* Modality pacing recommendation (Presencial vs Online LIVE) */}
+                {!isTrial && (
+                  <p className="text-[11px] text-[#594372] bg-[#FAF5FF] border border-[#663399]/10 rounded-xl px-3 py-2 leading-relaxed">
+                    <strong className="text-[#4B2273]">
+                      {MODALITY_PACING_GUIDES[group.modality].shortTag}:
+                    </strong>{' '}
+                    {MODALITY_PACING_GUIDES[group.modality].recommendedFlowEs}
+                  </p>
+                )}
+
+                {/* Session Lock Buttons (4 trial slots OR 12 regular module slots) */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-bold text-[#2A1442]">
@@ -728,7 +745,7 @@ export function TeacherGroupsTab({
                           : 'Sesiones abiertas en este grupo'
                         : isTrial
                           ? 'Actividades de Clase Muestra (toca para abrir o cerrar)'
-                          : 'Candados de sesiones (toca para abrir o cerrar)'}
+                          : 'Candados de misiones 1–12 (toca para abrir o cerrar)'}
                     </p>
                     {!readOnly && !isTrial && nextLocked && (
                       <button
@@ -742,11 +759,12 @@ export function TeacherGroupsTab({
                     )}
                   </div>
 
-                  <div className={`grid gap-2 ${isTrial ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-5'}`}>
+                  <div className={`grid gap-2 ${isTrial ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-4 sm:grid-cols-6'}`}>
                     {slotNumbers.map((num) => {
                       const unlocked = group.unlockedSessions.includes(num);
-                      const lessonLabel = loadedSessions[num];
-                      const hasContent = Boolean(lessonLabel);
+                      const lessonMeta = loadedSessions[num];
+                      const hasContent = Boolean(lessonMeta);
+                      const isDraft = lessonMeta?.reviewStatus === 'draft_pending_review';
 
                       return (
                         <button
@@ -757,16 +775,20 @@ export function TeacherGroupsTab({
                             if (!readOnly) void handleToggleSession(group, num);
                           }}
                           title={
-                            unlocked
-                              ? `${isTrial ? 'Muestra' : 'Sesión'} ${num} abierta`
-                              : `${isTrial ? 'Muestra' : 'Sesión'} ${num} bloqueada`
+                            lessonMeta
+                              ? `${isTrial ? 'Muestra' : 'Sesión'} ${num} · ${lessonMeta.shortTitle}${isDraft ? ' (Editable · Pendiente de revisión pedagógica)' : ''} — ${unlocked ? 'Abierta' : 'Bloqueada'}`
+                              : unlocked
+                                ? `${isTrial ? 'Muestra' : 'Sesión'} ${num} abierta`
+                                : `${isTrial ? 'Muestra' : 'Sesión'} ${num} bloqueada`
                           }
-                          className={`relative min-h-[50px] px-1.5 py-1.5 rounded-xl border-2 font-display text-sm font-extrabold flex flex-col items-center justify-center gap-0.5 transition-all ${
+                          className={`relative min-h-[54px] px-1.5 py-1.5 rounded-xl border-2 font-display text-sm font-extrabold flex flex-col items-center justify-center gap-0.5 transition-all ${
                             readOnly ? 'cursor-default' : 'active:scale-95'
                           } ${
                             unlocked
                               ? 'bg-[#663399] border-[#663399] text-white shadow-xs'
-                              : 'bg-[#F5F2F8] border-transparent text-[#7E6B94]'
+                              : isDraft
+                                ? 'bg-[#FFFDF2] border-amber-300/80 text-[#6F5310]'
+                                : 'bg-[#F5F2F8] border-transparent text-[#7E6B94]'
                           }`}
                         >
                           <div className="flex items-center gap-1">
@@ -782,10 +804,14 @@ export function TeacherGroupsTab({
                           {hasContent && (
                             <span
                               className={`text-[9px] font-semibold leading-none line-clamp-1 max-w-full ${
-                                unlocked ? 'text-[#FFD600]' : 'text-[#663399]'
+                                unlocked
+                                  ? 'text-[#FFD600]'
+                                  : isDraft
+                                    ? 'text-amber-700'
+                                    : 'text-[#663399]'
                               }`}
                             >
-                              {isTrial ? lessonLabel : 'Lista'}
+                              {isTrial ? lessonMeta.shortTitle : isDraft ? 'Revisión' : 'Oficial'}
                             </span>
                           )}
                         </button>

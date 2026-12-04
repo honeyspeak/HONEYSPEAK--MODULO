@@ -1,0 +1,595 @@
+{
+  "id": "honeybees-weather-clothes",
+  "moduleId": "honeybees-module-1",
+  "week": 4,
+  "title": "HoneyBees — Weather & Clothes",
+  "subtitle": "Happy English · Match the weather with the clothes you need!",
+  "reviewStatus": "draft_pending_review",
+  "communicativeObjectiveEs": "Identificar el clima y relacionarlo con las prendas que necesita o lleva puestas usando It's..., I need... y I'm wearing...",
+  "mainChunks": [
+    "It's sunny",
+    "It's rainy",
+    "It's cloudy",
+    "It's cold",
+    "I need...",
+    "I'm wearing..."
+  ],
+  "priorKnowledgeRecycled": [
+    "I need...",
+    "I'm wearing...",
+    "Ropa (hat, jacket, t-shirt, shorts)",
+    "Colores"
+  ],
+  "presencialSequenceHintEs": "Desbloquear tras revisar el clima del día y vestir al muñeco o tarjetas en clase presencial.",
+  "onlineSequenceHintEs": "Ideal iniciar con Listen & Match antes de la dinámica 'Look out the window!' en Online LIVE.",
+  "estimatedMinutes": 8,
+  "welcomeAudioId": "m04_welcome",
+  "welcomeText": "Hello! Look outside! Let's talk about the weather and the clothes we need!",
+  "completionAudioId": "m04_complete",
+  "completionText": "Amazing weather watcher! You matched the weather and clothes in English!",
+  "retryAudioId": "retry_try_again",
+  "retryText": "Let's try again!",
+  "yesNoGame": {
+    "title": "Weather Smart: Yes or No?",
+    "subtitleEs": "Mira el dibujo y escucha a Benny. ¿Esta prenda sirve para este clima? Toca YES o NO.",
+    "promptAudioId": "m04_yn_prompt",
+    "promptText": "Listen! Is this right for the weather? Yes or No?",
+    "doneAudioId": "m04_yn_done",
+    "doneText": "Brilliant! You are ready for any weather!",
+    "rounds": [
+      {
+        "id": "m04_yn_1",
+        "visualType": "umbrella",
+        "visualLabel": "Rainy + Umbrella",
+        "spokenSentence": "It's rainy! I need an umbrella!",
+        "audioId": "m04_yn_r1",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! On a rainy day, I need an umbrella!",
+        "correctFeedbackAudioId": "m04_ok_umbrella",
+        "wrongFeedbackText": "Rain falls from the sky! We need an umbrella!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m04_yn_2",
+        "visualType": "weather_cold",
+        "visualLabel": "Cold weather",
+        "spokenSentence": "It's sunny and hot!",
+        "audioId": "m04_yn_r2",
+        "isTrue": false,
+        "correctFeedbackText": "Good eyes! It's cold!",
+        "correctFeedbackAudioId": "m04_ok_cold",
+        "wrongFeedbackText": "Look at the snowflake! Brrr, it's cold!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m04_yn_3",
+        "visualType": "jacket",
+        "visualLabel": "Cold + Jacket",
+        "spokenSentence": "It's cold! I need a jacket!",
+        "audioId": "m04_yn_r3",
+        "isTrue": true,
+        "correctFeedbackText": "Yes! When it's cold, I need a jacket!",
+        "correctFeedbackAudioId": "wear_match_ok_jacket",
+        "wrongFeedbackText": "A warm jacket helps when it's cold!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      },
+      {
+        "id": "m04_yn_4",
+        "visualType": "weather_cloudy",
+        "visualLabel": "Cloudy sky",
+        "spokenSentence": "It's rainy!",
+        "audioId": "m04_item_rainy",
+        "isTrue": false,
+        "correctFeedbackText": "Great listening! It's cloudy!",
+        "correctFeedbackAudioId": "m04_ok_cloudy",
+        "wrongFeedbackText": "Look at the fluffy clouds! It's cloudy!",
+        "wrongFeedbackAudioId": "retry_try_again"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "m04_q1_weather_today",
+      "order": 1,
+      "visualType": "weather_sunny",
+      "promptText": "Look at the sun! How is the weather?",
+      "promptAudioId": "m04_q1_prompt",
+      "exampleText": "It's sunny!",
+      "exampleAudioId": "m04_item_sunny",
+      "parentTipEs": "Anima a tu peque a decir \"It's sunny!\" o cualquier clima que vea hoy (sunny, rainy, cloudy, cold). También vale decir \"sun\" o \"sunny\".",
+      "quickChoices": [
+        {
+          "label": "It's sunny!",
+          "spokenValue": "It's sunny",
+          "icon": "sun"
+        },
+        {
+          "label": "It's rainy!",
+          "spokenValue": "It's rainy",
+          "icon": "rain"
+        },
+        {
+          "label": "It's cloudy!",
+          "spokenValue": "It's cloudy",
+          "icon": "cloud"
+        },
+        {
+          "label": "It's cold!",
+          "spokenValue": "It's cold",
+          "icon": "snow"
+        }
+      ],
+      "rules": [
+        {
+          "id": "weather_state",
+          "keywords": [
+            "sunny",
+            "sun",
+            "rainy",
+            "rain",
+            "cloudy",
+            "clouds",
+            "cloud",
+            "cold",
+            "hot",
+            "windy",
+            "warm"
+          ],
+          "patterns": [
+            "\\bit is\\s+(sunny|rainy|cloudy|cold|hot|windy|warm)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit is\\s+(very\\s+)?(sunny|rainy|cloudy|cold|hot|windy|warm)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(sunny|rainy|cloudy|cold)\\s+day\\b"
+          ],
+          "feedbackText": "Awesome! Great job describing the weather!",
+          "feedbackAudioId": "m04_fb_q1"
+        }
+      ]
+    },
+    {
+      "id": "m04_q2_rainy_need",
+      "order": 2,
+      "visualType": "weather_rainy",
+      "promptText": "Oh no, it's rainy! What do you need?",
+      "promptAudioId": "m04_q2_prompt",
+      "exampleText": "I need an umbrella!",
+      "exampleAudioId": "m04_item_umbrella",
+      "parentTipEs": "Recuperamos \"I need...\". Puede responder \"I need an umbrella\", \"I need a jacket\", \"umbrella\" o \"boots\".",
+      "quickChoices": [
+        {
+          "label": "I need an umbrella!",
+          "spokenValue": "I need an umbrella",
+          "icon": "umbrella"
+        },
+        {
+          "label": "I need a jacket!",
+          "spokenValue": "I need a jacket",
+          "icon": "jacket"
+        },
+        {
+          "label": "I need boots!",
+          "spokenValue": "I need boots",
+          "icon": "shoes"
+        },
+        {
+          "label": "I need a hat!",
+          "spokenValue": "I need a hat",
+          "icon": "hat"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rainy_need_item",
+          "keywords": [
+            "umbrella",
+            "jacket",
+            "coat",
+            "raincoat",
+            "boots",
+            "hat",
+            "hoodie",
+            "sweater",
+            "shoes"
+          ],
+          "patterns": [
+            "\\bi need (a |an |my )?[a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi need (a |an |my )?(umbrella|jacket|coat|raincoat|boots|hat|hoodie|sweater)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bneed (a |an )?(umbrella|jacket|coat|boots|hat)\\b"
+          ],
+          "feedbackText": "Smart choice! Now you stay nice and dry!",
+          "feedbackAudioId": "m04_fb_q2"
+        }
+      ]
+    },
+    {
+      "id": "m04_q3_cold_need",
+      "order": 3,
+      "visualType": "weather_cold",
+      "promptText": "Brrr! It's cold! What do you need?",
+      "promptAudioId": "m04_q3_prompt",
+      "exampleText": "I need a jacket!",
+      "exampleAudioId": "m04_q3_example",
+      "parentTipEs": "Pídele que imagine mucho frío y diga \"I need a jacket!\", \"I'm wearing a jacket!\", \"hat\", \"sweater\" o \"socks\".",
+      "quickChoices": [
+        {
+          "label": "I need a jacket!",
+          "spokenValue": "I need a jacket",
+          "icon": "jacket"
+        },
+        {
+          "label": "I need a hat!",
+          "spokenValue": "I need a hat",
+          "icon": "hat"
+        },
+        {
+          "label": "I'm wearing a jacket!",
+          "spokenValue": "I'm wearing a jacket",
+          "icon": "jacket"
+        },
+        {
+          "label": "I need socks!",
+          "spokenValue": "I need socks",
+          "icon": "socks"
+        }
+      ],
+      "rules": [
+        {
+          "id": "cold_clothes",
+          "keywords": [
+            "jacket",
+            "coat",
+            "sweater",
+            "hoodie",
+            "hat",
+            "beanie",
+            "scarf",
+            "gloves",
+            "socks",
+            "pants",
+            "boots",
+            "blanket"
+          ],
+          "patterns": [
+            "\\b(i need|i am wearing) (a |an |my )?[a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\b(i need|i am wearing) (a |an |my )?(jacket|coat|sweater|hoodie|hat|scarf|gloves|socks|pants|boots)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(need|wearing)\\s+(a |my )?(jacket|hat|coat|sweater|socks)\\b"
+          ],
+          "feedbackText": "Cozy and warm! Fantastic English!",
+          "feedbackAudioId": "m04_fb_q3"
+        }
+      ]
+    },
+    {
+      "id": "m04_q4_sunny_wearing",
+      "order": 4,
+      "visualType": "hat",
+      "promptText": "It's sunny! What are you wearing?",
+      "promptAudioId": "m04_q4_prompt",
+      "exampleText": "I'm wearing a hat!",
+      "exampleAudioId": "m04_q4_example",
+      "parentTipEs": "Recuperamos \"I'm wearing...\". Acepta \"I'm wearing a hat\", \"I'm wearing a t-shirt\", \"I'm wearing shorts\", \"dress\" o solo la prenda.",
+      "quickChoices": [
+        {
+          "label": "I'm wearing a hat!",
+          "spokenValue": "I'm wearing a hat",
+          "icon": "hat"
+        },
+        {
+          "label": "I'm wearing a t-shirt!",
+          "spokenValue": "I'm wearing a t-shirt",
+          "icon": "shirt"
+        },
+        {
+          "label": "I'm wearing shorts!",
+          "spokenValue": "I'm wearing shorts",
+          "icon": "shorts"
+        },
+        {
+          "label": "I'm wearing a dress!",
+          "spokenValue": "I'm wearing a dress",
+          "icon": "dress"
+        }
+      ],
+      "rules": [
+        {
+          "id": "sunny_wearing_item",
+          "keywords": [
+            "hat",
+            "cap",
+            "t shirt",
+            "shirt",
+            "shorts",
+            "dress",
+            "sandals",
+            "shoes",
+            "sunglasses",
+            "glasses",
+            "skirt",
+            "pants"
+          ],
+          "patterns": [
+            "\\bi am wearing\\s+(a |an |my |some )?[a-z]+"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bi am wearing\\s+(a |an |my |some )?(hat|cap|t shirt|shirt|shorts|dress|sandals|shoes|sunglasses|skirt|pants)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\bwearing\\b"
+          ],
+          "feedbackText": "You look ready for a sunny day! Yay!",
+          "feedbackAudioId": "m04_fb_q4"
+        }
+      ]
+    },
+    {
+      "id": "m04_q5_weather_combo",
+      "order": 5,
+      "visualType": "weather_clothes",
+      "promptText": "Tell Benny: how is the weather and what do you need?",
+      "promptAudioId": "m04_q5_prompt",
+      "exampleText": "It's rainy! I need an umbrella!",
+      "exampleAudioId": "m04_yn_r1",
+      "parentTipEs": "Reto integrador: puede combinar clima y ropa (\"It's sunny, I need a hat\" / \"It's cold, I'm wearing a jacket\") o decir cualquiera de las dos frases.",
+      "quickChoices": [
+        {
+          "label": "It's rainy! I need an umbrella!",
+          "spokenValue": "It's rainy I need an umbrella",
+          "icon": "umbrella"
+        },
+        {
+          "label": "It's cold! I need a jacket!",
+          "spokenValue": "It's cold I need a jacket",
+          "icon": "jacket"
+        },
+        {
+          "label": "It's sunny! I'm wearing a hat!",
+          "spokenValue": "It's sunny I'm wearing a hat",
+          "icon": "sun"
+        },
+        {
+          "label": "It's cloudy! I'm wearing pants!",
+          "spokenValue": "It's cloudy I'm wearing pants",
+          "icon": "cloud"
+        }
+      ],
+      "rules": [
+        {
+          "id": "weather_clothes_combo",
+          "keywords": [
+            "sunny",
+            "rainy",
+            "cloudy",
+            "cold",
+            "sun",
+            "rain",
+            "clouds",
+            "umbrella",
+            "jacket",
+            "hat",
+            "t shirt",
+            "shorts",
+            "shoes",
+            "boots",
+            "pants",
+            "dress"
+          ],
+          "patterns": [
+            "\\b(it is|i need|i am wearing)\\b"
+          ],
+          "autonomousChunkPatterns": [
+            "\\bit is\\s+(sunny|rainy|cloudy|cold).*\\b(need|wearing)\\b"
+          ],
+          "guidedChunkPatterns": [
+            "\\b(it is|i need|i am wearing)\\s+[a-z]+"
+          ],
+          "feedbackText": "Wow! You are a weather and clothes superstar!",
+          "feedbackAudioId": "m04_fb_q5"
+        }
+      ]
+    }
+  ],
+  "helpBennyGame": {
+    "title": "Help Benny Dress for the Weather!",
+    "subtitleEs": "Mira el clima afuera y toca lo que Benny necesita para salir feliz.",
+    "theme": "weather",
+    "promptAudioId": "m04_hb_prompt",
+    "promptText": "Look at the weather and help Benny pick what he needs!",
+    "doneAudioId": "m04_hb_done",
+    "doneText": "Super helper! Benny is ready for any weather!",
+    "rounds": [
+      {
+        "id": "m04_hb_1",
+        "sceneVisualType": "weather_rainy",
+        "sceneBadgeEs": "Día lluvioso",
+        "bennyPromptText": "It's rainy! Help Benny!",
+        "bennyPromptAudioId": "m04_hb_r1_p",
+        "helperTipEs": "Toca lo que protege a Benny de la lluvia.",
+        "choices": [
+          {
+            "id": "c1_umb",
+            "label": "Umbrella",
+            "visualType": "umbrella",
+            "isCorrect": true
+          },
+          {
+            "id": "c1_sho",
+            "label": "Shorts",
+            "visualType": "shorts",
+            "isCorrect": false
+          },
+          {
+            "id": "c1_tsh",
+            "label": "T-shirt",
+            "visualType": "tshirt",
+            "isCorrect": false
+          }
+        ],
+        "successText": "It's rainy! I need an umbrella!",
+        "successAudioId": "m04_hb_r1_ok",
+        "retryText": "Try the umbrella!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m04_hb_2",
+        "sceneVisualType": "weather_cold",
+        "sceneBadgeEs": "Mucho frío",
+        "bennyPromptText": "Brrr! It's cold! Help Benny!",
+        "bennyPromptAudioId": "m04_hb_r2_p",
+        "helperTipEs": "Toca la prenda calientita para el frío.",
+        "choices": [
+          {
+            "id": "c2_sho",
+            "label": "Shorts",
+            "visualType": "shorts",
+            "isCorrect": false
+          },
+          {
+            "id": "c2_jac",
+            "label": "Jacket",
+            "visualType": "jacket",
+            "isCorrect": true
+          },
+          {
+            "id": "c2_dre",
+            "label": "Dress",
+            "visualType": "dress",
+            "isCorrect": false
+          }
+        ],
+        "successText": "It's cold! I'm wearing a jacket!",
+        "successAudioId": "m04_hb_r2_ok",
+        "retryText": "Try the jacket!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m04_hb_3",
+        "sceneVisualType": "weather_sunny",
+        "sceneBadgeEs": "Día soleado",
+        "bennyPromptText": "It's sunny! Help Benny!",
+        "bennyPromptAudioId": "m04_hb_r3_p",
+        "helperTipEs": "Toca lo que cubre a Benny del sol.",
+        "choices": [
+          {
+            "id": "c3_hat",
+            "label": "Hat",
+            "visualType": "hat",
+            "isCorrect": true
+          },
+          {
+            "id": "c3_umb",
+            "label": "Umbrella",
+            "visualType": "umbrella",
+            "isCorrect": false
+          },
+          {
+            "id": "c3_jac",
+            "label": "Jacket",
+            "visualType": "jacket",
+            "isCorrect": false
+          }
+        ],
+        "successText": "It's sunny! I'm wearing a hat!",
+        "successAudioId": "m04_hb_r3_ok",
+        "retryText": "Try the hat!",
+        "retryAudioId": "retry_try_again"
+      },
+      {
+        "id": "m04_hb_4",
+        "sceneVisualType": "weather_cloudy",
+        "sceneBadgeEs": "Día nublado",
+        "bennyPromptText": "It's cloudy! I need pants!",
+        "bennyPromptAudioId": "m04_hb_r4_p",
+        "helperTipEs": "Toca los pantalones (pants) para Benny.",
+        "choices": [
+          {
+            "id": "c4_soc",
+            "label": "Socks",
+            "visualType": "socks",
+            "isCorrect": false
+          },
+          {
+            "id": "c4_pan",
+            "label": "Pants",
+            "visualType": "pants",
+            "isCorrect": true
+          },
+          {
+            "id": "c4_umb",
+            "label": "Umbrella",
+            "visualType": "umbrella",
+            "isCorrect": false
+          }
+        ],
+        "successText": "It's cloudy! I'm wearing pants!",
+        "successAudioId": "m04_hb_r4_ok",
+        "retryText": "Try the pants!",
+        "retryAudioId": "retry_try_again"
+      }
+    ]
+  },
+  "askBenny": {
+    "title": "Ask Benny: How is the weather?",
+    "subtitleEs": "¡Ahora tú eres el reportero del clima! Pregúntale a Benny cómo está el clima.",
+    "promptAudioId": "m04_ask_prompt",
+    "promptText": "Your turn! Ask Benny: How is the weather?",
+    "targetQuestionText": "How is the weather?",
+    "targetQuestionAudioId": "m04_ask_q",
+    "parentTipEs": "Anima a tu peque a preguntar \"How is the weather?\" (o \"How’s the weather?\"). Benny mirará por la ventana y responderá.",
+    "visualType": "weather_clothes",
+    "rules": [
+      {
+        "id": "ask_weather",
+        "keywords": [
+          "how is the weather",
+          "how s the weather",
+          "the weather",
+          "weather"
+        ],
+        "autonomousChunkPatterns": [
+          "\\bhow (is|s) the weather\\b"
+        ],
+        "guidedChunkPatterns": [
+          "\\b(how|the) weather\\b"
+        ],
+        "feedbackText": "Great weather question!",
+        "feedbackAudioId": "m04_ask_r1"
+      }
+    ],
+    "bennyReplies": [
+      {
+        "id": "m04_ask_r1",
+        "text": "It's sunny! I need a hat!",
+        "audioId": "m04_ask_r1",
+        "visualType": "weather_sunny",
+        "badgeEs": "¡Soleado!"
+      },
+      {
+        "id": "m04_ask_r2",
+        "text": "It's rainy! I need an umbrella!",
+        "audioId": "m04_ask_r2",
+        "visualType": "weather_rainy",
+        "badgeEs": "¡Lluvioso!"
+      },
+      {
+        "id": "m04_ask_r3",
+        "text": "It's cold! I need a jacket!",
+        "audioId": "m04_ask_r3",
+        "visualType": "weather_cold",
+        "badgeEs": "¡Frío!"
+      }
+    ],
+    "doneAudioId": "m04_ask_done",
+    "doneText": "Fantastic weather reporter!"
+  }
+}

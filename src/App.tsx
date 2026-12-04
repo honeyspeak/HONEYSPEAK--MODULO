@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { GraduationCap, Loader2, ShieldUser } from 'lucide-react';
+import { AskBennyStage } from './components/AskBennyStage';
 import { CompletionScreen } from './components/CompletionScreen';
 import { FillBlankStage } from './components/FillBlankStage';
 import { GamesCompleteStage } from './components/GamesCompleteStage';
 import { GroupJoinModal } from './components/GroupJoinModal';
+import { HelpBennyStage } from './components/HelpBennyStage';
 import { MascotVariantProvider } from './components/HoneyBotMascot';
 import { InstallAppScreen } from './components/InstallAppScreen';
 import { LessonMediaStage } from './components/LessonMediaStage';
 import { LessonStepRibbon, type LessonStepItem } from './components/LessonStepRibbon';
 import { ListenMatchStage } from './components/ListenMatchStage';
+import { MagicBoxStage } from './components/MagicBoxStage';
 import { MemoryMatchStage } from './components/MemoryMatchStage';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ParentModeDrawer } from './components/ParentModeDrawer';
@@ -72,6 +75,7 @@ import {
   syncStudentProgressUpdate,
   upsertStudentProgressOnJoin,
 } from './services/studentProgressService';
+import { subscribeMyStudentEvaluations } from './services/evaluationsService';
 import { subscribeMySubmissions } from './services/submissionsService';
 import {
   claimInvitedTeacherProfile,
@@ -99,6 +103,7 @@ import {
   type StudentProgressDoc,
   type TeacherProfileDoc,
 } from './types/groups';
+import type { StudentEvaluationDoc } from './types/evaluations';
 import type {
   AnswerCaptureMode,
   SessionAnswerCapture,
@@ -109,12 +114,15 @@ type ScreenState =
   | 'welcome'
   | 'media'
   | 'listen_match'
+  | 'help_benny'
   | 'fill_blank'
   | 'yes_no'
   | 'memory'
   | 'routine'
   | 'games_complete'
+  | 'magic_box'
   | 'practice'
+  | 'ask_benny'
   | 'complete'
   | 'teacher';
 
@@ -183,6 +191,7 @@ export default function App() {
   const [myStudentProfiles, setMyStudentProfiles] = useState<StudentProgressDoc[]>([]);
   const [activeProgressDoc, setActiveProgressDoc] = useState<StudentProgressDoc | null>(null);
   const [mySubmissions, setMySubmissions] = useState<StudentSubmissionDoc[]>([]);
+  const [myEvaluations, setMyEvaluations] = useState<StudentEvaluationDoc[]>([]);
   const [loadingMyProfiles, setLoadingMyProfiles] = useState(false);
   const [syncingCloud, setSyncingCloud] = useState(false);
   const [cloudSyncMessage, setCloudSyncMessage] = useState<string | null>(null);
@@ -262,11 +271,14 @@ export default function App() {
   const isInActiveLesson =
     screen === 'media' ||
     screen === 'listen_match' ||
+    screen === 'help_benny' ||
     screen === 'fill_blank' ||
     screen === 'yes_no' ||
     screen === 'memory' ||
     screen === 'routine' ||
-    screen === 'practice';
+    screen === 'magic_box' ||
+    screen === 'practice' ||
+    screen === 'ask_benny';
 
   // Kid-Focus Protection: guard against accidental Android "Back" button taps during active lessons.
   useEffect(() => {
@@ -510,6 +522,21 @@ export default function App() {
     return () => unsubscribe();
   }, [authReady, user, isTeacherUser]);
 
+  // Real-time listener for periodic teacher-graded evaluations sent to this family's student profile(s)
+  useEffect(() => {
+    if (!authReady || !user || !user.emailVerified || isTeacherUser) {
+      setMyEvaluations([]);
+      return;
+    }
+
+    const unsubscribe = subscribeMyStudentEvaluations(
+      user.uid,
+      (items) => setMyEvaluations(items),
+      () => {},
+    );
+    return () => unsubscribe();
+  }, [authReady, user, isTeacherUser]);
+
   const refreshLessonVideo = useCallback(async (lessonId: string) => {
     const settings = await fetchLessonVideoSettings(lessonId);
     setLessonVideo(settings);
@@ -562,7 +589,7 @@ export default function App() {
 
   const unlockedSessions = useMemo(() => {
     if (activeGroup) return activeGroup.unlockedSessions;
-    if (isTeacherPreview) return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    if (isTeacherPreview) return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
     return [1, 2, 3];
   }, [activeGroup, isTeacherPreview]);
 
@@ -669,7 +696,7 @@ export default function App() {
 
   // Keep selectedSessionNumber valid whenever group unlocks or module changes
   useEffect(() => {
-    const allowed = isTeacherPreview ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : unlockedSessions;
+    const allowed = isTeacherPreview ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : unlockedSessions;
     if (allowed.length === 0) return;
 
     const currentStillAllowed = allowed.includes(selectedSessionNumber);
@@ -858,11 +885,14 @@ export default function App() {
       steps.push({ id: 'media', labelEs: 'Video' });
     }
     if (lesson.listenMatch) steps.push({ id: 'listen_match', labelEs: 'Escucha y une' });
+    if (lesson.helpBennyGame) steps.push({ id: 'help_benny', labelEs: 'Ayuda a Benny' });
     if (lesson.fillBlankGame) steps.push({ id: 'fill_blank', labelEs: 'Completa' });
     if (lesson.yesNoGame) steps.push({ id: 'yes_no', labelEs: '¿Sí o No?' });
     if (lesson.memoryGame) steps.push({ id: 'memory', labelEs: 'Memorama' });
     if (lesson.routineBuilder) steps.push({ id: 'routine', labelEs: 'Ordena' });
+    if (lesson.magicBoxGame) steps.push({ id: 'magic_box', labelEs: 'Caja Mágica' });
     if (lesson.questions.length > 0) steps.push({ id: 'practice', labelEs: '¡Habla!' });
+    if (lesson.askBenny) steps.push({ id: 'ask_benny', labelEs: 'Pregunta' });
     return steps;
   }, [lesson, mediaItems.length]);
 
@@ -1201,6 +1231,26 @@ export default function App() {
     if (!lesson) return;
     audioPlayer.unlock();
     audioPlayer.stop();
+    if (lesson.helpBennyGame) {
+      setScreen('help_benny');
+    } else if (lesson.fillBlankGame) {
+      setScreen('fill_blank');
+    } else if (lesson.yesNoGame) {
+      setScreen('yes_no');
+    } else if (lesson.memoryGame) {
+      setScreen('memory');
+    } else if (lesson.routineBuilder) {
+      enterRoutineStage(lesson);
+    } else {
+      enterGamesCompleteStage(lesson);
+    }
+  };
+
+  const handleContinueFromHelpBenny = () => {
+    if (!lesson) return;
+    audioPlayer.unlock();
+    audioPlayer.stop();
+    triggerStarToast('+2 ★', '¡Ayudaste a Benny!');
     if (lesson.fillBlankGame) {
       setScreen('fill_blank');
     } else if (lesson.yesNoGame) {
@@ -1259,9 +1309,19 @@ export default function App() {
     }
   };
 
+  const handleContinueFromMagicBox = () => {
+    if (!lesson) return;
+    audioPlayer.unlock();
+    audioPlayer.stop();
+    triggerStarToast('+2 ★', '¡Cajas mágicas abiertas!');
+    enterPracticeStage(lesson);
+  };
+
   const startActivitiesAfterMedia = (targetLesson: Lesson) => {
     if (targetLesson.listenMatch) {
       void startListenMatchStage(targetLesson);
+    } else if (targetLesson.helpBennyGame) {
+      setScreen('help_benny');
     } else if (targetLesson.fillBlankGame) {
       setScreen('fill_blank');
     } else if (targetLesson.yesNoGame) {
@@ -1270,6 +1330,8 @@ export default function App() {
       setScreen('memory');
     } else if (targetLesson.routineBuilder) {
       enterRoutineStage(targetLesson);
+    } else if (targetLesson.magicBoxGame) {
+      setScreen('magic_box');
     } else {
       enterPracticeStage(targetLesson);
     }
@@ -1327,7 +1389,12 @@ export default function App() {
     setLastResult(null);
     setShowExample(false);
     setMicErrorEs(null);
-    enterPracticeStage(lesson);
+    if (lesson.magicBoxGame) {
+      setScreen('magic_box');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      enterPracticeStage(lesson);
+    }
   };
 
   const handleToggleRoutineCard = (card: RoutineCard) => {
@@ -1767,33 +1834,43 @@ export default function App() {
     void playQuestionPrompt(index, lesson);
   };
 
+  const finalizeLessonCompletion = (targetLesson: Lesson) => {
+    audioPlayer.stop();
+    setPreClaimStarsSnapshot(realTotalStars);
+    setPreClaimUnlockedAccessoryIds(
+      studentRewardsSummary.unlockedAccessories.map((a) => a.id),
+    );
+    const nextCompletedMap = markSessionCompletedLocally(
+      activeProgram,
+      activeModuleNumber,
+      selectedSessionNumber,
+    );
+    setCompletedSessionsMap(nextCompletedMap);
+    syncCloudProgressIfSignedIn(nextCompletedMap, gamesBadges, targetLesson);
+    setScreen('complete');
+    setMascotMood('celebrating');
+    audioPlayer.playChime('celebrate');
+    void speakBilingualInstruction(
+      targetLesson.completionText,
+      '¡Excelente trabajo! Terminaste toda tu práctica de hoy.',
+      'celebrating',
+      targetLesson.completionAudioId,
+      'complete_outro_es',
+    );
+  };
+
   const handleNextQuestion = () => {
     if (!lesson) return;
     if (questionIndex + 1 < lesson.questions.length) {
       goToQuestion(questionIndex + 1);
-    } else {
+    } else if (lesson.askBenny) {
       audioPlayer.stop();
-      setPreClaimStarsSnapshot(realTotalStars);
-      setPreClaimUnlockedAccessoryIds(
-        studentRewardsSummary.unlockedAccessories.map((a) => a.id),
-      );
-      const nextCompletedMap = markSessionCompletedLocally(
-        activeProgram,
-        activeModuleNumber,
-        selectedSessionNumber,
-      );
-      setCompletedSessionsMap(nextCompletedMap);
-      syncCloudProgressIfSignedIn(nextCompletedMap, gamesBadges, lesson);
-      setScreen('complete');
-      setMascotMood('celebrating');
-      audioPlayer.playChime('celebrate');
-      void speakBilingualInstruction(
-        lesson.completionText,
-        '¡Excelente trabajo! Terminaste toda tu práctica de hoy.',
-        'celebrating',
-        lesson.completionAudioId,
-        'complete_outro_es',
-      );
+      setScreen('ask_benny');
+      setMascotMood('idle');
+      triggerStarToast('+1 ★', '¡Ahora tú le preguntas a Benny!');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      finalizeLessonCompletion(lesson);
     }
   };
 
@@ -1989,11 +2066,14 @@ export default function App() {
             {lesson &&
               (screen === 'media' ||
                 screen === 'listen_match' ||
+                screen === 'help_benny' ||
                 screen === 'fill_blank' ||
                 screen === 'yes_no' ||
                 screen === 'memory' ||
                 screen === 'routine' ||
-                screen === 'practice') && (
+                screen === 'magic_box' ||
+                screen === 'practice' ||
+                screen === 'ask_benny') && (
                 <LessonStepRibbon steps={lessonFlowSteps} currentStepId={screen} />
               )}
 
@@ -2033,6 +2113,7 @@ export default function App() {
                 onEquipAccessory={handleEquipAccessory}
                 activeProgressDoc={activeProgressDoc}
                 mySubmissions={mySubmissions}
+                myEvaluations={myEvaluations}
                 isCloudConnected={Boolean(
                   user && user.emailVerified && !isTeacherUser && studentProfile?.progressId,
                 )}
@@ -2099,6 +2180,7 @@ export default function App() {
                 isSpeaking={isSpeaking}
                 nextActivityLabel={
                   lesson.listenMatch ||
+                  lesson.helpBennyGame ||
                   lesson.fillBlankGame ||
                   lesson.yesNoGame ||
                   lesson.memoryGame ||
@@ -2128,15 +2210,17 @@ export default function App() {
                 wrongCardId={matchWrongId}
                 hasNextBuildStep={Boolean(lesson.routineBuilder)}
                 nextStepLabel={
-                  lesson.fillBlankGame
-                    ? 'Next: Fill the Blanks · Completa'
-                    : lesson.yesNoGame
-                      ? 'Next Game: Yes or No · Siguiente'
-                      : lesson.memoryGame
-                        ? 'Next Game: Memory · Siguiente'
-                        : lesson.routineBuilder
-                          ? 'Next: Order · Siguiente'
-                          : 'Get Badge! · ¡Mi insignia!'
+                  lesson.helpBennyGame
+                    ? 'Next: Help Benny! · ¡Ayuda a Benny!'
+                    : lesson.fillBlankGame
+                      ? 'Next: Fill the Blanks · Completa'
+                      : lesson.yesNoGame
+                        ? 'Next Game: Yes or No · Siguiente'
+                        : lesson.memoryGame
+                          ? 'Next Game: Memory · Siguiente'
+                          : lesson.routineBuilder
+                            ? 'Next: Order · Siguiente'
+                            : 'Get Badge! · ¡Mi insignia!'
                 }
                 onPlayTargetAudio={handlePlayMatchTarget}
                 onTestSound={() => handleTestSound(true)}
@@ -2147,6 +2231,29 @@ export default function App() {
                   void startListenMatchStage(lesson);
                 }}
                 onContinue={handleContinueFromListenMatch}
+              />
+            )}
+
+            {lesson && screen === 'help_benny' && lesson.helpBennyGame && (
+              <HelpBennyStage
+                lessonTitle={lesson.title}
+                config={lesson.helpBennyGame}
+                isSpeaking={isSpeaking}
+                nextStepLabel={
+                  lesson.fillBlankGame
+                    ? 'Next: Fill the Blanks · Completa'
+                    : lesson.yesNoGame
+                      ? 'Next Game: Yes or No · Siguiente'
+                      : lesson.memoryGame
+                        ? 'Next Game: Memory · Siguiente'
+                        : lesson.routineBuilder
+                          ? 'Next: Order · Siguiente'
+                          : 'Get Badge! · ¡Mi insignia!'
+                }
+                onSpeakClip={speakClip}
+                onSpeakBilingualInstruction={speakBilingualInstruction}
+                onTestSound={() => handleTestSound(true)}
+                onContinue={handleContinueFromHelpBenny}
               />
             )}
 
@@ -2216,6 +2323,7 @@ export default function App() {
                 isTrial={isTrialModule(activeModuleNumber)}
                 completedGamesLabels={[
                   ...(lesson.listenMatch ? ['Listen & Match · Escucha y une'] : []),
+                  ...(lesson.helpBennyGame ? ['Help Benny! · ¡Ayuda a Benny!'] : []),
                   ...(lesson.fillBlankGame ? ['Fill the Blanks · Completa los espacios'] : []),
                   ...(lesson.yesNoGame ? ['Yes or No · ¿Sí o No?'] : []),
                   ...(lesson.memoryGame ? ['Memory · Memorama'] : []),
@@ -2261,6 +2369,23 @@ export default function App() {
                 }}
                 onTestSound={() => handleTestSound(true)}
                 onContinueToSpeaking={handleContinueFromRoutineToSpeaking}
+              />
+            )}
+
+            {lesson && screen === 'magic_box' && lesson.magicBoxGame && (
+              <MagicBoxStage
+                lessonTitle={lesson.title}
+                config={lesson.magicBoxGame}
+                isSpeaking={isSpeaking}
+                whisperStatus={whisperStatus}
+                parentAssistedMode={parentAssistedMode}
+                nextStepLabel="Start Questions! · ¡A responder!"
+                onSpeakClip={speakClip}
+                onSpeakBilingualInstruction={speakBilingualInstruction}
+                onTestSound={() => handleTestSound(true)}
+                onRetryModelLoad={() => whisperClient.retryLoad()}
+                onEnableParentMode={() => setParentAssistedMode(true)}
+                onContinue={handleContinueFromMagicBox}
               />
             )}
 
@@ -2317,6 +2442,46 @@ export default function App() {
               />
             )}
 
+            {lesson && screen === 'ask_benny' && lesson.askBenny && (
+              <AskBennyStage
+                lessonTitle={lesson.title}
+                config={lesson.askBenny}
+                isSpeaking={isSpeaking}
+                whisperStatus={whisperStatus}
+                parentAssistedMode={parentAssistedMode}
+                onSpeakClip={speakClip}
+                onSpeakBilingualInstruction={speakBilingualInstruction}
+                onTestSound={() => handleTestSound(true)}
+                onRetryModelLoad={() => whisperClient.retryLoad()}
+                onEnableParentMode={() => setParentAssistedMode(true)}
+                onCapturedAsk={(result, mode, audioDataUrl = '', audioDurationSec = 0) => {
+                  const askPrompt = `Ask Benny: ${lesson.askBenny!.targetQuestionText}`;
+                  setSessionCaptures((prev) => {
+                    const existing = prev['ask_benny'];
+                    const keepAudio = audioDataUrl || existing?.audioDataUrl || '';
+                    const keepDuration = audioDataUrl
+                      ? audioDurationSec
+                      : existing?.audioDurationSec || 0;
+                    return {
+                      ...prev,
+                      ask_benny: {
+                        questionId: 'ask_benny',
+                        questionOrder: lesson.questions.length + 1,
+                        promptText: askPrompt,
+                        matched: result.matched || Boolean(existing?.matched),
+                        mode,
+                        transcript: result.rawText || existing?.transcript || '',
+                        feedbackText: result.feedbackText,
+                        audioDataUrl: keepAudio,
+                        audioDurationSec: keepDuration,
+                      },
+                    };
+                  });
+                }}
+                onComplete={() => finalizeLessonCompletion(lesson)}
+              />
+            )}
+
             {lesson && screen === 'complete' && (
               <CompletionScreen
                 lesson={lesson}
@@ -2356,17 +2521,8 @@ export default function App() {
                 onPlayAgain={() => {
                   setCompletedIds(new Set());
                   setSessionCaptures({});
-                  if (lesson.listenMatch) {
-                    void startListenMatchStage(lesson);
-                  } else if (lesson.fillBlankGame) {
-                    setScreen('fill_blank');
-                  } else if (lesson.routineBuilder) {
-                    setOrderedRoutineCards([]);
-                    setScreen('routine');
-                  } else {
-                    setScreen('practice');
-                    goToQuestion(0);
-                  }
+                  setOrderedRoutineCards([]);
+                  startActivitiesAfterMedia(lesson);
                 }}
                 onPlayCelebration={() => {
                   audioPlayer.unlock();

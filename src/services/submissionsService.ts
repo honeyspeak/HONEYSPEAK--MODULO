@@ -139,6 +139,40 @@ export async function submitSessionToTeacher(
     });
   }
 
+  // Also attach the student's "Ask Benny!" role-reversal recording so teachers can evaluate question asking!
+  const askCapture = input.capturesByQuestionId['ask_benny'];
+  if (input.lesson.askBenny && askCapture) {
+    const rawAskAudio =
+      input.includeAudio && askCapture.audioDataUrl ? askCapture.audioDataUrl : '';
+    const validAskAudio =
+      rawAskAudio.startsWith('data:audio/wav;base64,') &&
+      rawAskAudio.length <= MAX_AUDIO_DATA_URL_LEN
+        ? rawAskAudio
+        : '';
+    if (validAskAudio) audioClipCount = Math.min(50, audioClipCount + 1);
+
+    const askDurationSec = validAskAudio
+      ? Math.max(0, Math.min(15, Number(askCapture.audioDurationSec || 0)))
+      : 0;
+
+    const askRef = doc(db, 'submissions', submissionId, 'answers', 'ask_benny');
+    batch.set(askRef, {
+      submissionId,
+      submitterUid: user.uid,
+      assignedTeacherUids,
+      questionId: 'ask_benny',
+      questionOrder: Math.min(50, totalQuestions + 1),
+      promptText: clampString(`Ask Benny: ${input.lesson.askBenny.targetQuestionText}`, 160),
+      matched: Boolean(askCapture.matched),
+      mode: askCapture.mode,
+      transcript: clampString(askCapture.transcript || '', 240),
+      feedbackText: clampString(askCapture.feedbackText || '', 200),
+      audioDataUrl: validAskAudio,
+      audioDurationSec: askDurationSec,
+      createdAt: now,
+    });
+  }
+
   const scorePercent = Math.round((completedCount / totalQuestions) * 100);
 
   batch.set(submissionRef, {

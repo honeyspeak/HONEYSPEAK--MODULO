@@ -94,17 +94,36 @@ export function CompletionScreen({
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const recordedClips = useMemo(
-    () =>
-      lesson.questions
-        .map((q, idx) => ({
-          question: q,
-          order: idx + 1,
-          capture: sessionCaptures[q.id],
-        }))
-        .filter((entry) => Boolean(entry.capture?.audioDataUrl)),
-    [lesson.questions, sessionCaptures],
-  );
+  const recordedClips = useMemo(() => {
+    const base = lesson.questions
+      .map((q, idx) => ({
+        question: q,
+        order: idx + 1,
+        capture: sessionCaptures[q.id],
+      }))
+      .filter((entry) => Boolean(entry.capture?.audioDataUrl));
+
+    const askCapture = sessionCaptures['ask_benny'];
+    if (lesson.askBenny && askCapture?.audioDataUrl) {
+      base.push({
+        question: {
+          id: 'ask_benny',
+          order: lesson.questions.length + 1,
+          visualType: lesson.askBenny.visualType,
+          promptText: `Ask Benny: ${lesson.askBenny.targetQuestionText}`,
+          promptAudioId: lesson.askBenny.targetQuestionAudioId,
+          exampleText: lesson.askBenny.targetQuestionText,
+          exampleAudioId: lesson.askBenny.targetQuestionAudioId,
+          parentTipEs: '',
+          quickChoices: [],
+          rules: [],
+        },
+        order: lesson.questions.length + 1,
+        capture: askCapture,
+      });
+    }
+    return base;
+  }, [lesson.askBenny, lesson.questions, sessionCaptures]);
 
   const audioClipCount = recordedClips.length;
   const scorePercent = Math.round(
